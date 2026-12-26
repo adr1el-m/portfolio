@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'adriel-portfolio-';
-const CACHE_NAME = `${CACHE_PREFIX}v14`;
+const CACHE_NAME = `${CACHE_PREFIX}v23`;
 const OFFLINE_URLS = ['/offline', '/offline.html'];
 const PRECACHE_ASSETS = [
   '/',
@@ -9,6 +9,13 @@ const PRECACHE_ASSETS = [
   '/styles/portfolio-theme.css',
   '/styles/detail-pages.css',
   '/styles/stage.css',
+  '/styles/live-sites.css',
+  '/styles/fonts.css',
+  '/fonts/instrument-serif-latin-400-normal.woff2',
+  '/fonts/inter-latin-wght-normal.woff2',
+  '/fonts/jetbrains-mono-latin-wght-normal.woff2',
+  '/images/horizon.webp',
+  '/images/portrait/adriel-800.webp',
   '/images/my-avatar.avif',
   '/images/pwa/icon-192x192.png'
 ];

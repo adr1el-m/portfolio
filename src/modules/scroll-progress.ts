@@ -27,11 +27,11 @@ export class ScrollProgress {
             top: '0',
             left: '0',
             width: '0%',
-            height: '3px',
-            background: 'linear-gradient(90deg, #ffdb70, #ffd93d)',
+            height: '2px',
+            background: 'var(--accent)',
             zIndex: '9999',
             transition: 'width 50ms ease-out',
-            boxShadow: '0 0 10px rgba(255, 219, 112, 0.5)',
+            boxShadow: 'none',
             pointerEvents: 'none',
         });
 

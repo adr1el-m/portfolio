@@ -34,69 +34,14 @@ const browser = await puppeteer.launch({ ...browserOptions(), headless: process.
 try {
   const cursorPage = await browser.newPage();
   await cursorPage.setViewport({ width: 1440, height: 1000, isMobile: false, hasTouch: false });
-  // A headed window may open beneath the host's pointer. Start outside its
-  // viewport so the initial-state assertion precedes deliberate mouse input.
-  await cursorPage.mouse.move(-100, -100);
-  const cursorState = () => cursorPage.evaluate(() => ({
-    native: getComputedStyle(document.body).cursor,
-    finePointer: matchMedia('(pointer: fine)').matches,
-    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    visibility: document.visibilityState,
-    focused: document.hasFocus(),
-    pointerEvent: window.__lastCursorPointer,
-    nodes: [...document.querySelectorAll('.custom-cursor, .custom-cursor-dot')].map(el => ({ visibility: getComputedStyle(el).visibility, display: getComputedStyle(el).display })),
-    active: document.documentElement.classList.contains('custom-cursor-active'),
-    visible: [...document.querySelectorAll('.custom-cursor, .custom-cursor-dot')]
-      .filter((el) => getComputedStyle(el).visibility === 'visible' && getComputedStyle(el).display !== 'none').length,
-  }));
   await cursorPage.goto(`http://127.0.0.1:${port}/?audit=1`, { waitUntil: 'networkidle0' });
-  await cursorPage.waitForSelector('.custom-cursor');
-  let cursor = await cursorState();
-  if (cursor.native === 'none' || cursor.active) throw new Error('Native cursor hidden before replacement is ready');
-  await cursorPage.evaluate(() => document.addEventListener('pointermove', event => { window.__lastCursorPointer = {type:event.pointerType,x:event.clientX,y:event.clientY}; }));
-  await cursorPage.bringToFront();
   await cursorPage.mouse.move(200, 200);
-  // CDP input acknowledgement can precede pointer-event handling on CI.
-  // Wait for the actual replacement state; retain all visibility assertions.
-  await cursorPage.waitForFunction(() => {
-    const nodes = [...document.querySelectorAll('.custom-cursor, .custom-cursor-dot')];
-    return document.documentElement.classList.contains('custom-cursor-active')
-      && getComputedStyle(document.body).cursor === 'none'
-      && nodes.length === 2
-      && nodes.every(el => getComputedStyle(el).visibility === 'visible' && getComputedStyle(el).display !== 'none');
-  }, { timeout: 5000 }).catch(async error => {
-    throw new Error(`Cursor activation failed: ${JSON.stringify(await cursorState())}`, { cause: error });
-  });
-  cursor = await cursorState();
-  if (cursor.native !== 'none' || !cursor.active || cursor.visible !== 2) throw new Error('Custom cursor did not activate on mouse movement');
-  const dot = await cursorPage.$eval('.custom-cursor-dot', (el) => {
-    const rect = el.getBoundingClientRect();
-    return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
-  });
-  if (Math.abs(dot.x - 200) > 1 || Math.abs(dot.y - 200) > 1) throw new Error('Custom cursor did not follow the pointer');
-  await cursorPage.hover('.stage-actions a[href="/resume"]');
-  await cursorPage.waitForSelector('.custom-cursor.hovered');
-  await cursorPage.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-  await cursorPage.waitForFunction(() => !document.documentElement.classList.contains('custom-cursor-active'));
-  cursor = await cursorState();
-  if (cursor.native === 'none' || cursor.visible) throw new Error('Reduced motion did not restore native cursor');
-  await cursorPage.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
-  // Media-query change events arrive on the next rendering update.
-  await cursorPage.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  await cursorPage.mouse.move(210, 210);
-  await cursorPage.waitForSelector('html.custom-cursor-active');
-  await cursorPage.evaluate(() => document.documentElement.dispatchEvent(new PointerEvent('pointerleave')));
-  cursor = await cursorState();
-  if (cursor.native === 'none' || cursor.active || cursor.visible) throw new Error('Pointer leave did not restore native cursor');
-  await cursorPage.emulate({ viewport: { width: 390, height: 844, isMobile: true, hasTouch: true }, userAgent: 'Mozilla/5.0 (iPhone)' });
-  await cursorPage.reload({ waitUntil: 'networkidle0' });
-  await cursorPage.touchscreen.tap(200, 200);
-  cursor = await cursorState();
-  if (cursor.native === 'none' || cursor.active || cursor.visible) throw new Error('Touch input activated a custom cursor');
-  await cursorPage.setJavaScriptEnabled(false);
-  await cursorPage.reload({ waitUntil: 'networkidle0' });
-  cursor = await cursorState();
-  if (cursor.native === 'none') throw new Error('Cursor hidden when JavaScript is unavailable');
+  const cursor = await cursorPage.evaluate(() => ({
+    native: getComputedStyle(document.body).cursor,
+    active: document.documentElement.classList.contains('custom-cursor-active'),
+    nodes: document.querySelectorAll('.custom-cursor, .custom-cursor-dot').length,
+  }));
+  if (cursor.native === 'none' || cursor.active || cursor.nodes) throw new Error('The academic layout should retain the native cursor');
   await cursorPage.close();
 
   const page = await browser.newPage();
@@ -116,10 +61,60 @@ try {
   const explorerStatus = await page.$eval('.project-explorer-status', (el) => el.textContent || '');
   if (!/of \d+ projects shown/.test(explorerStatus)) throw new Error('Project explorer filter status did not render');
   await page.select('[data-project-filter="stack"]', 'all');
+  const projectTitles = new Set();
+  const covers = new Set();
+  do {
+    const titles = await page.$$eval('.project-explorer-timeline strong', els => els.map(el => el.textContent.trim()));
+    titles.forEach(title => projectTitles.add(title));
+    const artwork = await page.$$eval('.gallery-open img', images => Promise.all(images.map(async image => {
+      image.loading = 'eager';
+      await image.decode();
+      if (image.naturalWidth / image.naturalHeight !== 16 / 9) throw new Error('Cover must be 16:9');
+      return image.src;
+    })));
+    artwork.forEach(src => covers.add(src));
+    const next = await page.$('.project-pages button:last-child:enabled');
+    if (!next) break;
+    const previousPage = await next.evaluate(button => button.dataset.projectPage);
+    await next.click();
+    await page.waitForFunction(previous => document.querySelector('.project-pages button:last-child')?.dataset.projectPage !== previous,
+      { timeout: 3000 }, previousPage);
+  } while (true);
+  const archiveCount = await page.$$eval('article.projects .project-item', els => els.length);
+  if (covers.size !== archiveCount) throw new Error('Expected a distinct cover for every project');
+  if (projectTitles.size !== archiveCount) throw new Error('Some project cards are missing from the comparison timeline');
   await page.click('[data-compare-project]');
   await page.waitForSelector('.project-comparison-grid article');
-  await page.click('[data-open-project="WorkSight"]');
+  await page.click('[data-compare-featured]');
+  const compared = await page.$$eval('.project-comparison-grid h5', els => els.map(el => el.textContent.trim()).sort());
+  const featured = await page.$$eval('.selected-work-card', els => els.map(el => el.dataset.openProject).sort());
+  if (compared.join() !== featured.join()) throw new Error('Featured comparison does not match the project showcase');
+  await page.click('.project-comparison-grid [data-open-project="Paperazzi"]');
   await page.waitForSelector('.project-modal.active .project-proof:not([hidden])');
+  await page.waitForSelector('.project-result .project-award');
+  const links = await page.$$eval('.project-modal-info a', anchors => anchors.map(a => a.href.replace(/\/$/, '')));
+  if (new Set(links).size !== links.length) throw new Error('Repeated link in project dialog');
+  await page.focus('.project-team summary');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.project-team[open] li', { visible: true });
+  const roster = await page.$$eval('.project-team li', rows => rows.map(row => row.textContent));
+  if (roster.length !== 5 || !roster.some(member => member.includes('Johna Mae Baligod'))) {
+    throw new Error('Paperazzi team credits are incomplete');
+  }
+  await page.focus('.project-build:not([open]) summary');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.project-build[open] .stack-names', { visible: true });
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.project-modal:not(.active)');
+  await page.click('.project-comparison-grid [data-open-project="SagapSat Pass Console"]');
+  await page.click('.pass-replay summary');
+  const readings = await page.$$eval('.pass-chart button', buttons => buttons.map(button => {
+    button.click();
+    return document.querySelector('.pass-replay output').textContent;
+  }));
+  if (readings.length !== 7 || readings[2] !== 'Frame lock · 3.46 dB' || readings[4] !== 'Reacquiring · 0.00 dB') {
+    throw new Error('SagapSat replay does not match the recorded pass');
+  }
   await page.keyboard.press('Escape');
   await page.waitForSelector('.project-modal:not(.active)');
   await page.$$eval('[data-nav-link]', (buttons) => buttons.find((button) => button.textContent.trim() === 'Gear').click());
@@ -175,8 +170,28 @@ try {
   await page.waitForSelector('.project-comparison-grid article:nth-child(3)');
   await page.goto(`http://127.0.0.1:${port}/destinations`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('article[data-page="destinations"].active');
-  const papers = await page.$eval('article[data-page="destinations"] .web-destination-card', (el) => el.getAttribute('href'));
-  if (papers !== 'https://papers.adrielmagalona.com/') throw new Error('Papers destination link did not render');
+  await page.waitForSelector('.site-switch', { visible: true });
+  for (const site of ['orbit', 'guroup', 'papers', 'spui']) {
+    await page.click(`[data-site="${site}"]`);
+    const href = await page.$eval('.site-show:not([hidden]) .visit-site', el => el.href);
+    if (href !== `https://${site}.adrielmagalona.com/${site === 'orbit' ? '#overview' : ''}`) {
+      throw new Error(`Incorrect live link for ${site}`);
+    }
+  }
+  await page.click('#show-spui .site-screen');
+  await page.keyboard.press('ArrowRight');
+  const preview = () => page.$eval('.viewer-scroll img', async img => {
+    await img.decode();
+    return img.src;
+  });
+  const before = await preview();
+  await page.click('.viewer-bar [data-device]');
+  const after = await preview();
+  if (before === after || ![before, after].every(src => src.includes('/spui-1'))) {
+    throw new Error('Device switch did not preserve the selected screenshot');
+  }
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.site-viewer', { hidden: true });
   const caseResponse = await page.goto(`http://127.0.0.1:${port}/case-studies/worksight`);
   if (caseResponse?.status() !== 200) throw new Error('Case-study page route failed');
   console.log('Behavior smoke tests passed: role path, explorer filters/comparison, global resume, navigation history/ARIA, command palette focus, modal, Escape, changelog, skip link, and case-study route.');

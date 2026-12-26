@@ -531,7 +531,9 @@ article.projects ul.project-list li.project-item:focus-within {
 .timeline-container .timeline-item {
   gap: 0;
   margin-bottom: 28px;
+  opacity: 1;
   transform: none;
+  animation: none;
 }
 
 .timeline-container .timeline-item:not(:last-child)::before {
@@ -854,7 +856,7 @@ main#main-content {
 .year-group { background: transparent; margin-bottom: 14px; }
 .year-header { min-height: 64px; padding: 16px 20px; }
 .year-header:hover { transform: none; background: rgba(255,255,255,.025); }
-.year-title { font-size: 20px; }
+.year-title { font-size: 20px; color: var(--polish-accent, var(--orange-yellow-crayola)); background: none; -webkit-text-fill-color: currentColor; }
 .award-count { font-size: 12px; font-weight: 500; }
 .year-content.active { max-height: none; padding: 0 16px 16px; }
 .achievements-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }

@@ -1384,8 +1384,12 @@ export class ChatbotManager {
   }
 
   private displayWelcomeMessage(): void {
+    const context = this.getActivePortfolioContext();
+    if (context.type === 'page') {
+      this.lastContextNudgeKey = `${context.type}:${context.title}:${context.detail || ''}`;
+    }
     const welcomeMessage = "Hi, I'm AdrAI, Adriel's portfolio agent. I can explain why Adriel is hireable, compare projects, surface proof of AI skill, summarize awards, or open resume/contact links. Try: \"Why hire Adriel?\" or \"Show proof of AI skill.\"";
-    this.addMessage(welcomeMessage, 'bot', this.getContextualPromptSuggestions());
+    this.addMessage(welcomeMessage, 'bot', this.getContextualPromptSuggestions(context));
   }
 
   private getActivePortfolioContext(): PortfolioContext {

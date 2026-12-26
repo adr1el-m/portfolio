@@ -14,7 +14,7 @@ export class RolePaths {
     const role = new URLSearchParams(window.location.search).get('role') || '';
     const path = paths[role];
     if (!path || document.querySelector('.role-path-brief')) return;
-    const anchor = document.querySelector<HTMLElement>('article.projects .selected-work');
+    const anchor = document.querySelector<HTMLElement>('article.projects [data-project-explorer-host]');
     if (!anchor) return;
     const section = document.createElement('section');
     section.className = 'role-path-brief';

@@ -23,7 +23,6 @@ export class NavigationManager {
     this.setupScrollEffects();
     this.setupFAQ();
     this.setupCertificateModal();
-    this.setupMicroInteractions();
   }
 
   /**
@@ -110,10 +109,12 @@ export class NavigationManager {
    * Setup page navigation
    */
   private setupNavigation(): void {
-    const navigationLinks = document.querySelectorAll<HTMLButtonElement>("[data-nav-link]");
+    const navigationLinks = document.querySelectorAll<HTMLElement>("[data-nav-link]");
 
     navigationLinks.forEach((link) => {
-      link.addEventListener("click", () => {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
         const targetKey = link.dataset.navTarget || (link.textContent || '').toLowerCase().trim();
         this.navigate(targetKey);
       });
@@ -361,10 +362,15 @@ export class NavigationManager {
    */
   private applyRoute(pathname: string, isInitialLoad = false): void {
     const key = this.keyFromPath(pathname);
+    const home = pathname === '/' || pathname === '/index.html';
+    document.documentElement.classList.toggle('stage-on', home);
+    document.documentElement.classList.toggle('stage-off', !home);
     // The head script pre-selected the page for first paint; the router owns it now.
     document.documentElement.removeAttribute('data-route');
 
-    // Toggle active section (contact reuses about page)
+    // The shared footer is also the contact view. Keep the long, lazy-loaded
+    // About article out of its layout so it cannot push the form off-screen.
+    document.documentElement.classList.toggle('contact-view', key === 'contact');
     const pages = document.querySelectorAll<HTMLElement>('[data-page]');
     const targetPage = Array.from(pages).find(p => ((p.dataset.page || '').trim() === (key === 'contact' ? 'about' : key)));
     const currentPage = document.querySelector<HTMLElement>('[data-page].active');
@@ -375,71 +381,29 @@ export class NavigationManager {
     }
 
     // Update nav button active state
-    const navigationLinks = document.querySelectorAll<HTMLButtonElement>('[data-nav-link]');
+    const navigationLinks = document.querySelectorAll<HTMLElement>('[data-nav-link]');
     navigationLinks.forEach((btn) => {
       const target = btn.dataset.navTarget || (btn.textContent || '').trim().toLowerCase();
-      const isActive = target === (key === 'contact' ? 'about' : key);
+      const isActive = !home && target === key;
       btn.classList.toggle('active', isActive);
       if (isActive) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     });
 
-    // Scroll to contact anchor if /contact, else to top
-    if (key === 'contact') {
-      window.scrollTo({ top: this.contentTop(), behavior: 'auto' });
-      const el = document.getElementById('contact');
-      if (el) {
-        setTimeout(() => {
-          if (this.keyFromPath(window.location.pathname) !== 'contact') return;
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
-      }
-    } else if (isInitialLoad && key !== 'about') {
-      // Wait for first paint: a scroll during load ends Largest Contentful
-      // Paint recording, leaving deep-linked pages with no LCP at all.
-      // Paint timing is confirmed asynchronously, so allow a short grace period.
-      window.requestAnimationFrame(() => window.setTimeout(() => {
-        if (window.scrollY < 4) this.scrollToPageStart(targetPage || undefined);
-      }, 250));
-    } else if (!isInitialLoad) {
-      this.scrollToPageStart(targetPage || undefined);
+    if (!isInitialLoad) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (location.hash === '#honors-title') document.getElementById('honors-title')?.scrollIntoView();
     }
+
+    const title = targetPage?.querySelector('.article-title')?.textContent?.trim();
+    document.title = pathname === '/' || pathname === '/index.html'
+      ? 'Adriel Magalona | Full-stack developer'
+      : `${key === 'contact' ? 'Contact' : title} | Adriel Magalona`;
 
     // Update canonical using normalized key to avoid stale/removed routes
     const canonicalPath = this.pathFromKey(key);
-    this.updateCanonical(canonicalPath);
+    this.updateCanonical(pathname === '/' ? '/' : canonicalPath);
     window.dispatchEvent(new CustomEvent('portfolio:pagechange', { detail: { page: key, initialLoad: isInitialLoad } }));
-  }
-
-  /**
-   * Keep mobile navigation focused on the selected article below the stacked sidebar.
-   */
-  private scrollToPageStart(page?: HTMLElement): void {
-    const sidebarRail = document.querySelector<HTMLElement>('.sidebar-rail');
-    const sidebarStacksBeforePage = Boolean(
-      page &&
-      sidebarRail &&
-      page.getBoundingClientRect().top >= sidebarRail.getBoundingClientRect().bottom - 1
-    );
-    const shouldScrollToArticle = Boolean(
-      page &&
-      (window.matchMedia?.('(max-width: 1023px)').matches || sidebarStacksBeforePage)
-    );
-
-    if (shouldScrollToArticle && page) {
-      window.requestAnimationFrame(() => {
-        if (!page.classList.contains('active')) return;
-        page.scrollIntoView({ behavior: 'auto', block: 'start' });
-        window.setTimeout(() => {
-          if (!page.classList.contains('active') || this.keyFromPath(window.location.pathname) === 'contact') return;
-          page.scrollIntoView({ behavior: 'auto', block: 'start' });
-        }, 220);
-      });
-      return;
-    }
-
-    const top = this.contentTop();
-    if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: 'auto' });
   }
 
   /**
@@ -473,49 +437,6 @@ export class NavigationManager {
     } catch (err) {
       console.warn('Meta/canonical update failed', err);
     }
-  }
-
-  private setupMicroInteractions(): void {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-
-    const navLinks = document.querySelectorAll<HTMLElement>('[data-nav-link]');
-    navLinks.forEach((el) => {
-      el.style.transition = el.style.transition || 'transform 150ms ease';
-      el.addEventListener('pointerenter', () => {
-        el.style.transform = 'translateY(-1px)';
-      });
-      el.addEventListener('pointerleave', () => {
-        el.style.transform = 'translateY(0)';
-      });
-      el.addEventListener('focus', () => {
-        el.style.transform = 'translateY(-1px)';
-      });
-      el.addEventListener('blur', () => {
-        el.style.transform = 'translateY(0)';
-      });
-    });
-
-    const cards = document.querySelectorAll<HTMLElement>('.project-item, .achievement-card');
-    cards.forEach((card) => {
-      card.style.transition = card.style.transition || 'transform 180ms ease, box-shadow 180ms ease';
-      card.addEventListener('pointerenter', () => {
-        card.style.transform = 'translateY(-2px) scale(1.01)';
-        card.style.boxShadow = '0 8px 20px rgba(0,0,0,0.35)';
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = 'translateY(0) scale(1)';
-        card.style.boxShadow = '';
-      });
-      card.addEventListener('focus', () => {
-        card.style.transform = 'translateY(-2px) scale(1.01)';
-        card.style.boxShadow = '0 8px 20px rgba(0,0,0,0.35)';
-      });
-      card.addEventListener('blur', () => {
-        card.style.transform = 'translateY(0) scale(1)';
-        card.style.boxShadow = '';
-      });
-    });
   }
 
   /**

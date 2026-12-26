@@ -1,4 +1,5 @@
 import type { ProjectData, AchievementData } from '@/types';
+import { cheezcribe } from './cheezcribe';
 
 export interface KnowledgeBase {
   profile: {
@@ -129,6 +130,7 @@ export const KB: KnowledgeBase = {
       'Won Excalicode Knight Category in Data Structures and Algorithms at PUP with over 30 participants.',
       'Placed 3rd in an Entrepreneurship Educators Association national competition with EcoSiklo after a month-long bootcamp.',
       'Won National Champion at the Technovation Summit 2025 Start-up Hackathon with LingapLink, representing NCR among 12 regional teams nationwide.',
+      'Won the global Velxio × DFRobot Hackathon (1 of 3 winners out of 94 submissions from 22 countries) with SagapSat Pass Console, an ESP32 and OLED bench telemetry display for Meteor-M2-3 satellite ground stations.',
     ],
     certifications: [
       'Java Object Oriented Programming Basics Workshop with Microsoft Learn Integration — PUP Manila Microsoft Student Community',
@@ -161,6 +163,23 @@ export const KB: KnowledgeBase = {
   },
   projects: [
     {
+      title: 'SagapSat Pass Console',
+      category: 'Hardware',
+      images: [
+        '/images/projects/sagapsat-pass-console/circuit-simulation.avif',
+        '/images/projects/sagapsat-pass-console/oled-readout.avif',
+      ],
+      webpImages: [
+        '/images/projects/sagapsat-pass-console/circuit-simulation.webp',
+        '/images/projects/sagapsat-pass-console/oled-readout.webp',
+      ],
+      description:
+        'Purpose: Show weather satellite operators whether the receiver has frame lock, is saving frames, or has stopped reporting data.\nDeveloper: Adriel Magalona built SagapSat Pass Console as a solo project using a recording from his WNI ground station.\nBuild: A FireBeetle 2 ESP32-E drives a 128×64 I²C OLED. Its firmware replays seven SatDump readings from the November 4, 2026 Meteor-M2-3 pass. A Python bridge supplies read-only USB telemetry in live mode.\nOutcome: One of three winners from 94 Velxio × DFRobot entries across 22 countries. The archive recorded 135 validated CADU frames and a partial image. The replay and serial input were verified in simulation.',
+      technologies: 'ESP32 • C++ (Arduino) • SSD1306 OLED • I2C • Python • PySerial • Velxio',
+      liveUrl: 'https://velxio.dev/project/22e027de-fa9a-47af-8a02-b43dc329cc0c',
+      docsUrl: 'https://velxio.dev/hackathon/2026-11',
+    },
+    {
       title: 'Paperazzi',
       category: 'Mobile App',
       images: [
@@ -171,6 +190,7 @@ export const KB: KnowledgeBase = {
         '/images/projects/paperazzi/verification.avif',
         '/images/projects/paperazzi/drawing-intelligence.avif',
         '/images/projects/paperazzi/export.avif',
+        '/images/projects/paperazzi/team.avif',
       ],
       webpImages: [
         '/images/projects/paperazzi/hero.webp',
@@ -180,9 +200,10 @@ export const KB: KnowledgeBase = {
         '/images/projects/paperazzi/verification.webp',
         '/images/projects/paperazzi/drawing-intelligence.webp',
         '/images/projects/paperazzi/export.webp',
+        '/images/projects/paperazzi/team.webp',
       ],
       description:
-        'Purpose: Help teams turn aging blueprints, field logs, and archive scans into structured information that can be checked against the source.\nTeam: Built by Team Cheezcribe for AppCon 2026; my role covered the Flutter core pipeline, iOS Apple Vision integration, drawing vectorizer, and tests.\nBuild: A Flutter app that moves from document capture and on-device OCR through source-linked human review to JSON, CSV, SVG, DXF, and PDF exports; the web demo uses a server-side vision proxy.\nOutcome: Won Best in Pitching and placed 3rd overall among 11 teams at AppCon 2026.',
+        'Purpose: Help teams turn aging blueprints, field logs, and archive scans into structured information that can be checked against the source.\nTeam: Team Cheezcribe included Vince Anjo Villar (strategy and pitch), Paul Henry M. Dacalan (web), Adriel Magalona (Flutter), Ashley Nicole S. Fullero (UI/UX), and Johna Mae Baligod (product design).\nBuild: A Flutter app that moves from document capture and on-device OCR through source-linked human review to JSON, CSV, SVG, DXF, and PDF exports; the web demo uses a server-side vision proxy.\nOutcome: Won Best in Pitching and placed 3rd overall among 11 teams at AppCon 2026.',
       technologies: 'Flutter • Dart • Swift • Apple Vision • Kotlin • ML Kit • Vercel',
       githubUrl: 'https://github.com/adr1el-m/cheezcribe',
       liveUrl: 'https://paperazzi-appcon.vercel.app/app/',
@@ -320,6 +341,31 @@ export const KB: KnowledgeBase = {
   ],
   achievements: [
     {
+      title: 'Velxio × DFRobot Hackathon — Winner',
+      projectTitle: 'SagapSat Pass Console',
+      images: [
+        '/images/honors/2026/velxio-hackathon/hero-preview.avif',
+        '/images/honors/2026/velxio-hackathon/winners-page.avif',
+        '/images/honors/2026/velxio-hackathon/winner-email.avif',
+        '/images/honors/2026/velxio-hackathon/circuit-simulation.avif',
+        '/images/honors/2026/velxio-hackathon/oled-readout.avif',
+      ],
+      webpImages: [
+        '/images/honors/2026/velxio-hackathon/hero-preview.webp',
+        '/images/honors/2026/velxio-hackathon/winners-page.webp',
+        '/images/honors/2026/velxio-hackathon/winner-email.webp',
+        '/images/honors/2026/velxio-hackathon/circuit-simulation.webp',
+        '/images/honors/2026/velxio-hackathon/oled-readout.webp',
+      ],
+      organizer: 'Velxio × DFRobot',
+      date: 'December 18, 2026',
+      location: 'Online (Global)',
+      description:
+        'Recognition: Selected as one of 3 winners out of 94 submissions from 22 countries (283 participants) in the Velxio Hackathon with DFRobot, receiving the DFRobot hardware components to build the bench instrument physically plus 12 months of Velxio Pro (worth $189).\nScope: Designed a read-only weather satellite monitor using a FireBeetle 2 ESP32-E and a 128×64 OLED. The two DFRobot parts cost $23.80 at contest prices.\nContribution: As the solo developer, Adriel Magalona adapted the circuit, programmed the ESP32, and built a Python USB bridge. The firmware tracks the computer and radio feed separately to detect stale readings.\nOutcome: The Velxio simulation replays seven readings from the November 4, 2026 Meteor-M2-3 pass. The receiver briefly locked onto the signal before losing sync. The archived capture yielded 135 validated CADU frames and a partial image.',
+      liveUrl: 'https://velxio.dev/project/22e027de-fa9a-47af-8a02-b43dc329cc0c',
+      blogUrl: 'https://velxio.dev/hackathon/2026-11',
+    },
+    {
       title: 'AppCon 2026 — Best in Pitching',
       projectTitle: 'Paperazzi',
       images: [
@@ -343,12 +389,7 @@ export const KB: KnowledgeBase = {
           alt: 'Paperazzi app icon',
         },
       ],
-      teammates: [
-        { name: 'Vince Anjo Villar', role: 'Multi-Role & Strategy' },
-        { name: 'Paul Henry M. Dacalan', role: 'Developer' },
-        { name: 'Ashley Nicole S. Fullero', role: 'UI/UX Designer' },
-        { name: 'Johna Mae Boligod', role: 'Product Designer' },
-      ],
+      teammates: cheezcribe.filter(member => member.name !== 'Adriel Magalona'),
       description:
         'Recognition: Won Best in Pitching at AppCon 2026, received the ₱10,000 special-award prize, and placed 3rd overall out of 11 teams with a final score of 76.\nScope: Built Paperazzi, a Flutter-based legacy document intelligence prototype that turns scanned blueprints, field logs, and historical records into source-linked structured data and CAD-ready exports with human verification.\nContribution: Developed the Flutter core pipeline, iOS Apple Vision integration, drawing vectorizer, and test suite for Team Cheezcribe.\nOutcome: Delivered a public repository and browser demo for a working capture, OCR, review, and export workflow under the Legacy Knowledge Digitization & Asset Redefinition challenge.',
       githubUrl: 'https://github.com/adr1el-m/cheezcribe',

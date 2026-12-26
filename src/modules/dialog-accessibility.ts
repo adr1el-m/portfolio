@@ -3,7 +3,7 @@ export function trapDialogFocus(event: KeyboardEvent, dialog: HTMLElement): void
   if (event.key !== 'Tab') return;
 
   const controls = Array.from(dialog.querySelectorAll<HTMLElement>(
-    'a[href], button, input, select, textarea, iframe, [tabindex]'
+    'a[href], button, input, select, textarea, iframe, summary, video[controls], [tabindex]'
   )).filter((element) => (
     element.tabIndex >= 0 &&
     !element.matches(':disabled') &&

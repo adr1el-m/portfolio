@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#132a2c"/>
+  <defs>
+    <clipPath id="disc">
+      <circle cx="32" cy="32" r="22.5"/>
+    </clipPath>
+  </defs>
+  <g transform="rotate(11 32 32)" clip-path="url(#disc)">
+    <path d="M8 8h48v14H8zM8 42h48v14H8z" fill="#f4f5ef"/>
+    <path d="M8 26.5h48v11H8z" fill="#aecdbd"/>
+  </g>
+</svg>

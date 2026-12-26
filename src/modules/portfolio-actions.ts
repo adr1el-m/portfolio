@@ -3,7 +3,7 @@ export type TimelineFilter = 'all' | 'education' | 'experience' | 'scholarship';
 
 function getNavLabel(page: PortfolioPage): string {
   if (page === 'contact') return 'about';
-  return page === 'destinations' ? 'more' : page;
+  return page === 'destinations' ? 'live sites' : page;
 }
 
 function getPath(page: PortfolioPage): string {

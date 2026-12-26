@@ -1,32 +1,43 @@
 /* Shared presentation for the portfolio's independently shareable records. */
+@import url('/styles/fonts.css');
+
 :root {
   color-scheme: dark;
-  --detail-bg: #101113;
-  --detail-panel: #181a1d;
-  --detail-card: #202226;
-  --detail-text: #f3f1eb;
-  --detail-muted: #a8aaad;
-  --detail-gold: #e8c879;
+  --detail-bg: #07090d;
+  --detail-panel: #111114;
+  --detail-card: #18181c;
+  --detail-text: #f4f3ef;
+  --detail-muted: #a1a1aa;
+  --detail-accent: #aacfff;
   --detail-border: rgba(255, 255, 255, 0.09);
-  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --detail-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --detail-font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --detail-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--detail-font-sans);
 }
 
 * { box-sizing: border-box; }
 html { background: var(--detail-bg); }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 50% 0, rgba(232, 200, 121, 0.035), transparent 640px), var(--detail-bg);
+  background: var(--detail-bg);
   color: var(--detail-text);
-  font-size: 16px;
+  font-family: var(--detail-font-sans);
+  font-size: 15.5px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--detail-gold); color: var(--detail-bg); }
-a { color: var(--detail-gold); text-underline-offset: 4px; }
-a:focus-visible { outline: 2px solid var(--detail-gold); outline-offset: 5px; }
-img { display: block; max-width: 100%; }
+::selection { background: rgba(170, 207, 255, 0.25); color: var(--detail-text); }
+a { color: var(--detail-accent); text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--detail-accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; border-radius: 10px; }
 p { margin: 0; }
 p + p { margin-top: 16px; }
+h1, h2 {
+  font-family: var(--detail-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
 
 .page {
   width: min(1040px, calc(100% - 64px));
@@ -55,7 +66,7 @@ p + p { margin-top: 16px; }
 .page-heading { padding-block: 44px 32px; }
 .eyebrow {
   margin: 0 0 14px;
-  color: var(--detail-gold);
+  color: var(--detail-accent);
   font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.14em;
@@ -63,11 +74,12 @@ p + p { margin-top: 16px; }
   text-transform: uppercase;
 }
 h1 {
+  font-family: var(--detail-font-serif);
   max-width: 900px;
   margin: 0;
   font-size: clamp(2.125rem, 5.3vw, 4.5rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
+  font-weight: 400;
+  letter-spacing: -0.025em;
   line-height: 1.1;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -79,25 +91,19 @@ h1 {
   margin: 0 0 28px;
   object-fit: contain;
   border: 1px solid var(--detail-border);
-  border-radius: 18px;
+  border-radius: 0;
   background: var(--detail-panel);
 }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 48px; }
 .block {
   min-width: 0;
-  padding: 26px;
-  border: 1px solid var(--detail-border);
-  border-radius: 12px;
-  background: var(--detail-panel);
+  padding: 22px 0;
+  border-top: 1px solid var(--detail-border);
 }
 .block h2, .record h2 {
   margin: 0 0 12px;
-  color: var(--detail-gold);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
+  color: var(--detail-accent);
+  font: 500 17px/1.4 var(--detail-font-sans);
 }
 .block p, .record > p { color: #c6c7c9; overflow-wrap: anywhere; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
@@ -106,7 +112,7 @@ h1 {
   padding: 7px 11px;
   color: var(--detail-muted);
   border: 1px solid var(--detail-border);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--detail-panel);
   font-size: 13px;
   line-height: 1.5;
@@ -115,7 +121,7 @@ h1 {
 .record {
   padding: 30px;
   border: 1px solid var(--detail-border);
-  border-radius: 18px;
+  border-radius: 0;
   background: var(--detail-panel);
 }
 .gallery {
@@ -129,7 +135,7 @@ h1 {
   height: 300px;
   object-fit: contain;
   border: 1px solid var(--detail-border);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--detail-bg);
 }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -139,10 +145,10 @@ h1 {
   min-height: 44px;
   max-width: 100%;
   padding: 10px 16px;
-  border: 1px solid rgba(232, 200, 121, 0.25);
-  border-radius: 8px;
-  background: rgba(232, 200, 121, 0.055);
-  color: var(--detail-gold);
+  border: 1px solid rgba(170, 207, 255, 0.25);
+  border-radius: 0;
+  background: rgba(170, 207, 255, 0.055);
+  color: var(--detail-accent);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.45;
@@ -150,7 +156,7 @@ h1 {
   overflow-wrap: anywhere;
   transition: background 160ms ease, border-color 160ms ease;
 }
-.links a:hover { border-color: rgba(232, 200, 121, 0.5); background: rgba(232, 200, 121, 0.1); }
+.links a:hover { border-color: rgba(170, 207, 255, 0.5); background: rgba(170, 207, 255, 0.1); }
 
 @media (max-width: 640px) {
   .page { width: calc(100% - 32px); padding-block: 16px 48px; }
@@ -158,9 +164,9 @@ h1 {
   .detail-author { font-size: 12px; }
   .page-heading { padding-block: 32px 24px; }
   .grid { grid-template-columns: 1fr; gap: 12px; }
-  .block { padding: 20px; }
+  .block { padding: 16px 0; }
   .record { padding: 20px; }
-  .hero { border-radius: 12px; margin-bottom: 20px; }
+  .hero { border-radius: 0; margin-bottom: 20px; }
   .gallery { gap: 12px; margin-top: 22px; }
   .gallery img { height: 240px; }
   .links { margin-top: 22px; }
@@ -174,4 +180,4 @@ h1 {
 .privacy-page { max-width: 840px; }
 .privacy-page h2 { margin: 32px 0 12px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 .privacy-page > p { color: #c6c7c9; }
-.privacy-page .notice { padding: 22px; border: 1px solid var(--detail-border); border-radius: 12px; background: var(--detail-panel); }
+.privacy-page .notice { padding: 22px; border: 1px solid var(--detail-border); border-radius: 0; background: var(--detail-panel); }

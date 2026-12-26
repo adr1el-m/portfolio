@@ -6064,11 +6064,6 @@ picture img {
 }
 
 @media (max-width: 767px) {
-  /* Hide extra chips, keep only "All" and search on row */
-  .filter-chips .chip:not([data-chip="all"]) {
-    display: none;
-  }
-
   .stack-controls {
     flex-direction: row;
     align-items: center;
@@ -6096,15 +6091,6 @@ picture img {
     flex: 0 0 auto;
     white-space: nowrap;
   }
-}
-
-/* Gold glow hover for Projects (match timeline-content aesthetic) */
-article.projects ul.project-list li.project-item:hover,
-article.projects ul.project-list li.project-item:focus-within {
-  box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.35),
-    0 8px 24px rgba(255, 215, 0, 0.18),
-    0 0 16px rgba(255, 215, 0, 0.35);
-  border-color: rgba(255, 215, 0, 0.4);
 }
 
 .filter-chips {

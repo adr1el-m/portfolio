@@ -82,7 +82,7 @@ for (const match of source.matchAll(/<li class="achievement-card"([\s\S]*?)<\/li
     images: optimizedImages.length ? optimizedImages : images,
     links: [
       ['Repository', attribute(markup, 'data-github')],
-      ['Live proof', attribute(markup, 'data-live')],
+      ['Live demo', attribute(markup, 'data-live')],
       ['LinkedIn post', attribute(markup, 'data-linkedin')],
       ['Facebook post', attribute(markup, 'data-facebook')],
       ['Article', attribute(markup, 'data-blog')],
@@ -121,7 +121,7 @@ function writePortfolioSchema() {
   const graph = [
     {
       '@type': 'Person', '@id': `${siteUrl}/#person`, name: 'Adriel Magalona', url: siteUrl,
-      image: `${siteUrl}/images/my-avatar.png`, jobTitle: 'Full-stack Developer and AI Builder',
+      image: `${siteUrl}/images/my-avatar.png`, jobTitle: 'Full-stack developer',
       description: 'Computer Science student at the Polytechnic University of the Philippines building web apps, AI tools, and competition-winning prototypes.',
       email: 'mailto:dagsmagalona@gmail.com',
       address: { '@type': 'PostalAddress', addressLocality: 'Taguig City', addressRegion: 'Metro Manila', addressCountry: 'PH' },
@@ -169,7 +169,7 @@ function detailPage(honor) {
     ? `<div class="gallery">${honor.images.map((src, index) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(`${honor.title} evidence ${index + 1}`)}" loading="${index ? 'lazy' : 'eager'}">`).join('')}</div>`
     : '';
   const links = honor.links.length
-    ? `<nav class="links" aria-label="External evidence">${honor.links.map(([label, href]) => `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`).join('')}</nav>`
+    ? `<nav class="links" aria-label="Related links">${honor.links.map(([label, href]) => `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`).join('')}</nav>`
     : '';
   const schema = {
     '@context': 'https://schema.org',
@@ -189,7 +189,7 @@ function detailPage(honor) {
 <meta property="og:type" content="article"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${escapeHtml(honor.title)} | Adriel Magalona"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:image" content="${escapeHtml(image)}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 <link rel="stylesheet" href="/styles/detail-pages.css"></head>
-<body><main class="page"><nav class="detail-topbar" aria-label="Portfolio navigation"><a class="back" href="/about">← Back to portfolio</a><span class="detail-author">Adriel Magalona</span></nav><header class="page-heading"><p class="eyebrow">Achievement evidence · ${escapeHtml(honor.year)}</p><h1>${escapeHtml(honor.title)}</h1><div class="facts">${honor.organizer ? `<span>${escapeHtml(honor.organizer)}</span>` : ''}${honor.date ? `<span>${escapeHtml(honor.date)}</span>` : ''}${honor.location ? `<span>${escapeHtml(honor.location)}</span>` : ''}</div></header><article class="record"><h2>Portfolio record</h2><p>${escapeHtml(description)}</p>${gallery}${links}</article></main></body></html>`;
+<body><main class="page"><nav class="detail-topbar" aria-label="Portfolio navigation"><a class="back" href="/about#honors-title">← Honors and participation</a><span class="detail-author">Adriel Magalona</span></nav><header class="page-heading"><h1>${escapeHtml(honor.title)}</h1><div class="facts">${honor.organizer ? `<span>${escapeHtml(honor.organizer)}</span>` : ''}${honor.date ? `<span>${escapeHtml(honor.date)}</span>` : ''}${honor.location ? `<span>${escapeHtml(honor.location)}</span>` : ''}</div></header><article class="record"><p>${escapeHtml(description)}</p>${gallery}${links}</article></main></body></html>`;
 }
 
 for (const honor of honors) {

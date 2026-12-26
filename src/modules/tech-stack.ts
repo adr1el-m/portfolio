@@ -120,13 +120,6 @@ export class TechStack {
       li.className = 'stack-item';
       li.dataset.category = item.category;
 
-      // hover glow follow effect
-      li.addEventListener('mousemove', (e: MouseEvent) => {
-        const rect = li.getBoundingClientRect();
-        li.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        li.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-
       const icon = document.createElement('div');
       icon.className = 'stack-icon';
       // Prefer inline brand logo, fallback to emoji
@@ -223,7 +216,7 @@ export class TechStack {
   }
 
   private filter(): void {
-    const q = (this.searchInput?.value || '').toLowerCase();
+    const q = (this.searchInput?.value || '').trim().toLowerCase();
     const cats = this.activeCategories;
     const filtered = this.items.filter(i => {
       const matchesCat = cats.size === 0 ? true : cats.has(i.category);
@@ -231,11 +224,10 @@ export class TechStack {
       const matchesQuery = q ? hay.includes(q) : true;
       return matchesCat && matchesQuery;
     });
-    const final = (!this.showAll)
-      ? this.sampleEssentials(filtered)
-      : filtered;
-    this.render(final);
-    this.updateToggleButtonText(filtered.length);
+    // Only curate the initial view. A category or query must show every match.
+    const browsing = cats.size === 0 && !q;
+    this.render(browsing && !this.showAll ? this.sampleEssentials(filtered) : filtered);
+    this.updateToggleButtonText(browsing ? filtered.length : 0);
   }
 
   private observeReveal(section: Element): void {

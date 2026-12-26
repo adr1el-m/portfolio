@@ -156,10 +156,6 @@ export class LoadingManager {
         if (!img.hasAttribute('height') && img.naturalHeight > 0) {
           img.setAttribute('height', String(img.naturalHeight));
         }
-        // Provide aspect-ratio hint when possible
-        if (!img.style.aspectRatio && img.naturalWidth > 0 && img.naturalHeight > 0) {
-          img.style.aspectRatio = `${img.naturalWidth}/${img.naturalHeight}`;
-        }
       });
 
       // Handle error event

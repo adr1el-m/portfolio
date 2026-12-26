@@ -76,6 +76,7 @@ export class HonorsGallery {
     const organizer = card.dataset.organizer || '';
     const projectTitle = card.dataset.projectTitle || '';
     const images = parseJsonArray(card.dataset.images || '[]');
+    const ribbon = card.querySelector('.award-ribbon')?.textContent?.trim();
     const hay = normalize(`${title} ${subtitle} ${description} ${organizer} ${projectTitle}`);
 
     return {
@@ -86,7 +87,7 @@ export class HonorsGallery {
       organizer,
       images,
       projectTitle,
-      isWin: /\b(won|winner|champion|placed|place|runner|top\s*5|awardee|2nd|3rd)\b/.test(hay),
+      isWin: Boolean(ribbon && ribbon !== 'Participant'),
       isHackathon: /\bhackathon|start-a-ton|technovation|datawave|hack-it|hackercup\b/.test(hay),
       isAI: /\b(ai|data|agentic|gemini|llama|machine learning|analytics|voice)\b/.test(hay),
     };
@@ -131,23 +132,22 @@ export class HonorsGallery {
     const wins = this.honors.filter((honor) => honor.isWin).length;
     const hackathons = this.honors.filter((honor) => honor.isHackathon).length;
     const media = this.honors.filter((honor) => honor.images.length).length;
-    const projectLinked = this.honors.filter((honor) => honor.projectTitle).length;
 
     const overview = document.createElement('div');
     overview.className = 'honors-overview';
     overview.innerHTML = `
       <div class="honors-stats" aria-label="Honors summary">
-        <div><strong>${this.honors.length}</strong><span>Total honors</span></div>
+        <div><strong>${this.honors.length}</strong><span>Entries</span></div>
         <div><strong>${wins}</strong><span>Recognitions</span></div>
         <div><strong>${hackathons}</strong><span>Hackathons</span></div>
-        <div><strong>${projectLinked || media}</strong><span>Project/media stories</span></div>
+        <div><strong>${media}</strong><span>With images</span></div>
       </div>
       <div class="honors-filter-bar" role="toolbar" aria-label="Filter honors">
         ${[
         ['all', 'All'],
         ['wins', 'Recognitions'],
         ['hackathons', 'Hackathons'],
-        ['media', 'With Media'],
+        ['media', 'With images'],
       ].map(([value, label]) => `
           <button type="button" class="honors-filter${value === 'all' ? ' active' : ''}" data-honor-filter="${value}" aria-pressed="${value === 'all' ? 'true' : 'false'}">${label}</button>
         `).join('')}
@@ -193,6 +193,8 @@ export class HonorsGallery {
     document.querySelectorAll<HTMLElement>('.year-group').forEach((group) => {
       const visibleCards = group.querySelectorAll<HTMLElement>('.achievement-card:not([hidden])');
       group.hidden = visibleCards.length === 0;
+      const count = group.querySelector('.award-count');
+      if (count) count.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? 'entry' : 'entries'}`;
     });
   }
 
@@ -216,7 +218,7 @@ export class HonorsGallery {
       .honors-stats div {
         padding: 14px;
         border-radius: 12px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+        background: var(--surface);
         border: 1px solid rgba(255, 255, 255, 0.08);
       }
 
@@ -326,12 +328,9 @@ export class HonorsGallery {
       }
 
       @media (max-width: 430px) {
-        .honors-stats {
-          grid-template-columns: 1fr;
-        }
-
-        .honors-filter {
-          flex: 1 1 auto;
+        .honors-filter-bar {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
     `;

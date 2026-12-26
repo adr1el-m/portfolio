@@ -38,8 +38,7 @@ export class ContactFlow {
     card.innerHTML = `
       <div class="contact-flow-header">
         <div>
-          <span class="contact-flow-eyebrow">Open to</span>
-          <h2 id="contact-flow-title">Contact</h2>
+          <h2 id="contact-flow-title">Send a message</h2>
         </div>
       </div>
       <div class="contact-flow-reasons" role="group" aria-label="Contact reason">

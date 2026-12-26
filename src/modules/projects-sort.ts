@@ -38,16 +38,12 @@ export class ProjectsSorter {
     groups.className = 'project-groups';
     groups.append(
       this.createGroup({
-        title: 'Featured Builds',
-        eyebrow: `${featured.length} selected projects`,
-        description: 'Competition-tested apps, AI products, civic tools, and shipped demos that best represent my current work.',
+        title: 'Apps and competition projects',
         className: 'project-list--featured',
         items: featured,
       }),
       this.createGroup({
-        title: 'Other Experiments',
-        eyebrow: `${experiments.length} learning builds`,
-        description: 'Coursework, prototypes, UI recreations, and smaller explorations that show range without crowding the main showcase.',
+        title: 'Coursework and experiments',
         className: 'project-list--experiments',
         items: experiments,
       }),
@@ -64,8 +60,6 @@ export class ProjectsSorter {
 
   private createGroup(options: {
     title: string;
-    eyebrow: string;
-    description: string;
     className: string;
     items: HTMLLIElement[];
   }): HTMLElement {
@@ -77,20 +71,14 @@ export class ProjectsSorter {
     header.className = 'project-group-header';
 
     const text = document.createElement('div');
-    const eyebrow = document.createElement('p');
-    eyebrow.className = 'project-group-eyebrow';
-    eyebrow.textContent = options.eyebrow;
 
     const title = document.createElement('h3');
     title.className = 'h3 project-group-title';
     title.id = this.slugify(options.title);
     title.textContent = options.title;
 
-    const description = document.createElement('p');
-    description.className = 'project-group-description';
-    description.textContent = options.description;
 
-    text.append(eyebrow, title, description);
+    text.append(title);
     header.append(text);
 
     const list = document.createElement('ul');

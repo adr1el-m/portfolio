@@ -175,11 +175,11 @@ export class CommandPalette {
       },
       {
         id: 'more-places-to-visit',
-        title: 'More Places to Visit',
-        subtitle: 'Explore Papers, presentations, and study reviewers',
+        title: 'Live sites',
+        subtitle: 'Explore Orbit, GuroUP, Papers and SPUI',
         group: 'Navigate',
         icon: 'compass-outline',
-        keywords: 'more places papers study reviewers presentations subdomain resources',
+        keywords: 'live sites orbit guroup papers spui study reviewers presentations subdomain resources',
         action: () => navigateToPage('destinations'),
       },
       {

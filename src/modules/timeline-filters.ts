@@ -1,14 +1,6 @@
 type TimelineFilter = 'all' | 'education' | 'experience' | 'scholarship';
 
-const FILTERS: Array<{ key: TimelineFilter; label: string }> = [
-  { key: 'all', label: 'All' },
-  { key: 'education', label: 'Education' },
-  { key: 'experience', label: 'Experience' },
-  { key: 'scholarship', label: 'Scholarships' },
-];
-
 export class TimelineFilters {
-  private active: TimelineFilter = 'all';
 
   constructor() {
     this.init();
@@ -16,22 +8,10 @@ export class TimelineFilters {
 
   private init(): void {
     const background = document.querySelector<HTMLElement>('article.background');
-    const firstSection = background?.querySelector<HTMLElement>('.timeline-section');
-    if (!background || !firstSection || background.querySelector('.timeline-filter-bar')) return;
+    const bar = background?.querySelector<HTMLElement>('.timeline-filter-bar');
+    if (!background || !bar) return;
 
     this.categorizeSections(background);
-
-    const bar = document.createElement('div');
-    bar.className = 'timeline-filter-bar';
-    bar.setAttribute('role', 'toolbar');
-    bar.setAttribute('aria-label', 'Filter background timeline');
-    bar.innerHTML = FILTERS.map((filter) => `
-      <button type="button" class="timeline-filter${filter.key === this.active ? ' active' : ''}" data-timeline-filter="${filter.key}" aria-pressed="${filter.key === this.active ? 'true' : 'false'}">
-        ${filter.label}
-      </button>
-    `).join('');
-
-    firstSection.insertAdjacentElement('beforebegin', bar);
     bar.addEventListener('click', (event) => {
       const button = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-timeline-filter]');
       if (!button) return;
@@ -55,7 +35,6 @@ export class TimelineFilters {
   }
 
   private apply(filter: TimelineFilter): void {
-    this.active = filter;
     document.querySelectorAll<HTMLButtonElement>('[data-timeline-filter]').forEach((button) => {
       const isActive = button.dataset.timelineFilter === filter;
       button.classList.toggle('active', isActive);

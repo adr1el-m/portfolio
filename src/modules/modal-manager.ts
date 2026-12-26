@@ -2,7 +2,7 @@ import type { AchievementData, ProjectData } from '@/types';
 import { logger } from '@/config';
 import { SecurityManager } from '@/modules/security';
 import { setPortfolioContext } from '@/modules/portfolio-actions';
-import { renderProjectDescription } from '@/data/project-case-studies';
+import { renderProjectPanel } from './project-panel';
 import { getProjectProof } from '@/data/project-profiles';
 import { lockDialogScroll } from './dialog-accessibility';
 
@@ -34,6 +34,7 @@ export class ModalManager {
   private dateLocEl: HTMLElement | null = null;
   private images: string[] = [];
   private currentIndex = 0;
+  private projectImageTimer?: number;
   private achievementWebpImages: string[] = [];
   private achievementJpegImages: string[] = [];
   private projectWebpImages: string[] = [];
@@ -299,11 +300,11 @@ export class ModalManager {
     const needle = this.normalizeTitle(title);
     if (!needle) return false;
 
-    const target = Array.from(document.querySelectorAll<HTMLElement>('.project-item')).find((item) => {
-      const itemTitle = item.querySelector('.project-title')?.textContent?.trim() || '';
-      const normalized = this.normalizeTitle(itemTitle);
-      return normalized.includes(needle) || needle.includes(normalized);
-    });
+    // Prefer the exact title for related entries like Kita-Kita and its Agentic edition.
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.project-item'));
+    const name = (item: HTMLElement) => this.normalizeTitle(item.querySelector('.project-title')?.textContent || '');
+    const target = items.find(item => name(item) === needle)
+      ?? items.find(item => name(item).includes(needle) || needle.includes(name(item)));
 
     if (!target) return false;
     const data = this.getProjectData(target);
@@ -339,6 +340,25 @@ export class ModalManager {
 
     // Project modal close button
     projectCloseBtn?.addEventListener('click', () => this.closeProjectModal());
+
+    // Reveal newly opened notes without shifting the gallery or the page behind it.
+    const panel = projectModal?.querySelector<HTMLElement>('.project-modal-info');
+    panel?.addEventListener('click', event => {
+      const details = event.target instanceof Element
+        ? event.target.closest('summary')?.closest('details') : null;
+      if (!details || details.open) return;
+      requestAnimationFrame(() => {
+        if (!details.open || !panel.clientHeight) return;
+        const bounds = details.getBoundingClientRect();
+        const viewport = panel.getBoundingClientRect();
+        if (bounds.bottom > viewport.bottom) {
+          panel.scrollBy({
+            top: bounds.top - viewport.top - 16,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          });
+        }
+      });
+    });
     
     // Project modal backdrop click
     projectModal?.addEventListener('click', (e) => {
@@ -357,6 +377,21 @@ export class ModalManager {
     projectNextBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       this.navigateProjectNext();
+    });
+
+    // Ensure Escape closes active project or achievement modals regardless of focus
+    document.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (projectModal?.classList.contains('active')) {
+        e.preventDefault();
+        this.closeProjectModal();
+        return;
+      }
+      const achievementModal = document.getElementById('achievementModal');
+      if (achievementModal?.classList.contains('active')) {
+        e.preventDefault();
+        this.closeAchievementModal();
+      }
     });
   }
 
@@ -651,7 +686,7 @@ export class ModalManager {
 
   private getProjectData(element: HTMLElement): ProjectData | null {
     const title = element.querySelector('.project-title')?.textContent || '';
-    const category = element.querySelector('.project-category')?.textContent || '';
+    const category = element.dataset.category || '';
     const imagesStr = element.getAttribute('data-images') || '[]';
     const webpImagesStr = element.getAttribute('data-webp-images') || '[]';
     const description = element.getAttribute('data-description') || '';
@@ -678,6 +713,7 @@ export class ModalManager {
         liveUrl,
         codedexUrl: codedexUrl || undefined,
         docsUrl: docsUrl || undefined,
+        summary: element.dataset.summary,
         proof: getProjectProof(title),
       };
     } catch (e) {
@@ -687,6 +723,7 @@ export class ModalManager {
   }
 
   public openProjectModal(data: ProjectData): void {
+    clearTimeout(this.projectImageTimer);
     logger.log('Opening project modal for:', data.title);
     setPortfolioContext('project', data.title);
     this.previousFocus = document.activeElement as HTMLElement | null;
@@ -709,39 +746,8 @@ export class ModalManager {
     const projectImage = document.getElementById('project-modal-image') as HTMLImageElement;
     this.projectSourceWebpEl = document.querySelector('.project-image-webp');
     this.projectSourceJpegEl = document.querySelector('.project-image-jpeg');
-    const projectTitle = document.getElementById('project-modal-title');
-    const projectDescription = document.querySelector('.project-info-description');
-    const projectTechStack = document.querySelector('.tech-stack');
-    const projectGithub = document.querySelector('.project-github') as HTMLAnchorElement;
-    const projectLive = document.querySelector('.project-live') as HTMLAnchorElement;
-
-    // Ensure Codédex button exists in links container
-    const linksContainer = document.querySelector('.project-info-links') as HTMLElement;
-    let projectCodedex = document.querySelector('.project-codedex') as HTMLAnchorElement | null;
-    if (linksContainer && !projectCodedex) {
-      projectCodedex = document.createElement('a');
-      projectCodedex.className = 'project-link project-codedex';
-      projectCodedex.target = '_blank';
-      projectCodedex.rel = 'noopener noreferrer';
-      projectCodedex.setAttribute('aria-label', 'View Codédex post (opens in new tab)');
-      projectCodedex.style.display = 'none';
-      projectCodedex.innerHTML = `${ICONS.edit} View Codédex Post`;
-      linksContainer.appendChild(projectCodedex);
-    }
-    let projectDevpost = document.querySelector('.project-devpost') as HTMLAnchorElement | null;
-    if (linksContainer && !projectDevpost) {
-      projectDevpost = document.createElement('a');
-      projectDevpost.className = 'project-link project-devpost';
-      projectDevpost.target = '_blank';
-      projectDevpost.rel = 'noopener noreferrer';
-      projectDevpost.setAttribute('aria-label', 'View Devpost submission (opens in new tab)');
-      projectDevpost.style.display = 'none';
-      projectDevpost.innerHTML = `${ICONS.trophy} Devpost Submission`;
-      linksContainer.appendChild(projectDevpost);
-    }
-
-    const currentImageNum = document.querySelector('.current-image-number');
-    const totalImagesNum = document.querySelector('.total-images');
+    const panel = projectModal?.querySelector<HTMLElement>('.project-modal-info');
+    if (panel) renderProjectPanel(panel, data, ICONS);
     const imageContainer = document.querySelector('.project-gallery-image-container') as HTMLElement;
 
     // Clean up any image error placeholders that may overlay the media container
@@ -752,111 +758,10 @@ export class ModalManager {
       if (skeleton) skeleton.remove();
     }
 
-    // Set project data
-    if (projectTitle) projectTitle.textContent = data.title;
-
-    // Update modal link buttons (GitHub/Live) based on project data
-    const ghLink = document.querySelector('.project-link.project-github') as HTMLAnchorElement | null;
-    const liveLink = document.querySelector('.project-link.project-live') as HTMLAnchorElement | null;
-    if (ghLink) {
-      if (data.githubUrl) {
-        ghLink.href = data.githubUrl;
-        ghLink.style.display = '';
-      } else {
-        ghLink.style.display = 'none';
-      }
-    }
-    if (liveLink) {
-      if (data.liveUrl) {
-        const isVideoDemo = /youtube\.com|youtu\.be/i.test(data.liveUrl) || data.title.trim() === 'GeneSync';
-        liveLink.href = data.liveUrl;
-        liveLink.setAttribute('aria-label', isVideoDemo ? 'Watch demo video (opens in new tab)' : 'View live demo (opens in new tab)');
-        liveLink.innerHTML = `${ICONS.external} ${isVideoDemo ? 'Demo Video' : 'Live Demo'}`;
-        liveLink.style.display = '';
-      } else {
-        liveLink.style.display = 'none';
-      }
-    }
-    const docsLink = document.querySelector('.project-link.project-docs') as HTMLAnchorElement | null;
-    if (docsLink) {
-      if (data.docsUrl) {
-        docsLink.href = data.docsUrl;
-        docsLink.innerHTML = `${ICONS.document} Documentation`;
-        docsLink.style.display = '';
-      } else {
-        docsLink.style.display = 'none';
-      }
-    }
-    const devpostLink = document.querySelector('.project-link.project-devpost') as HTMLAnchorElement | null;
-    if (devpostLink) {
-      if (data.title.trim() === 'FinanceWise') {
-        devpostLink.href = 'https://devpost.com/software/financewise';
-        devpostLink.style.display = '';
-      } else {
-        devpostLink.style.display = 'none';
-      }
-    }
-    if (projectDescription) renderProjectDescription(projectDescription as HTMLElement, data);
-    this.renderProjectProof(data);
-    if (projectTechStack) projectTechStack.innerHTML = data.technologies;
-    
-    // Update image counter
-    if (currentImageNum) currentImageNum.textContent = '1';
-    if (totalImagesNum) totalImagesNum.textContent = this.images.length.toString();
-
-    // Show media controls (image slider or video)
-    const prevBtn = document.querySelector('.project-gallery-prev') as HTMLElement;
-    const nextBtn = document.querySelector('.project-gallery-next') as HTMLElement;
-    const counter = document.querySelector('.project-gallery-counter') as HTMLElement;
     const projectVideo = document.getElementById('project-modal-video') as HTMLVideoElement;
-
-    if (data.videoUrl) {
-      // Hide slider controls when video is present
-      if (prevBtn) prevBtn.style.display = 'none';
-      if (nextBtn) nextBtn.style.display = 'none';
-      if (counter) counter.style.display = 'none';
-    } else {
-      if (this.images.length > 1) {
-        if (prevBtn) prevBtn.style.display = 'flex';
-        if (nextBtn) nextBtn.style.display = 'flex';
-        if (counter) counter.style.display = 'block';
-      } else {
-        if (prevBtn) prevBtn.style.display = 'none';
-        if (nextBtn) nextBtn.style.display = 'none';
-        if (counter) counter.style.display = 'none';
-      }
-    }
-
-    // Handle GitHub link
-    if (projectGithub) {
-      if (data.githubUrl) {
-        projectGithub.href = data.githubUrl;
-        projectGithub.style.display = 'inline-flex';
-      } else {
-        projectGithub.style.display = 'none';
-      }
-    }
-
-    // Handle Live Demo link
-    if (projectLive) {
-      if (data.liveUrl) {
-        projectLive.href = data.liveUrl;
-        projectLive.style.display = 'inline-flex';
-      } else {
-        projectLive.style.display = 'none';
-      }
-    }
-
-    // Handle Codédex link (dynamic button)
-    const codedexAnchor = document.querySelector('.project-codedex') as HTMLAnchorElement | null;
-    if (codedexAnchor) {
-      if (data.codedexUrl) {
-        codedexAnchor.href = data.codedexUrl;
-        codedexAnchor.style.display = 'inline-flex';
-      } else {
-        codedexAnchor.style.display = 'none';
-      }
-    }
+    const hasSlides = !data.videoUrl && this.images.length > 1;
+    projectModal?.querySelectorAll<HTMLElement>('.project-gallery-prev, .project-gallery-next')
+      .forEach(button => { button.style.display = hasSlides ? 'flex' : 'none'; });
 
     // Set initial media (video or image)
     if (data.videoUrl && projectVideo) {
@@ -906,6 +811,7 @@ export class ModalManager {
         }
       }
 
+      projectImage.style.opacity = '1';
       projectImage.src = firstSrc;
       projectImage.srcset = firstJpeg;
       projectImage.sizes = '(max-width: 768px) 95vw, 70vw';
@@ -918,6 +824,7 @@ export class ModalManager {
       projectModal.style.display = 'flex';
       projectModal.setAttribute('aria-hidden', 'false');
       projectModal.removeAttribute('inert');
+      projectModal.querySelectorAll('.project-modal-info, .project-modal-wrapper').forEach(el => { el.scrollTop = 0; });
       projectModal.setAttribute('tabindex', '-1');
       projectModal.querySelector<HTMLElement>('.project-modal-close')?.focus({ preventScroll: true });
       logger.log('Modal opened for project:', data.title);
@@ -926,26 +833,12 @@ export class ModalManager {
     this.releaseScroll ??= lockDialogScroll();
   }
 
-  private renderProjectProof(data: ProjectData): void {
-    const section = document.querySelector<HTMLElement>('.project-proof');
-    if (!section) return;
-    const proof = data.proof;
-    if (!proof) {
-      section.hidden = true;
-      section.textContent = '';
-      return;
-    }
-    section.hidden = false;
-    const facts = [
-      ['Role', proof.role], ['Team', proof.team], ['Timeframe', proof.timeframe],
-      ['Constraint', proof.constraints], ['Outcome', proof.outcome], ['Architecture', proof.architecture],
-    ];
-    section.innerHTML = `<h3>Project proof</h3><dl>${facts.map(([label, value]) => `<div><dt>${this.escapeHtml(label)}</dt><dd>${this.escapeHtml(value)}</dd></div>`).join('')}</dl>${proof.evidence?.length ? `<div class="project-proof-links">${proof.evidence.map((item) => `<a href="${this.escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(item.label)} ↗</a>`).join('')}${proof.caseStudyUrl ? `<a href="${this.escapeHtml(proof.caseStudyUrl)}">Read case study →</a>` : ''}</div>` : ''}`;
-  }
-
   private closeProjectModal(): void {
     const projectModal = document.getElementById('projectModal');
     const projectVideo = document.getElementById('project-modal-video') as HTMLVideoElement | null;
+
+    const replay = projectModal?.querySelector<HTMLDetailsElement>('.pass-replay');
+    if (replay) replay.open = false;
 
     // Stop and reset video audio when closing modal
     if (projectVideo) {
@@ -1005,7 +898,8 @@ export class ModalManager {
     // Update image with fade effect
     projectImage.style.opacity = '0';
     projectImage.style.removeProperty('aspect-ratio');
-    setTimeout(() => {
+    clearTimeout(this.projectImageTimer);
+    this.projectImageTimer = window.setTimeout(() => {
       if (this.projectSourceWebpEl) {
         if (webpSrc) {
           this.projectSourceWebpEl.srcset = webpSrc;
@@ -1025,6 +919,7 @@ export class ModalManager {
         }
       }
 
+      projectImage.alt = `${document.getElementById('project-modal-title')?.textContent}, image ${this.currentIndex + 1}`;
       projectImage.src = src;
       projectImage.srcset = jpegSrc;
       projectImage.sizes = '(max-width: 768px) 95vw, 70vw';

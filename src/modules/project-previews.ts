@@ -10,7 +10,7 @@ function escapeHtml(value: string): string {
 function cleanDescription(value: string | null): string {
   if (!value) return '';
   return value
-    .replace(/&#10;/g, ' ')
+    .split(/(?:&#10;|\n|Build:|Outcome:)/, 1).join('')
     .replace(/\b(Purpose|Build|Outcome):/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -60,10 +60,9 @@ export class ProjectPreviews {
       preview.innerHTML = `
         <div class="project-preview-topline">
           <span>${escapeHtml(category)}</span>
-          ${item.hasAttribute('data-featured') ? '<strong>Featured</strong>' : ''}
         </div>
         <div class="project-preview-name">${escapeHtml(title)}</div>
-        <p>${escapeHtml(description || 'Portfolio-ready project preview and implementation notes available in the details modal.')}</p>
+        <p>${escapeHtml(description || 'Open this project for details.')}</p>
         ${tech.length ? `<div class="project-preview-tech">${tech.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
       `;
 

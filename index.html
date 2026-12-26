@@ -11,12 +11,12 @@
 
   <!-- SEO Meta Tags -->
   <meta name="description"
-    content="Adriel Magalona is a PUP BS Computer Science student, DOST-SEI scholar, full-stack developer, and AI builder focused on civic tech, healthcare, fintech, and practical software projects.">
+    content="Adriel Magalona is a full-stack developer and DOST-SEI scholar at PUP Manila. Explore his mobile apps, web platforms, and satellite hardware projects.">
   <meta name="keywords"
     content="Adriel Magalona, Full-stack Developer, Web Developer, AI Engineer, Machine Learning, Software Engineer, Portfolio, Tech Projects, Innovation, Philippines">
   <meta name="author" content="Adriel Magalona">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="hsl(240, 2%, 13%)">
+  <meta name="theme-color" content="#09090b">
   <link rel="canonical" href="https://adrielmagalona.com">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/images/pwa/icon-192x192.png">
@@ -24,11 +24,11 @@
   <!-- Open Graph Meta Tags (Facebook, LinkedIn, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adrielmagalona.com">
-  <meta property="og:title" content="Adriel Magalona - Full-stack Developer & AI Builder">
+  <meta property="og:title" content="Adriel Magalona | Full-stack developer">
   <meta property="og:description"
-    content="PUP BS Computer Science student, DOST-SEI scholar, full-stack developer, and AI builder. Explore selected projects, technical contributions, and competition awards.">
-  <meta property="og:image" content="https://adrielmagalona.com/images/og-card.jpg">
-  <meta property="og:image:alt" content="Adriel Magalona — full-stack developer and AI builder, surrounded by hackathon and project highlights">
+    content="Adriel Magalona is a full-stack developer and DOST-SEI scholar at PUP Manila. Explore his mobile apps, web platforms, and satellite hardware projects.">
+  <meta property="og:image" content="https://adrielmagalona.com/images/portfolio-preview.jpg">
+  <meta property="og:image:alt" content="Adriel Magalona, full-stack developer in Metro Manila, against Earth at night">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Adriel Magalona Portfolio">
@@ -37,11 +37,11 @@
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://adrielmagalona.com">
-  <meta name="twitter:title" content="Adriel Magalona - Full-stack Developer & AI Builder">
+  <meta name="twitter:title" content="Adriel Magalona | Full-stack developer">
   <meta name="twitter:description"
-    content="PUP BS Computer Science student, DOST-SEI scholar, full-stack developer, and AI builder. Explore selected projects, technical contributions, and competition awards.">
-  <meta name="twitter:image" content="https://adrielmagalona.com/images/og-card.jpg">
-  <meta name="twitter:image:alt" content="Adriel Magalona — full-stack developer and AI builder, surrounded by hackathon and project highlights">
+    content="Adriel Magalona is a full-stack developer and DOST-SEI scholar at PUP Manila. Explore his mobile apps, web platforms, and satellite hardware projects.">
+  <meta name="twitter:image" content="https://adrielmagalona.com/images/portfolio-preview.jpg">
+  <meta name="twitter:image:alt" content="Adriel Magalona, full-stack developer in Metro Manila, against Earth at night">
   <meta name="twitter:creator" content="@adrielmagalona">
   <meta name="twitter:site" content="@adrielmagalona">
 
@@ -51,7 +51,7 @@
   <meta name="format-detection" content="telephone=no">
 
   <!-- Content Security Policy will be set by server headers -->
-  <title>Adriel Magalona - Full-stack Developer & AI Builder | Portfolio</title>
+  <title>Adriel Magalona | Full-stack developer</title>
   <link rel="icon" href="/images/my-avatar.avif" type="image/avif">
 
   <!-- One build-generated schema graph; source cards remain the canonical portfolio facts. -->
@@ -61,13 +61,13 @@
   <style id="critical-css">
     :root {
       --bg-gradient-onyx: linear-gradient(to bottom right, hsl(240, 1%, 25%) 3%, hsl(0, 0%, 19%) 97%);
-      --bg-gradient-jet: linear-gradient(to bottom right, hsla(240, 1%, 18%, 0.251) 0%, hsla(240, 2%, 11%, 0) 100%), hsl(240, 2%, 13%);
+      --bg-gradient-jet: linear-gradient(to bottom right, hsla(240, 1%, 18%, 0.251) 0%, hsla(240, 2%, 11%, 0) 100%), #09090b;
       --border-gradient-onyx: linear-gradient(to bottom right, hsl(0, 0%, 25%) 0%, hsla(0, 0%, 25%, 0) 50%);
       --text-gradient-yellow: linear-gradient(to right, hsl(45, 100%, 72%), hsl(35, 100%, 68%));
 
       --jet: hsl(0, 0%, 22%);
       --onyx: hsl(240, 1%, 17%);
-      --eerie-black-1: hsl(240, 2%, 13%);
+      --eerie-black-1: #09090b;
       --eerie-black-2: hsl(240, 2%, 12%);
       --smoky-black: hsl(0, 0%, 7%);
       --white-1: hsl(0, 0%, 100%);
@@ -278,12 +278,17 @@
     }
   </style>
 
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/fonts.css">
+
   <!-- Preload and load main stylesheet -->
   <link rel="preload" href="/style.css" as="style">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/styles/portfolio-enhancements.css">
   <link rel="stylesheet" href="/styles/portfolio-theme.css">
   <link rel="stylesheet" href="/styles/stage.css">
+  <link rel="stylesheet" href="/styles/live-sites.css">
   <!-- Decides before first paint whether the intro renders (home only) and
        which page shows first, so deep links never flash the About page.
        Inline for speed; allowed by its sha256 in vercel.json (verified by scripts/verify-csp-hashes.mjs). -->
@@ -292,10 +297,9 @@
 
   <!-- Images declare their loading priority at the point of use. -->
 
-  <!-- Use system fonts instead of Google Fonts to avoid CSP issues -->
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+      font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif);
     }
 
     /* Visually hidden class for screen readers */
@@ -415,203 +419,190 @@
       </div>
     </div>
   </noscript>
-  <canvas id="particle-background" aria-hidden="true"></canvas>
-  <!-- Cinematic intro: kinetic wordmark + orbiting proof. Hidden on deep links by the inline head script. -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-width">
+      <a class="stage-mark" href="/" aria-label="Adriel Magalona, home">
+        <svg viewBox="0 0 65 36" width="58" height="32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 33 19 3h9l2 22L43 3h8l-1 16L60 3h5l-5 30h-7l3-16-10 16h-5l1-16-10 16H22l-.5-6h-10L8 33zm15-12h6l-.6-9z"/></svg>
+      </a>
+      <button type="button" class="menu-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Navigation menu"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="/projects" data-nav-link>Projects</a>
+        <a href="/destinations" data-nav-link data-nav-target="destinations">Live sites</a>
+        <a href="/about" data-nav-link>About</a>
+        <a href="/background" data-nav-link data-nav-target="background">Experience</a>
+        <a href="/about#honors-title" data-honors>Honors</a>
+        <details class="more-links">
+          <summary>More <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></summary>
+          <div>
+            <a href="/stack" data-nav-link>Stack</a>
+            <a href="/gear" data-nav-link>Gear</a>
+            <a href="/files/resume.pdf" data-resume-preview>Résumé</a>
+          </div>
+        </details>
+      </div>
+      <a class="stage-nav-cta" href="/contact" data-nav-link data-nav-target="contact">Let’s talk <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></a>
+    </div>
+  </nav>
   <header class="stage" id="stage" data-stage aria-labelledby="stage-title">
-    <div class="stage-bg" aria-hidden="true">
-      <div class="stage-aurora"></div>
-      <div class="stage-grid"></div>
-      <div class="stage-vignette"></div>
-    </div>
-
-    <nav class="stage-nav" aria-label="Intro shortcuts">
-      <a class="stage-mark" href="/" aria-label="Adriel Magalona, home"><span>AM</span></a>
-      <ul class="stage-nav-links">
-        <li><a href="/projects" data-stage-page="projects">Work</a></li>
-        <li><a href="/background" data-stage-page="background">Background</a></li>
-        <li><a href="/stack" data-stage-page="stack">Stack</a></li>
-        <li><a href="/about" data-stage-page="about" data-stage-anchor=".achievements">Honors</a></li>
-      </ul>
-      <a class="stage-nav-cta" href="/contact" data-stage-page="contact">Let&rsquo;s talk</a>
-    </nav>
-
-    <svg class="stage-rings" data-stage-rings aria-hidden="true" focusable="false" viewBox="-700 -400 1400 800" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="stage-ring-a" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#e8c879" stop-opacity="0" />
-          <stop offset="0.35" stop-color="#e8c879" />
-          <stop offset="0.7" stop-color="#ff7a45" />
-          <stop offset="1" stop-color="#ff7a45" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="stage-ring-b" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#8f7bff" stop-opacity="0" />
-          <stop offset="0.45" stop-color="#8f7bff" />
-          <stop offset="1" stop-color="#4fd1c5" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <g class="stage-rings-plane" data-stage-plane>
-        <ellipse class="stage-ring stage-ring--base" cx="0" cy="0" rx="560" ry="230" />
-        <ellipse class="stage-ring stage-ring--a" cx="0" cy="0" rx="560" ry="230" pathLength="100" />
-        <ellipse class="stage-ring stage-ring--b" cx="0" cy="0" rx="610" ry="290" pathLength="100" />
-        <ellipse class="stage-ring stage-ring--faint" cx="0" cy="0" rx="470" ry="170" />
-      </g>
-    </svg>
-
-    <ul class="stage-orbit" data-orbit aria-label="Highlights from competitions and projects">
-      <li class="orbit-card" style="--i:0"><a href="/honors/2025/technovation-summit-2025-start-up-hackathon" data-orbit-honor="Technovation Summit 2025 Start-up Hackathon"><img src="/images/orbit/technovation-champion.webp" srcset="/images/orbit/technovation-champion.webp 400w, /images/orbit/technovation-champion@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>National Champion</b>Technovation Summit 2025</span></a></li>
-      <li class="orbit-card" style="--i:1"><a href="/case-studies/odrs" data-orbit-route><img src="/images/orbit/odrs.webp" srcset="/images/orbit/odrs.webp 400w, /images/orbit/odrs@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Case study</b>Online Document Request System</span></a></li>
-      <li class="orbit-card" style="--i:2"><a href="/honors/2026/appcon-2026-best-in-pitching" data-orbit-honor="AppCon 2026 — Best in Pitching"><img src="/images/orbit/appcon-pitching.webp" srcset="/images/orbit/appcon-pitching.webp 400w, /images/orbit/appcon-pitching@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Best in Pitching</b>AppCon 2026</span></a></li>
-      <li class="orbit-card" style="--i:3"><a href="/case-studies/genesync" data-orbit-route><img src="/images/orbit/genesync.webp" srcset="/images/orbit/genesync.webp 400w, /images/orbit/genesync@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Algorithms</b>GeneSync</span></a></li>
-      <li class="orbit-card" style="--i:4"><a href="/honors/2025/bpi-datawave-hackathon-2025" data-orbit-honor="BPI DataWave Hackathon 2025"><img src="/images/orbit/bpi-datawave.webp" srcset="/images/orbit/bpi-datawave.webp 400w, /images/orbit/bpi-datawave@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>3rd Place</b>BPI DataWave 2025</span></a></li>
-      <li class="orbit-card" style="--i:5"><a href="/projects" data-orbit-project="Paperazzi"><img src="/images/orbit/paperazzi.webp" srcset="/images/orbit/paperazzi.webp 400w, /images/orbit/paperazzi@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Flutter · Document AI</b>Paperazzi</span></a></li>
-      <li class="orbit-card" style="--i:6"><a href="/honors/2026/start-a-ton-data-ai-innovation-challenge" data-orbit-honor="START-a-TON: Data &amp; AI Innovation Challenge"><img src="/images/orbit/start-a-ton-champion.webp" srcset="/images/orbit/start-a-ton-champion.webp 400w, /images/orbit/start-a-ton-champion@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Champion</b>START-a-TON 2026</span></a></li>
-      <li class="orbit-card" style="--i:7"><a href="/case-studies/dokq" data-orbit-route><img src="/images/orbit/dokq.webp" srcset="/images/orbit/dokq.webp 400w, /images/orbit/dokq@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Healthcare</b>DokQ</span></a></li>
-      <li class="orbit-card" style="--i:8"><a href="/honors/2025/hack-it-the-new-era-of-banking-hackathon" data-orbit-honor="Hack-it: The New Era of Banking Hackathon"><img src="/images/orbit/hack-it.webp" srcset="/images/orbit/hack-it.webp 400w, /images/orbit/hack-it@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>2nd Runner-Up</b>Hack-it Banking Hackathon</span></a></li>
-      <li class="orbit-card" style="--i:9"><a href="/projects" data-orbit-project="Green Pulse"><img src="/images/orbit/green-pulse.webp" srcset="/images/orbit/green-pulse.webp 400w, /images/orbit/green-pulse@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Sustainability</b>Green Pulse</span></a></li>
-      <li class="orbit-card" style="--i:10"><a href="/honors/2025/spark-rush-2025-google-developer-groups-on-campus-polytechnic-university-of-the-philippines" data-orbit-honor="Spark Rush 2025"><img src="/images/orbit/spark-rush.webp" srcset="/images/orbit/spark-rush.webp 400w, /images/orbit/spark-rush@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>2nd Runner-Up</b>GDG Spark Rush 2025</span></a></li>
-      <li class="orbit-card" style="--i:11"><a href="/case-studies/lingaplink" data-orbit-route><img src="/images/orbit/lingap-link.webp" srcset="/images/orbit/lingap-link.webp 400w, /images/orbit/lingap-link@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Case study</b>LingapLink</span></a></li>
-      <li class="orbit-card orbit-card--extra" style="--i:12"><a href="/honors/2024/entrepreneurship-educators-association-hackathon" data-orbit-honor="Entrepreneurship Educators Association Hackathon"><img src="/images/orbit/eneda.webp" srcset="/images/orbit/eneda.webp 400w, /images/orbit/eneda@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>3rd Place</b>EEA Hackathon</span></a></li>
-      <li class="orbit-card orbit-card--extra" style="--i:13"><a href="/honors/2025/de-la-salle-university-hackercup" data-orbit-honor="De La Salle University Hackercup"><img src="/images/orbit/dlsu-hackercup.webp" srcset="/images/orbit/dlsu-hackercup.webp 400w, /images/orbit/dlsu-hackercup@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Top 10</b>DLSU Hackercup</span></a></li>
-      <li class="orbit-card orbit-card--extra" style="--i:14"><a href="/honors/2025/agentic-ai-hackathon-2025" data-orbit-honor="Agentic AI Hackathon 2025"><img src="/images/orbit/agentic-ai.webp" srcset="/images/orbit/agentic-ai.webp 400w, /images/orbit/agentic-ai@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Top 5</b>Agentic AI Hackathon</span></a></li>
-      <li class="orbit-card orbit-card--extra" style="--i:15"><a href="/honors/2026/saan-sa-pinas-a-satellite-imagery-puzzler" data-orbit-honor="SAAN SA PINAS? A Satellite Imagery Puzzler"><img src="/images/orbit/geospectrum.webp" srcset="/images/orbit/geospectrum.webp 400w, /images/orbit/geospectrum@2x.webp 600w" sizes="(max-width: 720px) 124px, 250px" alt="" width="400" height="280" decoding="async" fetchpriority="low"><span class="orbit-tag"><b>Winner</b>Philippine Space Week</span></a></li>
-    </ul>
-
-    <div class="stage-center" data-stage-center>
-      <p class="stage-kicker"><span class="stage-pulse" aria-hidden="true"></span>Open to internships &amp; collaborations</p>
-      <h1 id="stage-title" class="stage-wordmark" data-wordmark aria-label="Adriel Magalona">
-        <span class="wm-line" aria-hidden="true"><span class="wm-char" style="--c:0">A</span><span class="wm-char" style="--c:1">D</span><span class="wm-char" style="--c:2">R</span><span class="wm-char" style="--c:3">I</span><span class="wm-char" style="--c:4">E</span><span class="wm-char" style="--c:5">L</span></span>
-        <span class="wm-line wm-line--grad" aria-hidden="true" style="--chars:8"><span class="wm-char" style="--c:6;--k:0">M</span><span class="wm-char" style="--c:7;--k:1">A</span><span class="wm-char" style="--c:8;--k:2">G</span><span class="wm-char" style="--c:9;--k:3">A</span><span class="wm-char" style="--c:10;--k:4">L</span><span class="wm-char" style="--c:11;--k:5">O</span><span class="wm-char" style="--c:12;--k:6">N</span><span class="wm-char" style="--c:13;--k:7">A</span></span>
-      </h1>
-      <p class="stage-lede">
-        Full-stack developer &amp; AI builder from Manila. I turn hackathon weekends into
-        <span class="stage-rotator" data-rotator aria-hidden="true"><span class="stage-rotator-word">shipped products</span></span><span class="visually-hidden">: shipped products, healthcare tools, civic tech, and fintech prototypes</span>
-      </p>
-      <div class="stage-actions">
-        <a class="stage-btn stage-btn--primary" href="/projects" data-stage-page="projects" data-magnetic>
-          <span>Explore the work</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="stage-btn stage-btn--ghost" href="/resume" data-resume-preview data-magnetic><span>Résumé</span></a>
-        <a class="stage-btn stage-btn--ghost" href="/contact" data-stage-page="contact" data-magnetic><span>Say hello</span></a>
+    <div class="stage-hero">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="site-width">
+        <div class="stage-copy">
+          <p class="availability">Open to internships</p>
+          <h1 id="stage-title">Adriel <span>Magalona</span></h1>
+          <p class="stage-lede"><strong>Full-stack developer</strong> in Metro Manila. I build web and mobile apps and help run a weather satellite ground station.</p>
+          <div class="stage-actions">
+            <a class="stage-btn stage-btn--primary" href="#work">View work <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
+            <a class="stage-btn" href="/files/resume.pdf" data-resume-preview><svg width="17" height="18" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h9l5 5v13H3zM12 2v6h5M6 12h8m-8 4h6"/></svg>Résumé</a>
+            <a class="hero-social" href="https://github.com/adr1el-m" target="_blank" rel="noopener" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.16c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.06a4.5 4.5 0 0 1 1.18 3.1c0 4.43-2.69 5.4-5.25 5.69.41.35.78 1.06.78 2.14v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+            <a class="hero-social" href="https://www.linkedin.com/in/adriel-magalona-0546b9318/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm1.5 9v11.5H7V9zm1.75-5.7a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 1 0 0-4.2zM9.3 9v11.5H13v-6.1c0-3.4 4.1-3.5 4.1 0v6.1h3.6v-6.9c0-5.7-5.6-5.9-7.8-3V9Z"/></svg></a>
+          </div>
+        </div>
+        <div class="portrait-scene">
+          <img class="hero-photo" src="/images/portrait/adriel-800.webp" alt="Adriel Magalona" width="800" height="1000" fetchpriority="high">
+          <a class="orbiter" href="https://orbit.adrielmagalona.com/#overview" aria-label="Explore our satellite images on Orbit" target="_blank" rel="noopener">
+            <svg viewBox="-22 -22 44 44" width="39" height="39" aria-hidden="true" fill="currentColor"><g transform="rotate(32)"><path d="M-19-5h12V5h-12zM7-5h12V5H7zM-4-6h8V6h-8zM-6 8q6 10 12 0z"/><path d="M-7 0H7M0 10v4" stroke="currentColor" stroke-width="2"/><path d="M-15-5V5m4-10V5M11-5V5m4-10V5M-19 0h12M7 0h12" stroke="#13273e" stroke-width=".8"/></g></svg>
+            <span>Explore Orbit ↗</span>
+          </a>
+        </div>
       </div>
     </div>
-
-    <dl class="stage-stats" data-stage-stats>
-      <div class="stage-stat"><dt>Honors &amp; awards</dt><dd><span data-count="honors">27</span></dd></div>
-      <div class="stage-stat"><dt>Podium finishes</dt><dd><span data-count="podiums">11</span></dd></div>
-      <div class="stage-stat"><dt>Hackathon champion</dt><dd><span data-count="champions">2</span>&times;</dd></div>
-    </dl>
-
-    <div class="stage-marquee" aria-hidden="true">
-      <div class="stage-marquee-track">
-        <span>BPI DataWave</span><i></i><span>Technovation Summit</span><i></i><span>AppCon 2026</span><i></i><span>START-a-TON</span><i></i><span>GDG Spark Rush</span><i></i><span>DLSU Hackercup</span><i></i><span>Hack-it</span><i></i><span>Agentic AI Hackathon</span><i></i><span>Philippine Space Week</span><i></i><span>Apple Swift Student Challenge</span><i></i>
+    <section class="selected-work site-width" id="work" aria-labelledby="work-title">
+      <div class="work-heading">
+        <h2 id="work-title">Selected work</h2>
+        <a href="/projects" data-all-projects>All projects <span data-count="projects">23</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
       </div>
-    </div>
-
-    <a class="stage-scroll" href="#main-content" data-stage-scroll>
-      <span class="stage-scroll-line" aria-hidden="true"></span>
-      <span>Scroll</span>
-    </a>
+      <div class="selected-work-grid">
+        <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="Paperazzi">
+          <span class="cover"><img src="/images/covers/paperazzi.webp" alt="" width="1120" height="630"></span>
+          <strong>Paperazzi</strong>
+          <small>I built the Flutter scanner, integrated Apple Vision, and turned blueprint scans into editable vectors.</small>
+          <b>Best in Pitching, AppCon 2026</b>
+        </button>
+        <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="SagapSat Pass Console">
+          <span class="cover"><img src="/images/covers/sagapsat.webp" alt="" width="1120" height="630"></span>
+          <strong>SagapSat Pass Console</strong>
+          <small>I wrote ESP32 firmware and a Python bridge to show when a weather satellite receiver gains or loses frame lock.</small>
+          <b>1 of 3 winners, Velxio × DFRobot 2026</b>
+        </button>
+        <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="LingapLink">
+          <span class="cover"><img src="/images/covers/lingaplink.webp" alt="" width="1120" height="630"></span>
+          <strong>LingapLink</strong>
+          <small>I connected AI-assisted triage to our appointment system and led the live demo.</small>
+          <b>National champion, Technovation 2025</b>
+        </button>
+      </div>
+    </section>
+    <section class="sites-teaser site-width" aria-labelledby="teaser-heading">
+      <div class="work-heading">
+        <h2 id="teaser-heading">Live sites</h2>
+        <a href="/destinations" data-open-sites>Explore sites <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="teaser-list">
+        <a href="/destinations#orbit" data-open-sites="orbit"><img src="/images/sites/orbit.svg" alt="" width="32" height="32"><span>Orbit<small>orbit.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#guroup" data-open-sites="guroup"><img src="/images/sites/guroup.svg" alt="" width="32" height="32"><span>GuroUP<small>guroup.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#papers" data-open-sites="papers"><img src="/images/sites/papers.svg" alt="" width="32" height="32"><span>Papers<small>papers.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#spui" data-open-sites="spui"><img src="/images/sites/spui.png" alt="" width="32" height="32"><span>SPUI<small>spui.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </header>
 
   <main id="main-content" tabindex="-1">
     <div class="main-content">
-
-
-      <nav class="navbar" role="navigation" aria-label="Main navigation">
-
-        <a class="nav-mark" href="/" aria-label="Adriel Magalona, home"><span>AM</span></a>
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link data-mobile-label="About" aria-label="Navigate to About section"
-              aria-current="page">About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-mobile-label="Stack" aria-label="Navigate to Tech Stack section">Stack</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-mobile-label="Bio" aria-label="Navigate to Background section">Background</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-mobile-label="Work" aria-label="Navigate to Projects section">Projects</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-mobile-label="Gear" aria-label="Navigate to Gear section">Gear</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-nav-target="destinations" data-mobile-label="More" aria-label="Navigate to More Places to Visit section">More</button>
-          </li>
-
-        </ul>
-
-        <a class="nav-cta" href="/resume" data-resume-preview>R&eacute;sum&eacute;</a>
-
-      </nav>
-
-
       <article id="about" class="about active" data-page="about">
 
-        <header>
+        <header class="page-hero">
           <h2 class="h2 article-title">About me</h2>
         </header>
 
         <div class="about-introduction">
         <section class="recruiter-cta" aria-labelledby="recruiter-cta-title">
           <div class="recruiter-cta-copy">
-            <p class="recruiter-cta-eyebrow">Available for internships &amp; collaborations</p>
-            <h3 id="recruiter-cta-title" class="h3 recruiter-cta-title">I build web apps that make everyday tasks easier.</h3>
-            <p>I’m Adriel, a Computer Science student at PUP and DOST-SEI scholar in the Philippines. My work spans school services, healthcare prototypes, and AI-assisted tools.</p>
+            <h3 id="recruiter-cta-title" class="h3 recruiter-cta-title">I’m a computer science student at PUP Manila and a DOST-SEI scholar.</h3>
+            <p>I started building software in high school. At the University of Makati, I made a way for students to request documents online and track them without another trip to the office.</p>
+            <p>These days, I work across mobile apps, web services, and hardware. In Metro Manila, my team and I use a Raspberry Pi and a radio receiver to capture images from passing weather satellites.</p>
           </div>
-          <div class="recruiter-cta-actions" aria-label="Recruiter actions">
-            <a class="recruiter-cta-primary" href="/projects">View selected work <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></a>
-            <a class="recruiter-cta-secondary" href="/resume" data-resume-preview>View resume</a>
+          <div class="recruiter-cta-actions" aria-label="Projects and contact">
+            <a class="recruiter-cta-primary" href="/projects">View projects</a>
+            <a class="recruiter-cta-secondary" href="/resume" data-resume-preview>View résumé</a>
             <a class="recruiter-cta-secondary" href="mailto:dagsmagalona@gmail.com">Contact me</a>
-            <button class="recruiter-cta-secondary pwa-install-button" type="button" data-pwa-install hidden>Install for offline review</button>
+            <button class="recruiter-cta-secondary pwa-install-button" type="button" data-pwa-install hidden>Save for offline viewing</button>
           </div>
 
         </section>
 
-      <figure class="stage-portrait about-portrait">
-        <div class="portrait-halo" aria-hidden="true"></div>
-        <img src="/images/portrait/adriel-800.webp"
-          srcset="/images/portrait/adriel-480.webp 480w, /images/portrait/adriel-800.webp 800w"
-          sizes="(max-width: 800px) min(88vw, 440px), 480px"
-          alt="Adriel Magalona in a charcoal blazer and white shirt"
-          width="800" height="1000" loading="lazy" decoding="async">
-      </figure>
+        <figure class="about-portrait" aria-label="Competition photos">
+          <img src="/images/honors/2025/bpi-datawave/1.avif" alt="Adriel holding the BPI DataWave prize" width="600" height="720" loading="lazy" decoding="async">
+          <figcaption>
+            <span aria-live="polite">BPI DataWave 2025</span>
+            <button type="button" aria-label="Previous competition photo" data-step="-1">←</button>
+            <button type="button" aria-label="Next competition photo" data-step="1">→</button>
+          </figcaption>
+        </figure>
         </div>
+
+        <section class="portfolio-highlights" id="highlights" aria-labelledby="highlights-title">
+          <div class="featured-projects-heading">
+            <h3 id="highlights-title" class="h3">Highlights</h3>
+          </div>
+          <ul class="highlights-list">
+            <li class="highlight-entry">
+              <time datetime="2026-09-28">September 28, 2026</time>
+              <div class="highlight-copy">
+                <h4 class="h4">Global Logic &amp; Reasoning Competition</h4>
+                <p>My solutions to the 2026 Qualification Round were selected for the competition’s featured submissions.</p>
+                <a href="https://gllrc.org/en/featured-submissions-qr-2026">View featured submissions <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
 
         <section class="featured-projects" aria-labelledby="featured-projects-title">
           <div class="featured-projects-heading">
-            <div><p class="featured-eyebrow">From the portfolio</p><h3 id="featured-projects-title" class="h3">Selected work</h3></div>
-            <a href="/projects">All projects <span aria-hidden="true">↗</span></a>
+            <h3 id="featured-projects-title" class="h3">Case studies</h3>
+            <a href="/projects">All projects</a>
           </div>
           <div class="featured-projects-grid">
             <a class="featured-project" href="/case-studies/odrs">
-              <div class="featured-project-media"><img src="/images/projects/odrs/1-800.webp" alt="Student document request system interface" width="800" height="361" loading="lazy" decoding="async"></div>
-              <div class="featured-project-copy"><p class="featured-eyebrow">Full-stack · Academic project</p><h4>Online Document Request System</h4><p>A student-and-staff workflow for submitting, tracking, and managing school document requests.</p><span class="featured-role">My role: full-stack implementation</span><span class="featured-link">Read case study <span aria-hidden="true">↗</span></span></div>
+              <div class="featured-project-media"><img src="/images/covers/odrs.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></div>
+              <div class="featured-project-copy"><h4>Online Document Request System</h4><p>I built a PHP and MySQL app where students submit requests and staff update their status.</p><span class="featured-role">Academic project</span><span class="featured-link">Read case study</span></div>
             </a>
             <a class="featured-project" href="/case-studies/worksight">
-              <div class="featured-project-media"><img src="/images/projects/worksight/1-800.webp" alt="WorkSight workplace analytics interface" width="800" height="375" loading="lazy" decoding="async"></div>
-              <div class="featured-project-copy"><p class="featured-eyebrow">Workplace analytics · Team project</p><h4>WorkSight</h4><p>A burnout-risk analytics prototype. Our team placed third in BPI DataWave 2025’s Future of Work category.</p><span class="featured-role">My role: product narrative, workflow &amp; pitch</span><span class="featured-link">Read case study <span aria-hidden="true">↗</span></span></div>
+              <div class="featured-project-media"><img src="/images/covers/worksight.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></div>
+              <div class="featured-project-copy"><h4>WorkSight</h4><p>I designed the workflow and pitched our burnout risk prototype. We placed third in the Future of Work category.</p><span class="featured-role">BPI DataWave 2025</span><span class="featured-link">Read case study</span></div>
             </a>
             <a class="featured-project" href="/case-studies/genesync">
-              <div class="featured-project-media"><img src="/images/projects/genesync/genesync-demo.poster.jpg" alt="GeneSync sequence alignment demo" width="640" height="360" loading="lazy" decoding="async"></div>
-              <div class="featured-project-copy"><p class="featured-eyebrow">Algorithms · Academic team project</p><h4>GeneSync</h4><p>An interactive exploration of biological sequence alignment, from scoring to visual traceback.</p><span class="featured-role">My role: Group 5 contributor</span><span class="featured-link">Read case study <span aria-hidden="true">↗</span></span></div>
+              <div class="featured-project-media"><img src="/images/covers/genesync.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></div>
+              <div class="featured-project-copy"><h4>GeneSync</h4><p>Our SwiftUI app lets students step through a sequence alignment and see how each score affects the result.</p><span class="featured-role">Group 5 project</span><span class="featured-link">Read case study</span></div>
             </a>
           </div>
         </section>
 
-        <!-- What I Do Section -->
+        <section class="current-work" aria-labelledby="current-work-title">
+          <div class="featured-projects-heading">
+            <h3 id="current-work-title" class="h3">Research and competitions</h3>
+            <time datetime="2026-11-06">Updated 6 November 2026</time>
+          </div>
+          <ul class="current-work-list">
+            <li class="current-work-item">
+              <h4 class="h4">WNI × Bunka Satellite Challenge</h4>
+              <p>I’ve received images from Meteor weather satellites with a Raspberry Pi and an RTL-SDR receiver. I’m checking timestamps and locations, and working on gaps in reception. Our draft study looks at cloud cover and rainfall around the Sierra Madre. It can’t establish whether the terrain caused the patterns we observed.</p>
+              <a href="https://orbit.adrielmagalona.com/#overview">Browse our satellite images on Orbit</a>
+            </li>
+            <li class="current-work-item">
+              <h4 class="h4">NASA Space Apps Challenge</h4>
+              <p>Our team, case.clO₂sed, proposed pairing observations from a Raspberry Pi station with NASA’s historical rainfall data. We’ve outlined the concept, “From Signal to Trend.” Implementation and analysis are still ahead.</p>
+            </li>
+            <li class="current-work-item">
+              <h4 class="h4">Kibo Robot Programming Challenge</h4>
+              <p>I’m developing Team Campagnolo’s controller for Int-Ball2. In version 1.1 of the hosted simulator, our v8 controller reached all eight Level 3 checkpoints and the goal, scoring 116.20 points in a practice run.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Development work Section -->
         <section class="service">
-          <h3 class="h3 service-title">What I Do</h3>
+          <h3 class="h3 service-title">What I do</h3>
 
           <ul class="service-list">
             <li class="service-item">
@@ -619,10 +610,8 @@
                 <div class="service-icon"><ion-icon name="code-slash-outline" aria-hidden="true"></ion-icon></div>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web Development</h4>
-                <p class="service-item-text">
-                  Building responsive websites and applications, from accessible interfaces to reliable backend services.
-                </p>
+                <h4 class="h4 service-item-title">Web development</h4>
+                <p class="service-item-text">I built the student and staff interfaces for the University of Makati document request system.</p>
               </div>
             </li>
 
@@ -631,10 +620,8 @@
                 <div class="service-icon"><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon></div>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">UI/UX Design</h4>
-                <p class="service-item-text">
-                  Designing clear layouts and intuitive interactions that help people complete tasks with confidence.
-                </p>
+                <h4 class="h4 service-item-title">Interface design</h4>
+                <p class="service-item-text">For WorkSight, I designed how teams move through the dashboard to review signs of burnout.</p>
               </div>
             </li>
 
@@ -643,10 +630,8 @@
                 <div class="service-icon"><ion-icon name="server-outline" aria-hidden="true"></ion-icon></div>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Database Management</h4>
-                <p class="service-item-text">
-                  Structuring application data and writing efficient queries to support reliable, maintainable products.
-                </p>
+                <h4 class="h4 service-item-title">Databases</h4>
+                <p class="service-item-text">I used MySQL to track school document requests and status changes.</p>
               </div>
             </li>
 
@@ -655,11 +640,8 @@
                 <div class="service-icon"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon></div>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">AI Integration</h4>
-                <p class="service-item-text">
-                  Implementing intelligent solutions using machine learning and AI APIs to create smarter, more
-                  responsive applications.
-                </p>
+                <h4 class="h4 service-item-title">AI integration</h4>
+                <p class="service-item-text">I implemented AI-assisted triage for LingapLink and presented the live demo at Technovation Summit.</p>
               </div>
             </li>
           </ul>
@@ -683,8 +665,8 @@
           <p class="github-heatmap-summary" data-github-summary>Loading GitHub contributions...</p>
         </section>
 
-        <section class="achievements">
-          <h3 class="h3 achievements-title">Honors, Awards & Participation</h3>
+        <section class="achievements" aria-labelledby="honors-title">
+          <h3 class="h3 achievements-title" id="honors-title">Honors and participation</h3>
 
           <!-- Awards organized by year with accordion -->
           <div class="awards-timeline">
@@ -693,11 +675,29 @@
             <div class="year-group">
               <button class="year-header active" data-year-toggle aria-expanded="true" aria-controls="awards-2026">
                 <span class="year-title">2026</span>
-                <span class="award-count">12 Awards</span>
+                <span class="award-count">13 entries</span>
                 <span class="toggle-icon">▼</span>
               </button>
-              <div id="awards-2026" class="year-content active" role="region" aria-label="2026 honors and awards" aria-hidden="false">
+              <div id="awards-2026" class="year-content active" role="region" aria-label="2026 honors and participation" aria-hidden="false">
                 <ul class="achievements-list">
+
+                  <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
+                    data-images='["/images/honors/2026/velxio-hackathon/hero-preview.avif", "/images/honors/2026/velxio-hackathon/winners-page.avif", "/images/honors/2026/velxio-hackathon/winner-email.avif", "/images/honors/2026/velxio-hackathon/circuit-simulation.avif", "/images/honors/2026/velxio-hackathon/oled-readout.avif"]'
+                    data-webp-images='["/images/honors/2026/velxio-hackathon/hero-preview.webp", "/images/honors/2026/velxio-hackathon/winners-page.webp", "/images/honors/2026/velxio-hackathon/winner-email.webp", "/images/honors/2026/velxio-hackathon/circuit-simulation.webp", "/images/honors/2026/velxio-hackathon/oled-readout.webp"]'
+                    data-organizer="Velxio × DFRobot"
+                    data-date="December 18, 2026" data-location="Online (Global)"
+                    data-description="Recognition: Selected as one of 3 winners out of 94 submissions from 22 countries (283 participants) in the Velxio Hackathon with DFRobot, receiving the DFRobot hardware components to build the bench instrument physically plus 12 months of Velxio Pro (worth $189).&#10;Scope: Designed a read-only weather satellite monitor using a FireBeetle 2 ESP32-E and a 128×64 OLED. The two DFRobot parts cost $23.80 at contest prices.&#10;Contribution: As the solo developer, Adriel Magalona adapted the circuit, programmed the ESP32, and built a Python USB bridge. The firmware tracks the computer and radio feed separately to detect stale readings.&#10;Outcome: The Velxio simulation replays seven readings from the November 4, 2026 Meteor-M2-3 pass. The receiver briefly locked onto the signal before losing sync. The archived capture yielded 135 validated CADU frames and a partial image."
+                    data-project-title="SagapSat Pass Console"
+                    data-live="https://velxio.dev/project/22e027de-fa9a-47af-8a02-b43dc329cc0c"
+                    data-blog="https://velxio.dev/hackathon/2026-11">
+                    <div class="award-ribbon">Winner</div>
+                    <div class="card-content">
+                      <h4 class="h4 card-title">Velxio × DFRobot Hackathon — Winner</h4>
+                      <p class="card-subtitle">SagapSat Pass Console • 1 of 3 Winners (94 Submissions, 22 Countries)</p>
+                      <p class="card-date"><ion-icon name="calendar-outline"></ion-icon> December 18, 2026</p>
+                      <p class="card-location"><ion-icon name="location-outline"></ion-icon> Online (Global)</p>
+                    </div>
+                  </li>
 
                   <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
                     data-images='["/images/honors/2026/appcon-paperazzi/best-in-pitching.avif", "/images/honors/2026/appcon-paperazzi/official-winners.avif", "/images/honors/2026/appcon-paperazzi/final-rankings.avif", "/images/honors/2026/appcon-paperazzi/pitching-paperazzi.avif"]'
@@ -705,7 +705,7 @@
                     data-organizer="AppCon 2026: Virtual AI Matsuri"
                     data-organization-logos='[{"src":"/images/honors/2026/appcon-paperazzi/paperazzi-icon.webp","alt":"Paperazzi app icon"}]'
                     data-date="September 25, 2026" data-location="Online"
-                    data-teammates='[{"name":"Vince Anjo Villar","role":"Multi-Role &amp; Strategy"},{"name":"Paul Henry M. Dacalan","role":"Developer"},{"name":"Ashley Nicole S. Fullero","role":"UI/UX Designer"},{"name":"Johna Mae Boligod","role":"Product Designer"}]'
+                    data-teammates='[{"name":"Vince Anjo Villar","role":"Multi-Role &amp; Strategy"},{"name":"Paul Henry M. Dacalan","role":"Developer"},{"name":"Ashley Nicole S. Fullero","role":"UI/UX Designer"},{"name":"Johna Mae Baligod","role":"Product Designer"}]'
                     data-description="Recognition: Won Best in Pitching at AppCon 2026, received the ₱10,000 special-award prize, and placed 3rd overall out of 11 teams with a final score of 76.&#10;Scope: Built Paperazzi, a Flutter-based legacy document intelligence prototype that turns scanned blueprints, field logs, and historical records into source-linked structured data and CAD-ready exports with human verification.&#10;Contribution: Developed the Flutter core pipeline, iOS Apple Vision integration, drawing vectorizer, and test suite for Team Cheezcribe.&#10;Outcome: Delivered a public repository and browser demo for a working capture, OCR, review, and export workflow under the Legacy Knowledge Digitization &amp; Asset Redefinition challenge."
                     data-project-title="Paperazzi"
                     data-github="https://github.com/adr1el-m/cheezcribe"
@@ -938,10 +938,10 @@
             <div class="year-group">
               <button class="year-header" data-year-toggle aria-expanded="false" aria-controls="awards-2025">
                 <span class="year-title">2025</span>
-                <span class="award-count">12 Awards</span>
+                <span class="award-count">12 entries</span>
                 <span class="toggle-icon">▼</span>
               </button>
-              <div id="awards-2025" class="year-content" role="region" aria-label="2025 honors and awards" aria-hidden="true" inert>
+              <div id="awards-2025" class="year-content" role="region" aria-label="2025 honors and participation" aria-hidden="true" inert>
                 <ul class="achievements-list">
 
                   <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
@@ -1175,7 +1175,7 @@
                     data-date="2025" data-location="Online"
 
               data-description="Participation: Joined the Green Pioneers Hackathon organized by YPStem.&#10;Scope: Developed Green Pulse, a sustainability-focused application for carbon tracking, eco-tips, and personal progress monitoring.&#10;Contribution: Helped translate environmental awareness into an interactive product experience."
-                    data-github="https://greenpioneers.devpost.com/?" data-project-title="Green Pulse">
+                    data-github="https://greenpioneers.devpost.com/" data-project-title="Green Pulse">
                     <div class="award-ribbon">Participant</div>
                     <div class="card-content">
                       <h4 class="h4 card-title">Green Pioneers Hackathon</h4>
@@ -1193,10 +1193,10 @@
             <div class="year-group">
               <button class="year-header" data-year-toggle aria-expanded="false" aria-controls="awards-2024">
                 <span class="year-title">2024</span>
-                <span class="award-count">3 Awards</span>
+                <span class="award-count">3 entries</span>
                 <span class="toggle-icon">▼</span>
               </button>
-              <div id="awards-2024" class="year-content" role="region" aria-label="2024 honors and awards" aria-hidden="true" inert>
+              <div id="awards-2024" class="year-content" role="region" aria-label="2024 honors and participation" aria-hidden="true" inert>
                 <ul class="achievements-list">
 
                   <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
@@ -1283,14 +1283,9 @@
 
       <article id="stack" class="stack" data-page="stack">
 
-        <header class="page-hero" data-kicker="02 — Tools I reach for">
-          <h2 id="tech-stack-title" class="h2 article-title">Tech Stack &amp; Tools</h2>
+        <header class="page-hero">
+          <h2 id="tech-stack-title" class="h2 article-title">Tech stack</h2>
         </header>
-
-        <div class="fx-marquee" aria-hidden="true">
-          <div class="fx-marquee-row"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Flutter</span><span>Firebase</span><span>Python</span><span>Tailwind CSS</span><span>Gemini</span><span>Express.js</span><span>Vite</span><span>Swift</span><span>JavaScript</span><span>MySQL</span><span>Java</span><span>PHP</span><span>C++</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Flutter</span><span>Firebase</span><span>Python</span><span>Tailwind CSS</span><span>Gemini</span><span>Express.js</span><span>Vite</span><span>Swift</span><span>JavaScript</span><span>MySQL</span><span>Java</span><span>PHP</span><span>C++</span></div>
-          <div class="fx-marquee-row"><span>C#</span><span>C</span><span>HTML</span><span>CSS</span><span>Angular</span><span>Three.js</span><span>Bootstrap</span><span>Chart.js</span><span>Recharts</span><span>Firestore</span><span>Expo Go</span><span>Arduino</span><span>Git</span><span>GitHub</span><span>ESLint</span><span>Prettier</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>C#</span><span>C</span><span>HTML</span><span>CSS</span><span>Angular</span><span>Three.js</span><span>Bootstrap</span><span>Chart.js</span><span>Recharts</span><span>Firestore</span><span>Expo Go</span><span>Arduino</span><span>Git</span><span>GitHub</span><span>ESLint</span><span>Prettier</span><span>TypeScript</span><span>React</span><span>Next.js</span></div>
-        </div>
 
         <section class="tech-stack-section" aria-labelledby="tech-stack-title">
           <div class="stack-controls" role="toolbar" aria-label="Filter tech stack">
@@ -1316,90 +1311,16 @@
 
       <article id="background" class="background" data-page="background">
 
-        <header class="page-hero" data-kicker="03 — Where I&rsquo;ve been">
-          <h2 class="h2 article-title">Background & Experience</h2>
+        <header class="page-hero">
+          <h2 class="h2 article-title">Experience and education</h2>
         </header>
 
-        <section class="timeline-section">
-
-          <div class="section-header">
-            <div class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d="M12 3 1.75 8.35 12 13.7l8-4.17V16h2V8.35L12 3Zm-6 9.37v3.9c0 1.53 2.68 3.48 6 3.48s6-1.95 6-3.48v-3.9l-6 3.13-6-3.13Z" />
-              </svg>
-            </div>
-            <h3 class="h3 section-title">Education Journey</h3>
-            <div class="section-line"></div>
-          </div>
-
-          <div class="timeline-container">
-
-            <div class="timeline-item" data-timeline-item>
-              <div class="timeline-content">
-                <div class="timeline-badge current">Current</div>
-                <div class="school-provider"><div class="school-logo"><img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Polytechnic University of the Philippines</h4></div>
-                <span class="timeline-period">2024 — 2028</span>
-                <div class="timeline-tags">
-                  <span class="tag">Computer Science</span>
-                  <span class="tag">Software Development</span>
-                  <span class="tag">Algorithms</span>
-                </div>
-                <p class="timeline-text">
-                  Embarked on a journey of Computer Science. The program equipped me with cutting-edge skills in
-                  software development, algorithms, and data structures, preparing me to be at the forefront of
-                  technological innovation.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item" data-timeline-item>
-              <div class="timeline-content">
-                <div class="school-provider"><div class="school-logo"><img src="/images/logos/umak.webp" alt="University of Makati logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">University of Makati</h4></div>
-                <span class="timeline-period">2022 — 2024</span>
-                <div class="timeline-tags">
-                  <span class="tag">TVL Programming</span>
-                  <span class="tag">Web Development</span>
-                  <span class="tag">C++</span>
-                  <span class="tag">JAVA</span>
-                </div>
-                <p class="timeline-text">
-                  Delved into the Computer Programming track under the Technical Vocational Livelihood (TVL) strand,
-                  where I honed my expertise in essential programming languages and frameworks such as HTML, CSS, PHP,
-                  XAMPP, C++, and JAVA.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item" data-timeline-item>
-              <div class="timeline-content">
-                <div class="school-provider"><div class="school-logo"><img src="/images/logos/benigno.webp" alt="Benigno Ninoy S. Aquino High School logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Benigno "Ninoy" S. Aquino High School</h4></div>
-                <span class="timeline-period">2018 — 2022</span>
-                <div class="timeline-tags">
-                  <span class="tag">C++</span>
-                  <span class="tag">Visual Basic</span>
-                  <span class="tag">.NET</span>
-                </div>
-                <p class="timeline-text">
-                  Pursued computer programming from 8th to 10th grade, mastering the fundamentals of C++, Visual
-                  Basic/.NET, and other core technologies. This early exposure fostered my passion for coding and laid
-                  the groundwork for my future in the tech industry.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item" data-timeline-item>
-              <div class="timeline-content">
-                <div class="school-provider"><div class="school-logo"><img src="/images/logos/ERES.webp" alt="East Rembo Elementary School logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">East Rembo Elementary School</h4></div>
-                <span class="timeline-period">2012 — 2018</span>
-                <p class="timeline-text">
-                  Foundation years where I developed curiosity and passion for learning.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-        </section>
+        <div class="timeline-filter-bar" role="group" aria-label="Filter background timeline">
+          <button type="button" class="timeline-filter active" data-timeline-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="timeline-filter" data-timeline-filter="education" aria-pressed="false">Education</button>
+          <button type="button" class="timeline-filter" data-timeline-filter="experience" aria-pressed="false">Experience</button>
+          <button type="button" class="timeline-filter" data-timeline-filter="scholarship" aria-pressed="false">Scholarships</button>
+        </div>
 
         <section class="timeline-section">
 
@@ -1409,7 +1330,7 @@
                 <path d="M9 4a2 2 0 0 0-2 2v1H5a3 3 0 0 0-3 3v2.2l8.83 1.96c.77.17 1.57.17 2.34 0L22 12.2V10a3 3 0 0 0-3-3h-2V6a2 2 0 0 0-2-2H9Zm6 3H9V6h6v1ZM2 14.25V17a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2.75l-8.4 1.87a7.5 7.5 0 0 1-3.2 0L2 14.25Z" />
               </svg>
             </div>
-            <h3 class="h3 section-title">Professional Experience</h3>
+            <h3 class="h3 section-title">Experience</h3>
             <div class="section-line"></div>
           </div>
 
@@ -1432,12 +1353,75 @@
                   <span class="tag">Team Collaboration</span>
                   <span class="tag">Problem Solving</span>
                 </div>
-                <p class="timeline-text">
-                  Workflow Architect at Eskwelabs, automating pitch‑deck creation and investor outreach for funding. I
-                  design cross‑team workflows using Google technologies and n8n to streamline processes, improve
-                  reliability, and document standards that enhance operational efficiency.
-                </p>
+                <p class="timeline-text">I used n8n and Google tools to automate pitch deck creation and investor outreach. I also documented how the teams used those workflows.</p>
                 <div style="clear: both;"></div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <section class="timeline-section">
+
+          <div class="section-header">
+            <div class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 3 1.75 8.35 12 13.7l8-4.17V16h2V8.35L12 3Zm-6 9.37v3.9c0 1.53 2.68 3.48 6 3.48s6-1.95 6-3.48v-3.9l-6 3.13-6-3.13Z" />
+              </svg>
+            </div>
+            <h3 class="h3 section-title">Education</h3>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="timeline-container">
+
+            <div class="timeline-item" data-timeline-item>
+              <div class="timeline-content">
+                <div class="timeline-badge current">Current</div>
+                <div class="school-provider"><div class="school-logo"><img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Polytechnic University of the Philippines</h4></div>
+                <span class="timeline-period">2024 — 2028</span>
+                <div class="timeline-tags">
+                  <span class="tag">Computer Science</span>
+                  <span class="tag">Software Development</span>
+                  <span class="tag">Algorithms</span>
+                </div>
+                <p class="timeline-text">My computer science coursework covers software development, algorithms and data structures.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-timeline-item>
+              <div class="timeline-content">
+                <div class="school-provider"><div class="school-logo"><img src="/images/logos/umak.webp" alt="University of Makati logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">University of Makati</h4></div>
+                <span class="timeline-period">2022 — 2024</span>
+                <div class="timeline-tags">
+                  <span class="tag">TVL Programming</span>
+                  <span class="tag">Web Development</span>
+                  <span class="tag">C++</span>
+                  <span class="tag">Java</span>
+                </div>
+                <p class="timeline-text">I took the TVL Computer Programming track and built web applications with HTML, CSS, PHP and XAMPP. I also studied C++ and Java.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-timeline-item>
+              <div class="timeline-content">
+                <div class="school-provider"><div class="school-logo"><img src="/images/logos/benigno.webp" alt="Benigno Ninoy S. Aquino High School logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Benigno "Ninoy" S. Aquino High School</h4></div>
+                <span class="timeline-period">2018 — 2022</span>
+                <div class="timeline-tags">
+                  <span class="tag">C++</span>
+                  <span class="tag">Visual Basic</span>
+                  <span class="tag">.NET</span>
+                </div>
+                <p class="timeline-text">I learned C++ and Visual Basic .NET in programming classes from Grades 8 to 10.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-timeline-item>
+              <div class="timeline-content">
+                <div class="school-provider"><div class="school-logo"><img src="/images/logos/ERES.webp" alt="East Rembo Elementary School logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">East Rembo Elementary School</h4></div>
+                <span class="timeline-period">2012 — 2018</span>
+
               </div>
             </div>
 
@@ -1508,80 +1492,58 @@
 
       <article id="projects" class="projects" data-page="projects">
 
-        <header class="page-hero" data-kicker="04 — Projects &amp; prototypes">
+        <header class="page-hero">
           <h2 class="h2 article-title">Projects</h2>
         </header>
 
         <section class="projects">
 
-          <section class="selected-work" aria-labelledby="selected-work-title">
-            <div class="selected-work-intro">
-              <p class="selected-work-kicker">Start here</p>
-              <h3 id="selected-work-title">A few places to start.</h3>
-              <p>Explore the problem, my contribution, and the implementation behind each project.</p>
-            </div>
-            <div class="selected-work-grid">
-              <button class="selected-work-card" type="button" data-open-project="WorkSight">
-                <span>AI · Product thinking</span><strong>WorkSight</strong><small>Helps teams understand workplace burnout risk through guided analytics.</small><b>View project details →</b>
-              </button>
-              <button class="selected-work-card" type="button" data-open-project="Online Document Request System">
-                <span>Full-stack · School services</span><strong>Online Document Request System</strong><small>Replaces manual school-document requests with a clear tracked process.</small><b>View project details →</b>
-              </button>
-              <button class="selected-work-card" type="button" data-open-project="GeneSync">
-                <span>Algorithms · Team delivery</span><strong>GeneSync</strong><small>Visualizes global biological sequence alignment for an academic product demo.</small><b>View project details →</b>
-              </button>
-            </div>
-          </section>
-
-          <!-- Project filters removed -->
+          <!-- Reserve the lazy explorer before the archive can enter the viewport. -->
+          <div class="project-explorer-slot" data-project-explorer-host></div>
 
           <ul class="project-list">
 
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Mobile App"
-              data-images='["/images/projects/paperazzi/hero.avif", "/images/projects/paperazzi/dashboard.avif", "/images/projects/paperazzi/scan-pipeline.avif", "/images/projects/paperazzi/document-understanding.avif", "/images/projects/paperazzi/verification.avif", "/images/projects/paperazzi/drawing-intelligence.avif", "/images/projects/paperazzi/export.avif"]'
-              data-webp-images='["/images/projects/paperazzi/hero.webp", "/images/projects/paperazzi/dashboard.webp", "/images/projects/paperazzi/scan-pipeline.webp", "/images/projects/paperazzi/document-understanding.webp", "/images/projects/paperazzi/verification.webp", "/images/projects/paperazzi/drawing-intelligence.webp", "/images/projects/paperazzi/export.webp"]'
-              data-description="Purpose: Help teams turn aging blueprints, field logs, and archive scans into structured information that can be checked against the source.&#10;Team: Built by Team Cheezcribe for AppCon 2026; my role covered the Flutter core pipeline, iOS Apple Vision integration, drawing vectorizer, and tests.&#10;Build: A Flutter app that moves from document capture and on-device OCR through source-linked human review to JSON, CSV, SVG, DXF, and PDF exports; the web demo uses a server-side vision proxy.&#10;Outcome: Won Best in Pitching and placed 3rd overall among 11 teams at AppCon 2026."
+            <li class="project-item active" data-featured="true" data-summary="An ESP32 display that shows when a weather satellite receiver locks onto a signal and starts saving frames." data-filter-item data-category="Hardware"
+              data-images='["/images/projects/sagapsat-pass-console/circuit-simulation.avif", "/images/projects/sagapsat-pass-console/oled-readout.avif"]'
+              data-webp-images='["/images/projects/sagapsat-pass-console/circuit-simulation.webp", "/images/projects/sagapsat-pass-console/oled-readout.webp"]'
+              data-description="Purpose: Show weather satellite operators whether the receiver has frame lock, is saving frames, or has stopped reporting data.&#10;Developer: Adriel Magalona built SagapSat Pass Console as a solo project using a recording from his WNI ground station.&#10;Build: A FireBeetle 2 ESP32-E drives a 128×64 I²C OLED. Its firmware replays seven SatDump readings from the November 4, 2026 Meteor-M2-3 pass. A Python bridge supplies read-only USB telemetry in live mode.&#10;Outcome: One of three winners from 94 Velxio × DFRobot entries across 22 countries. The archive recorded 135 validated CADU frames and a partial image. The replay and serial input were verified in simulation."
+              data-technologies="ESP32 • C++ (Arduino) • SSD1306 OLED • I2C • Python • PySerial • Velxio"
+              data-live="https://velxio.dev/project/22e027de-fa9a-47af-8a02-b43dc329cc0c"
+              data-docs="https://velxio.dev/hackathon/2026-11">
+              <a href="#">
+                <figure class="project-img">
+                  <img src="/images/covers/sagapsat.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
+                </figure>
+                <h3 class="project-title">SagapSat Pass Console</h3>
+              </a>
+            </li>
+
+            <li class="project-item active" data-featured="true" data-summary="Turn old blueprints into editable CAD drawings and verify field records against the original scan." data-filter-item data-category="Mobile App"
+              data-images='["/images/projects/paperazzi/hero.avif", "/images/projects/paperazzi/dashboard.avif", "/images/projects/paperazzi/scan-pipeline.avif", "/images/projects/paperazzi/document-understanding.avif", "/images/projects/paperazzi/verification.avif", "/images/projects/paperazzi/drawing-intelligence.avif", "/images/projects/paperazzi/export.avif", "/images/projects/paperazzi/team.avif"]'
+              data-webp-images='["/images/projects/paperazzi/hero.webp", "/images/projects/paperazzi/dashboard.webp", "/images/projects/paperazzi/scan-pipeline.webp", "/images/projects/paperazzi/document-understanding.webp", "/images/projects/paperazzi/verification.webp", "/images/projects/paperazzi/drawing-intelligence.webp", "/images/projects/paperazzi/export.webp", "/images/projects/paperazzi/team.webp"]'
+              data-description="Purpose: Help teams turn aging blueprints, field logs, and archive scans into structured information that can be checked against the source.&#10;Team: Team Cheezcribe included Vince Anjo Villar (strategy and pitch), Paul Henry M. Dacalan (web), Adriel Magalona (Flutter), Ashley Nicole S. Fullero (UI/UX), and Johna Mae Baligod (product design).&#10;Build: A Flutter app that moves from document capture and on-device OCR through source-linked human review to JSON, CSV, SVG, DXF, and PDF exports; the web demo uses a server-side vision proxy.&#10;Outcome: Won Best in Pitching and placed 3rd overall among 11 teams at AppCon 2026."
               data-technologies="Flutter • Dart • Swift • Apple Vision • Kotlin • ML Kit • Vercel"
               data-github="https://github.com/adr1el-m/cheezcribe"
               data-live="https://paperazzi-appcon.vercel.app/app/"
               data-docs="https://github.com/adr1el-m/cheezcribe#readme">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <picture>
-                    <source type="image/avif" srcset="/images/projects/paperazzi/card.avif">
-                    <source type="image/webp" srcset="/images/projects/paperazzi/card.webp">
-                    <img src="/images/projects/paperazzi/card.webp" alt="Paperazzi document intelligence app by Team Cheezcribe" loading="lazy" decoding="async" width="800" height="600">
-                  </picture>
+                  <img src="/images/covers/paperazzi.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Paperazzi</h3>
               </a>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="PHP"
+            <li class="project-item active" data-summary="A request tracker for students and staff at the University of Makati." data-filter-item data-category="PHP"
               data-images='["/images/projects/odrs/1.avif", "/images/projects/odrs/2.avif", "/images/projects/odrs/3.avif", "/images/projects/odrs/4.avif", "/images/projects/odrs/5.avif", "/images/projects/odrs/6.avif"]' data-webp-images='["/images/projects/odrs/1.webp", "/images/projects/odrs/2.webp", "/images/projects/odrs/3.webp", "/images/projects/odrs/4.webp", "/images/projects/odrs/5.webp", "/images/projects/odrs/6.webp"]'
 
-              data-description="Purpose: Digitize document requests for Grade 12 students at the University of Makati Higher School.&#10;Build: PHP and MySQL system with authentication, request tracking, status updates, and admin controls.&#10;Outcome: Reduced manual coordination by giving students and staff a clearer workflow for submitting, processing, and monitoring school documents."
+              data-description="Purpose: Digitize document requests for Grade 12 students at the University of Makati Higher School.&#10;Build: Students sign in to submit a request and track its status. Staff review requests in an admin dashboard and update the same MySQL record as each document moves through processing.&#10;Outcome: Reduced manual coordination by giving students and staff a clearer workflow for submitting, processing, and monitoring school documents."
               data-technologies="PHP • MySQL • JavaScript • HTML/CSS • Bootstrap"
               data-github="https://github.com/adr1el-m/Online-Document-Request-System" data-live="">
               <a href="#">
 
                 <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <picture>
-                    <source type="image/avif"
-                      srcset="/images/projects/odrs/1-400.avif 400w, /images/projects/odrs/1-800.avif 800w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <source type="image/webp"
-                      srcset="/images/projects/odrs/1-400.webp 400w, /images/projects/odrs/1-800.webp 800w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <img src="/images/projects/odrs/1-400.avif"
-                      alt="Online Document Request System - University of Makati" loading="lazy" decoding="async"
-                      width="400" height="300">
-                  </picture>
+                  <img src="/images/covers/odrs.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
 
                 <h3 class="project-title">Online Document Request System</h3>
@@ -1590,357 +1552,260 @@
               </a>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="Software" data-images='[]'
+            <li class="project-item active" data-summary="A C++ reservation system for finding flights, calculating fares, and booking seats." data-images='["/images/covers/merc.webp"]' data-filter-item data-category="Software"
               data-webp-images='[]'
 
-              data-description="Purpose: Simulate the core workflow of an airline reservation system in C++.&#10;Build: Console application for flight search, passenger records, fare computation, discounts, taxes, and payment simulation.&#10;Outcome: Demonstrates procedural programming, validation, and end-to-end transaction logic in a compact academic project."
+              data-description="Purpose: Simulate the core workflow of an airline reservation system in C++.&#10;Build: The console collects passenger details and calculates a fare from the selected flight, discounts, and taxes. A simulated payment completes the reservation.&#10;Outcome: Demonstrates procedural programming, validation, and end-to-end transaction logic in a compact academic project."
               data-technologies="C++" data-github="https://github.com/adr1el-m/merc-airline-ticketing-system">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img
-                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='20' font-weight='600' text-anchor='middle' dy='.3em'%3EMerc Airline Ticketing System%3C/text%3E%3C/svg%3E"
-                    alt="Merc Airline Ticketing System" loading="lazy" width="400" height="300">
+                  <img src="/images/covers/merc.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Merc Airline Ticketing System</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Software" data-images='[]'
+            <li class="project-item active" data-summary="A Java Swing simulator for deposits, withdrawals, and balance checks." data-images='["/images/covers/atm.webp"]' data-filter-item data-category="Software"
               data-webp-images='[]'
 
-              data-description="Purpose: Model ATM and basic banking operations through a Java desktop simulation.&#10;Build: Java Swing application with login attempts, balance inquiry, deposits, withdrawals, fund transfers, admin account management, and validation rules.&#10;Outcome: Demonstrates object-oriented design, GUI event handling, and secure transaction flow in a controlled banking scenario."
+              data-description="Purpose: Model ATM and basic banking operations through a Java desktop simulation.&#10;Build: The Swing interface checks login attempts and validates deposits, withdrawals, and transfers. An admin view handles account management.&#10;Outcome: Demonstrates object-oriented design, GUI event handling, and secure transaction flow in a controlled banking scenario."
               data-technologies="Java • Java Swing • OOP • GUI">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img
-                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='20' font-weight='600' text-anchor='middle' dy='.3em'%3EATM Transaction System%3C/text%3E%3C/svg%3E"
-                    alt="ATM Transaction System" loading="lazy" width="400"
-                    height="300">
+                  <img src="/images/covers/atm.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">ATM Transaction System</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Web Development"
+            <li class="project-item active" data-summary="A PHP dashboard for tracking borrowers, loan applications, and repayments." data-filter-item data-category="Web Development"
               data-images='["/images/projects/loan/1.avif", "/images/projects/loan/2.avif", "/images/projects/loan/3.avif", "/images/projects/loan/4.avif"]' data-webp-images='["/images/projects/loan/1.webp", "/images/projects/loan/2.webp", "/images/projects/loan/3.webp", "/images/projects/loan/4.webp"]'
-              data-description="Purpose: Manage loan records and borrower workflows through a web-based PHP system.&#10;Build: PHP, MySQL, Bootstrap, and CRUD interfaces for loan applications, payment tracking, and administrative monitoring.&#10;Outcome: Provides a practical school project for database-backed financial record management and admin operations." data-technologies="PHP • MySQL • HTML/CSS • Bootstrap"
+              data-description="Purpose: Manage loan records and borrower workflows through a web-based PHP system.&#10;Build: The PHP forms write loan applications and payment records to MySQL. An administrator can follow each loan from application to repayment.&#10;Outcome: Provides a practical school project for database-backed financial record management and admin operations." data-technologies="PHP • MySQL • HTML/CSS • Bootstrap"
               data-github="https://github.com/adr1el-m/PHP-Loan-System">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <picture>
-                    <source type="image/avif"
-                      srcset="/images/projects/loan/1-400.avif 400w, /images/projects/loan/1-800.avif 800w, /images/projects/loan/1-1200.avif 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <source type="image/webp"
-                      srcset="/images/projects/loan/1-400.webp 400w, /images/projects/loan/1-800.webp 800w, /images/projects/loan/1-1200.webp 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <img src="/images/projects/loan/1-400.avif" alt="PHP-Loan-System login page" loading="lazy"
-                      decoding="async" width="400" height="300">
-                  </picture>
+                  <img src="/images/covers/loan.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">PHP-Loan-System</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Hardware"
+            <li class="project-item active" data-summary="A webcam reads hand gestures and sends commands to an Arduino over serial." data-filter-item data-category="Hardware"
 
-              data-description="Purpose: Control hardware outputs using hand gestures detected through computer vision.&#10;Build: Python pipeline using OpenCV, MediaPipe, PySerial, Arduino UNO, and an I2C LCD for real-time gesture-to-device communication.&#10;Outcome: Connects AI-assisted visual recognition with embedded systems for a tangible human-computer interaction prototype."
+              data-description="Purpose: Control hardware outputs using hand gestures detected through computer vision.&#10;Build: OpenCV captures each frame and MediaPipe tracks the hand. Python sends the recognized gesture over serial to an Arduino Uno, which updates an LCD over I²C.&#10;Outcome: Connects AI-assisted visual recognition with embedded systems for a tangible human-computer interaction prototype."
               data-technologies="Python • OpenCV • Mediapipe • PySerial • Arduino (UNO) • I2C LCD"
               data-video="/images/projects/hand-gesture/hand-gesture-demo.mp4">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <picture>
-                    <source type="image/avif"
-                      srcset="/images/projects/hand-gesture/thumbnail-400.avif 400w, /images/projects/hand-gesture/thumbnail-800.avif 800w, /images/projects/hand-gesture/thumbnail-1200.avif 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <source type="image/webp"
-                      srcset="/images/projects/hand-gesture/thumbnail-400.webp 400w, /images/projects/hand-gesture/thumbnail-800.webp 800w, /images/projects/hand-gesture/thumbnail-1200.webp 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <img src="/images/projects/hand-gesture/thumbnail-400.avif"
-                      alt="Hand Gesture Recognition and Arduino Integration" loading="lazy" decoding="async"
-                      width="400" height="300">
-                  </picture>
+                  <img src="/images/covers/gesture.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Hand Gesture Recognition and Arduino Integration</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Web Design"
+            <li class="project-item active" data-summary="A study of video grids, spacing, and visual hierarchy with HTML and CSS." data-filter-item data-category="Web Design"
               data-images='["/images/projects/yt-layout/yt-layout-enhanced.avif"]' data-webp-images='["/images/projects/yt-layout/yt-layout-enhanced.webp"]'
 
-              data-description="Purpose: Recreate a familiar video-platform interface as a first-year web design exercise.&#10;Build: Static HTML and CSS implementation focused on layout, spacing, visual hierarchy, and responsive structure.&#10;Outcome: Established early practice in translating a real interface into maintainable frontend markup and styling."
+              data-description="Purpose: Recreate a familiar video-platform interface as a first-year web design exercise.&#10;Build: I recreated the video grid in HTML and CSS, adjusting thumbnail spacing and text placement as the screen narrows.&#10;Outcome: Established early practice in translating a real interface into maintainable frontend markup and styling."
               data-technologies="HTML, CSS" data-github="https://github.com/adr1el-m/ITC-youtube-layout"
               data-live="https://adriel-itc-assignment.vercel.app">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <picture>
-                    <source type="image/avif"
-                      srcset="/images/projects/yt-layout/yt-layout-400.avif 400w, /images/projects/yt-layout/yt-layout-800.avif 800w, /images/projects/yt-layout/yt-layout-1200.avif 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <source type="image/webp"
-                      srcset="/images/projects/yt-layout/yt-layout-400.webp 400w, /images/projects/yt-layout/yt-layout-800.webp 800w, /images/projects/yt-layout/yt-layout-1200.webp 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <img src="/images/projects/yt-layout/yt-layout-400.avif" alt="YouTube Layout preview" loading="lazy"
-                      decoding="async" width="400" height="300">
-                  </picture>
+                  <img src="/images/covers/youtube.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">YouTube Layout</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application" data-images="[]"
+            <li class="project-item active" data-featured="true" data-summary="Interactive tools for comparing loan costs and exploring spending and investments." data-filter-item data-category="Web Application" data-images="[]"
               data-webp-images="[]"
 
-              data-description="Purpose: Help users evaluate spending, investments, and loan decisions through a guided financial interface.&#10;Build: Responsive web app using HTML, CSS, JavaScript, and visual effects to present advisory content and decision support.&#10;Outcome: Demonstrates financial UX, interactive presentation, and accessible information design for personal finance topics."
+              data-description="Purpose: Help users evaluate spending, investments, and loan decisions through a guided financial interface.&#10;Build: JavaScript powers the interactive finance tools. The responsive layout keeps loan comparisons, spending information, and investment guides readable on smaller screens.&#10;Outcome: Demonstrates financial UX, interactive presentation, and accessible information design for personal finance topics."
               data-technologies="HTML5, CSS3, JavaScript, Particles.js, Responsive Design"
               data-video="/images/projects/finance-wise/finance-wise.mp4" data-github="https://github.com/adr1el-m/finance-and-ai">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <video class="project-card-video" data-src="/images/projects/finance-wise/finance-wise.preview.mp4" data-poster="/images/projects/finance-wise/finance-wise.poster.jpg" muted playsinline
-                    preload="none"
-                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='24' font-weight='600' text-anchor='middle' dy='.3em'%3EFinanceWise%3C/text%3E%3C/svg%3E"
-                    width="400" height="300"></video>
+                  <img src="/images/covers/finance.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">FinanceWise</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application"
+            <li class="project-item active" data-featured="true" data-summary="A carbon footprint tracker that suggests ways to reduce everyday emissions." data-filter-item data-category="Web Application"
               data-images='["/images/projects/green-pulse/green-pulse-mock.avif"]' data-webp-images='["/images/projects/green-pulse/green-pulse-mock.webp"]'
 
-              data-description="Purpose: Give people one practical hub for measuring environmental impact and acting on it.&#10;Build: React and Vite platform with Green Gauge sustainability analysis, EcoSort AI waste classification, GreenBudget shopping planning, ScrapChef ingredient-to-recipe generation, Verde Quest adaptive quizzes, EcoBot chat, and Chart.js impact tracking — all powered by Gemini.&#10;Outcome: Turns sustainability from abstract advice into guided daily actions across waste, spending, food, learning, and carbon awareness."
+              data-description="Purpose: Give people one practical hub for measuring environmental impact and acting on it.&#10;Build: Gemini helps identify waste and suggests recipes from available ingredients. A shopping planner, adaptive quizzes, and a Chart.js dashboard connect those decisions to a personal footprint estimate.&#10;Outcome: Turns sustainability from abstract advice into guided daily actions across waste, spending, food, learning, and carbon awareness."
               data-technologies="React, Vite, Tailwind CSS, Chart.js, Google Generative AI"
               data-github="https://github.com/adr1el-m/green-pulse">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <picture>
-                    <source srcset="/images/projects/green-pulse/green-pulse-mock-400.avif 400w, /images/projects/green-pulse/green-pulse-mock-800.avif 800w, /images/projects/green-pulse/green-pulse-mock-1200.avif 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <img src="/images/projects/green-pulse/green-pulse-mock-400.avif" alt="Green Pulse mobile interface mockup" loading="lazy"
-                      decoding="async" width="400" height="300">
-                  </picture>
+                  <img src="/images/covers/green.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Green Pulse</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Mobile App"
+            <li class="project-item active" data-summary="A mobile budgeting prototype for tracking expenses and setting spending limits." data-images='["/images/covers/kita.webp"]' data-filter-item data-category="Mobile App"
 
-              data-description="Purpose: Support personal finance decisions through a mobile-first fintech concept.&#10;Build: App prototype centered on expense tracking, budgeting, and accessible financial summaries for Filipino users.&#10;Outcome: Served as the foundation for later AI-powered fintech work and hackathon iterations." data-github="https://github.com/adr1el-m/LoanWolves-KitaKita">
+              data-description="Purpose: Support personal finance decisions through a mobile-first fintech concept.&#10;Build: The prototype groups expenses into a budget summary for Filipino users. It became the starting point for the later version of Kita-Kita with an AI assistant.&#10;Outcome: Served as the foundation for later AI-powered fintech work and hackathon iterations." data-github="https://github.com/adr1el-m/LoanWolves-KitaKita">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img
-                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='24' font-weight='600' text-anchor='middle' dy='.3em'%3EKita-Kita%3C/text%3E%3C/svg%3E"
-                    alt="Kita-Kita" loading="lazy" width="400" height="300">
+                  <img src="/images/covers/kita.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Kita-Kita</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Web Design"
+            <li class="project-item active" data-summary="A translation tool for exploring words and learning a language in the browser." data-filter-item data-category="Web Design"
               data-video="/images/projects/talambuhay/talambuhay.mp4"
 
-              data-description="Purpose: Provide a lightweight translation and language-learning web experience.&#10;Build: JavaScript and TypeScript frontend deployed on Vercel with a simple interaction flow and accessible web structure.&#10;Outcome: Demonstrates practical frontend deployment, content presentation, and iterative web app organization."
+              data-description="Purpose: Provide a lightweight translation and language-learning web experience.&#10;Build: The browser interface uses JavaScript and TypeScript to display translations. The site runs on Vercel.&#10;Outcome: Demonstrates practical frontend deployment, content presentation, and iterative web app organization."
               data-technologies="JavaScript • TypeScript • HTML • CSS • Node.js • Vercel"
               data-github="https://github.com/adr1el-m/talambuhay" data-live="https://talambuhay-ni-adriel.vercel.app">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <video class="project-card-video" data-src="/images/projects/talambuhay/talambuhay.preview.mp4" data-poster="/images/projects/talambuhay/talambuhay.poster.jpg" muted
-                    playsinline preload="none"
-                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='24' font-weight='600' text-anchor='middle' dy='.3em'%3ETalambuhay%3C/text%3E%3C/svg%3E"
-                    width="400" height="300"></video>
+                  <img src="/images/covers/talambuhay.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Talambuhay</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application"
+            <li class="project-item active" data-featured="true" data-summary="A guide to local government services, from required paperwork to fees and wait times." data-filter-item data-category="Web Application"
               data-video="/images/projects/barangay-nav/barangay-nav.mp4"
 
-              data-description="Purpose: Make barangay services easier to understand, request, and track.&#10;Build: Angular and Gemini-powered web app with service requirements, fees, timelines, AI guidance, and responsive civic-service navigation.&#10;Outcome: Creates a clearer public-service experience that supports transparency, accessibility, and accountable local governance."
+              data-description="Purpose: Make barangay services easier to understand, request, and track.&#10;Build: Residents can look up a service, check its requirements, and see fees and processing times. The Angular interface uses Gemini to guide them through the steps.&#10;Outcome: Creates a clearer public-service experience that supports transparency, accessibility, and accountable local governance."
               data-technologies="HTML, CSS, TypeScript, Angular, Gemini"
               data-github="https://github.com/adr1el-m/sparkfest">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <video class="project-card-video" data-src="/images/projects/barangay-nav/barangay-nav.preview.mp4" data-poster="/images/projects/barangay-nav/barangay-nav.poster.jpg" muted
-                    playsinline preload="none"
-                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='24' font-weight='600' text-anchor='middle' dy='.3em'%3EBarangayNav%3C/text%3E%3C/svg%3E"
-                    width="400" height="300"></video>
+                  <img src="/images/covers/barangay.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">BarangayNav</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="AI/ML"
+            <li class="project-item active" data-featured="true" data-summary="An AI assistant that combines account activity, spending trends, and cash flow forecasts." data-video="/images/projects/agentic/kita-kita-demo.mp4" data-filter-item data-category="AI/ML"
               data-images='["/images/projects/agentic/kita-kita-demo.poster.jpg"]'
 
-              data-description="Purpose: Help Filipinos manage money through an AI financial co-pilot.&#10;Build: Agent-driven platform with unified account management, expense intelligence, forecasting, charts, Firebase data storage, and Llama 3 assistance.&#10;Outcome: Demonstrates how agentic AI can turn financial data into practical recommendations and user-friendly planning workflows."
+              data-description="Purpose: Help Filipinos manage money through an AI financial co-pilot.&#10;Build: Firestore stores account data. The dashboard charts expenses and forecasts cash flow, while a Llama 3 assistant explains spending patterns.&#10;Outcome: Demonstrates how agentic AI can turn financial data into practical recommendations and user-friendly planning workflows."
               data-technologies="HTML5, CSS3, JavaScript (ES6+), Node.js, Express.js, Firebase Firestore, Llama 3, Chart.js, Helmet, Express Rate Limit"
               data-github="https://github.com/adr1el-m/team-Deansanitzy-2025">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="/images/projects/agentic/kita-kita-demo.poster.jpg" alt="Kita-Kita Agentic preview" loading="lazy"
-                    decoding="async" width="400" height="300">
+                  <img src="/images/covers/agentic.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Kita-Kita (Agentic)</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Mobile App"
+            <li class="project-item active" data-featured="true" data-summary="A SwiftUI visualization of how a sequence alignment algorithm scores each step." data-filter-item data-category="Mobile App"
               data-images='[]'
               data-webp-images='[]'
               data-video="/images/projects/genesync/genesync-demo.mp4"
-              data-description="Purpose: Optimize global pairwise biological sequence alignment using the Needleman-Wunsch dynamic programming algorithm.&#10;Team: Group 5 presentation project.&#10;Build: Validates DNA, RNA, and protein sequences, cleans FASTA-style input, fills the scoring matrix, performs traceback, calculates percentage identity, evaluates significance through sequence shuffling, maps gap or mismatch hotspots, and packages the result for playback and reporting.&#10;Outcome: Demonstrates why Needleman-Wunsch guarantees an optimal global alignment while turning matrix filling, traceback, and biological similarity analysis into an observable learning workflow."
+              data-description="Purpose: Optimize global pairwise biological sequence alignment using the Needleman-Wunsch dynamic programming algorithm.&#10;Team: Group 5 presentation project.&#10;Build: The SwiftUI interface walks through the scoring matrix and traceback, then highlights gaps and mismatches. A playback view lets students revisit the steps before exporting a report.&#10;Outcome: Demonstrates why Needleman-Wunsch guarantees an optimal global alignment while turning matrix filling, traceback, and biological similarity analysis into an observable learning workflow."
               data-technologies="Swift • SwiftUI • Needleman-Wunsch • Bioinformatics • FASTA • Dynamic Programming • Monte Carlo Testing • iOS 17"
               data-github="https://github.com/adr1el-m/gene-sync"
               data-live="https://www.youtube.com/watch?v=tuJthrRh8Ik">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <video class="project-card-video" data-src="/images/projects/genesync/genesync-demo.preview.mp4" data-poster="/images/projects/genesync/genesync-demo.poster.jpg" muted playsinline preload="none" width="400" height="300"></video>
+                  <img src="/images/covers/genesync.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">GeneSync</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application"
+            <li class="project-item active" data-featured="true" data-summary="A team dashboard for spotting burnout risk from workload and wellness data." data-filter-item data-category="Web Application"
               data-images='["/images/projects/worksight/1.avif", "/images/projects/worksight/2.avif", "/images/projects/worksight/3.avif"]'
               data-webp-images='["/images/projects/worksight/1-1200.webp", "/images/projects/worksight/2-1200.webp", "/images/projects/worksight/3-1200.webp"]'
-              data-description="Purpose: Help organizations identify and prevent employee burnout before it becomes a crisis.&#10;Build: Next.js, Supabase, TypeScript, and analytics workflows that combine behavioral signals with psychological science.&#10;Outcome: Won 3rd place at BPI DataWave 2025 by presenting a practical future-of-work platform for leaders and teams."
+              data-description="Purpose: Help organizations identify and prevent employee burnout before it becomes a crisis.&#10;Build: The Next.js dashboard brings workload and wellness signals together so a team lead can review the context behind a risk flag. Supabase handles authentication and stores the data in PostgreSQL.&#10;Outcome: Won 3rd place at BPI DataWave 2025 by presenting a practical future-of-work platform for leaders and teams."
               data-github="https://github.com/4sightorg/worksight"
-              data-technologies="<strong class='section-title'>Web Application (apps/web)</strong><ul class='tech-list'><li><strong>Framework:</strong> Next.js 14 (App Router)</li><li><strong>Language:</strong> TypeScript</li><li><strong>Styling:</strong> Tailwind CSS + shadcn/ui</li><li><strong>Database:</strong> Supabase (PostgreSQL)</li><li><strong>Authentication:</strong> Supabase Auth</li><li><strong>State Management:</strong> React Server Components + Client Components</li><li><strong>Testing:</strong> Jest + React Testing Library</li><li><strong>Deployment:</strong> Vercel</li></ul><strong class='section-title'>Documentation (apps/docs)</strong><ul class='tech-list'><li><strong>Framework:</strong> VitePress</li><li><strong>Language:</strong> TypeScript</li><li><strong>Styling:</strong> Default VitePress theme</li><li><strong>Deployment:</strong> GitHub Pages</li></ul><strong class='section-title'>Development Tools</strong><ul class='tech-list'><li><strong>Package Manager:</strong> pnpm with workspaces</li><li><strong>Monorepo:</strong> Turbo for build orchestration</li><li><strong>Linting:</strong> ESLint + Prettier</li><li><strong>Type Checking:</strong> TypeScript</li><li><strong>Git Hooks:</strong> Husky (optional)</li><li><strong>CI/CD:</strong> GitHub Actions</li></ul><strong class='section-title'>References</strong><ul class='tech-list'><li><a href='https://nextjs.org' target='_blank' rel='noopener noreferrer'>Next.js</a> – React framework</li><li><a href='https://supabase.com' target='_blank' rel='noopener noreferrer'>Supabase</a> – Backend as a Service</li><li><a href='https://tailwindcss.com' target='_blank' rel='noopener noreferrer'>Tailwind CSS</a> – Utility-first CSS</li><li><a href='https://ui.shadcn.com' target='_blank' rel='noopener noreferrer'>shadcn/ui</a> – UI component library</li><li><a href='https://vitepress.dev' target='_blank' rel='noopener noreferrer'>VitePress</a> – Documentation framework</li><li><a href='https://turbo.build' target='_blank' rel='noopener noreferrer'>Turbo</a> – Monorepo build system</li></ul>">
+              data-technologies="Next.js 14 • TypeScript • Supabase • PostgreSQL • Tailwind CSS • shadcn/ui • Jest • React Testing Library • VitePress • Turbo • Vercel • GitHub Actions">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <picture>
-                    <source type="image/avif"
-                      srcset="/images/projects/worksight/1-400.avif 400w, /images/projects/worksight/1-800.avif 800w, /images/projects/worksight/1-1200.avif 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <source type="image/webp"
-                      srcset="/images/projects/worksight/1-400.webp 400w, /images/projects/worksight/1-800.webp 800w, /images/projects/worksight/1-1200.webp 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <img src="/images/projects/worksight/1-400.avif" alt="WorkSight" loading="lazy" width="400" height="300">
-                  </picture>
+                  <img src="/images/covers/worksight.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">WorkSight</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Web Application"
+            <li class="project-item active" data-summary="A small shop simulator for managing products and recording sales." data-images='["/images/covers/tindahan.webp"]' data-filter-item data-category="Web Application"
 
-              data-description="Purpose: Simulate a small-store management workflow through a compact web application.&#10;Build: Mini app focused on product, transaction, and interface basics for practicing CRUD-style operations.&#10;Outcome: Reinforces full-stack fundamentals through a familiar local business scenario." data-github="https://github.com/adr1el-m/mini-app">
+              data-description="Purpose: Simulate a small-store management workflow through a compact web application.&#10;Build: The store interface lets a shopkeeper add, edit, or remove products and record sales. I used a neighborhood shop as the setting to practice how a web interface updates stored records.&#10;Outcome: Reinforces full-stack fundamentals through a familiar local business scenario." data-github="https://github.com/adr1el-m/mini-app">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img
-                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='20' font-weight='600' text-anchor='middle' dy='.3em'%3ETindahan ni Aling Nena%3C/text%3E%3C/svg%3E"
-                    alt="Tindahan ni Aling Nena" loading="lazy" width="400" height="300">
+                  <img src="/images/covers/tindahan.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Tindahan ni Aling Nena</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application"
+            <li class="project-item active" data-featured="true" data-summary="A clinic finder and booking app that helps patients plan around queue times." data-filter-item data-category="Web Application"
               data-images='["/images/projects/dokq/1.avif", "/images/projects/dokq/2.avif"]'
               data-webp-images='["/images/projects/dokq/1-1200.webp", "/images/projects/dokq/2-1200.webp"]'
 
-              data-description="Purpose: Reduce healthcare waiting time through smarter queueing and appointment management.&#10;Build: React, TypeScript, Node.js, Express, and Firebase platform with patient-facing and provider-facing workflows.&#10;Outcome: Converts clinic congestion into a trackable digital process for booking, queue visibility, and operational coordination."
+              data-description="Purpose: Reduce healthcare waiting time through smarter queueing and appointment management.&#10;Build: Patients can find a clinic, make an appointment, and check their place in line. Clinic staff manage bookings and the queue from a separate view backed by Firebase.&#10;Outcome: Converts clinic congestion into a trackable digital process for booking, queue visibility, and operational coordination."
               data-github="https://github.com/4sightorg/dokq"
               data-technologies="React • TypeScript • Vite • Node.js • Express • Firebase (Auth, Firestore, Storage) • ESLint • Prettier • Vitest • Vercel/Docker"
               data-live="https://dokq.vercel.app/">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <picture>
-                    <source type="image/avif"
-                      srcset="/images/projects/dokq/1-400.avif 400w, /images/projects/dokq/1-800.avif 800w, /images/projects/dokq/1-1200.avif 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <source type="image/webp"
-                      srcset="/images/projects/dokq/1-400.webp 400w, /images/projects/dokq/1-800.webp 800w, /images/projects/dokq/1-1200.webp 1200w"
-                      sizes="(max-width: 768px) 95vw, 400px">
-                    <img src="/images/projects/dokq/1-400.avif" alt="DokQ thumbnail" loading="lazy" width="400" height="300">
-                  </picture>
+                  <img src="/images/covers/dokq.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">DokQ</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application" data-images="[]"
+            <li class="project-item active" data-featured="true" data-summary="A patient intake flow that connects AI-assisted triage to appointment booking." data-filter-item data-category="Web Application" data-images="[]"
               data-webp-images="[]"
 
-              data-description="Purpose: Improve access between patients and healthcare providers through a modern digital care platform.&#10;Build: React, TypeScript, Firebase, Express, and AI-assisted workflows for triage, booking, communication, and records.&#10;Outcome: Won National Champion at Technovation Summit 2025 by presenting a scalable healthcare coordination system."
-              data-technologies="<strong class='section-title'>Frontend</strong><table class='tech-table'><thead><tr><th>Technology</th><th>Version</th><th>Purpose</th></tr></thead><tbody><tr><td>React</td><td>18.3.1</td><td>Modern UI framework with hooks and context</td></tr><tr><td>TypeScript</td><td>5.8.3</td><td>Type‑safe JavaScript development</td></tr><tr><td>Vite</td><td>6.3.5</td><td>Fast build tool and dev server</td></tr><tr><td>React Router</td><td>6.24.1</td><td>Client‑side routing and navigation</td></tr><tr><td>Lucide</td><td>0.523.0</td><td>Modern icon library</td></tr><tr><td>Recharts</td><td>3.0.0</td><td>Data visualization and analytics</td></tr></tbody></table><strong class='section-title'>Backend & Services</strong><table class='tech-table'><thead><tr><th>Technology</th><th>Version</th><th>Purpose</th></tr></thead><tbody><tr><td>Node.js</td><td>20+</td><td>JavaScript runtime environment</td></tr><tr><td>Express</td><td>4.19.2</td><td>Web application framework</td></tr><tr><td>Firebase</td><td>11.9.1</td><td>Backend‑as‑a‑Service platform</td></tr><tr><td>Firestore</td><td>11.9.1</td><td>NoSQL document database</td></tr><tr><td>Gemini</td><td>0.24.1</td><td>AI/ML services and natural language processing</td></tr></tbody></table>"
+              data-description="Purpose: Improve access between patients and healthcare providers through a modern digital care platform.&#10;Build: The intake flow passes the triage result into appointment booking. Patients and providers can then use the same platform for messages and records. The React client connects to Express and Firebase.&#10;Outcome: Won National Champion at Technovation Summit 2025 by presenting a scalable healthcare coordination system."
+              data-technologies="React 18 • TypeScript • Vite • React Router • Lucide • Recharts • Node.js • Express • Firebase • Firestore • Gemini"
               data-github="https://github.com/adr1el-m/carmen-the-parasight"
               data-video="/images/projects/lingap-link/lingap-link.mp4">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <video class="project-card-video" data-src="/images/projects/lingap-link/lingap-link.preview.mp4" data-poster="/images/projects/lingap-link/lingap-link.poster.jpg" muted
-                    playsinline preload="none"
-                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='24' font-weight='600' text-anchor='middle' dy='.3em'%3ELingapLink%3C/text%3E%3C/svg%3E"
-                    width="400" height="300"></video>
+                  <img src="/images/covers/lingaplink.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">LingapLink</h3>
               </a>
             </li>
-            <li class="project-item active" data-filter-item data-category="Community" data-images="[]"
+            <li class="project-item active" data-summary="A Flutter focus timer with seasonal trivia and ambient sound." data-filter-item data-category="Community" data-images="[]"
               data-webp-images="[]"
 
-              data-description="Purpose: Create a cozy mobile experience that blends seasonal interaction with light productivity.&#10;Build: Flutter app with trivia cards, Pomodoro timing, ambient audio, Gemini-powered recipe assistance, gamified tasks, and customizable fireplace modes.&#10;Outcome: Demonstrates playful product design, animation, sound, and mobile UI polish in a compact challenge build."
+              data-description="Purpose: Create a cozy mobile experience that blends seasonal interaction with light productivity.&#10;Build: The Pomodoro timer runs alongside a customizable fireplace and ambient audio. Break activities include trivia cards, tasks, and recipe suggestions from Gemini.&#10;Outcome: Demonstrates playful product design, animation, sound, and mobile UI polish in a compact challenge build."
               data-technologies="Flutter, Dart, Gemini (Honey Hazel), audioplayers, flutter_launcher_icons"
               data-github="https://github.com/adr1el-m/codedex-SeptemberChallenge"
               data-video="/images/projects/fireside/fireside.mp4"
               data-codedex="https://www.codedex.io/community/monthly-challenge/submission/LBsElEkx1LCAa6uIYd6y">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <video class="project-card-video" data-src="/images/projects/fireside/fireside.preview.mp4" data-poster="/images/projects/fireside/fireside.poster.jpg" muted playsinline
-                    preload="none"
-                    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='22' font-weight='600' text-anchor='middle' dy='.3em'%3EFireside September%3C/text%3E%3C/svg%3E"
-                    width="400" height="300"></video>
+                  <img src="/images/covers/fireside.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
-                <h3 class="project-title">Fireside september</h3>
+                <h3 class="project-title">Fireside September</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application"
+            <li class="project-item active" data-featured="true" data-summary="An interactive guide to matrix reduction, with 2D and 3D views of the four subspaces." data-filter-item data-category="Web Application"
               data-images='["/images/projects/four-fundamental-spaces-finder/landing-page.avif", "/images/projects/four-fundamental-spaces-finder/computation-mac.avif", "/images/projects/four-fundamental-spaces-finder/geometric-visualization-mac.avif", "/images/projects/four-fundamental-spaces-finder/geometric-visualization.avif"]' data-webp-images='["/images/projects/four-fundamental-spaces-finder/landing-page.webp", "/images/projects/four-fundamental-spaces-finder/computation-mac.webp", "/images/projects/four-fundamental-spaces-finder/geometric-visualization-mac.webp", "/images/projects/four-fundamental-spaces-finder/geometric-visualization.webp"]'
 
-              data-description="Purpose: Make linear algebra subspaces easier to compute, inspect, and understand.&#10;Build: Next.js and Swift/SwiftUI experience with RREF steps, LaTeX rendering, and 2D/3D visualizations for column, row, null, and left-null spaces.&#10;Outcome: Turns abstract matrix concepts into an interactive study and visualization tool."
+              data-description="Purpose: Make linear algebra subspaces easier to compute, inspect, and understand.&#10;Build: The web and iOS views show each row operation in LaTeX. Students can compare the resulting column, row, null, and left-null spaces in 2D and 3D.&#10;Outcome: Turns abstract matrix concepts into an interactive study and visualization tool."
               data-technologies="Next.js • Swift • SwiftUI • LaTeX • MathJax"
               data-github="https://github.com/adr1el-m/Four-Fundamental-Spaces-Finder?tab=readme-ov-file"
               data-live="https://www.fourfundamentalspacesfinder.tech/">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="/images/projects/four-fundamental-spaces-finder/landing-page-400.avif"
-                    alt="Four Fundamental Spaces Finder" loading="lazy" width="400" height="300" data-no-optimize>
+                  <img src="/images/covers/spaces.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">Four Fundamental Spaces Finder</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application"
+            <li class="project-item active" data-featured="true" data-summary="A banking app for managing accounts, sending money, and reviewing transactions." data-filter-item data-category="Web Application"
               data-images='["/images/projects/veemah-pay/landing-page.avif", "/images/projects/veemah-pay/dashboard.avif", "/images/projects/veemah-pay/sign-in.avif", "/images/projects/veemah-pay/sign-up.avif", "/images/projects/veemah-pay/transactions.avif"]' data-webp-images='["/images/projects/veemah-pay/landing-page.webp", "/images/projects/veemah-pay/dashboard.webp", "/images/projects/veemah-pay/sign-in.webp", "/images/projects/veemah-pay/sign-up.webp", "/images/projects/veemah-pay/transactions.webp"]'
 
-              data-description="Purpose: Present a secure digital banking experience with practical account and transaction workflows.&#10;Build: Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Java integration, Docker, CRUD operations, and AI assistance.&#10;Outcome: Demonstrates banking UI, backend integration, and object-oriented design principles in a full product-style application."
+              data-description="Purpose: Present a secure digital banking experience with practical account and transaction workflows.&#10;Build: The React interface connects account and transfer screens to a Node.js backend and PostgreSQL. The project also integrates Java components and runs in Docker.&#10;Outcome: Demonstrates banking UI, backend integration, and object-oriented design principles in a full product-style application."
               data-technologies="Next.js • React • TypeScript • Tailwind CSS • Node.js • PostgreSQL • Java • Docker"
               data-github="https://github.com/adr1el-m/veemah-pay"
               data-live="https://www.veemahpay.app/">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="/images/projects/veemah-pay/landing-page-400.avif"
-                    alt="VeemahPay - Digital Banking Platform" loading="lazy" width="400" height="300" data-no-optimize>
+                  <img src="/images/covers/veemah.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">VeemahPay</h3>
               </a>
             </li>
-            <li class="project-item active" data-featured="true" data-filter-item data-category="Web Application"
-              data-images='[]'
+            <li class="project-item active" data-featured="true" data-summary="A public map for inspecting flood control projects and reporting local issues." data-images='["/images/covers/subaybay.webp"]' data-filter-item data-category="Web Application"
+
               data-webp-images='[]'
 
-              data-description="Purpose: Help citizens inspect flood-control projects through clearer public data and community reporting.&#10;Build: React, TypeScript, Next.js, mapping workflows, project threads, and community verification for status updates and evidence sharing.&#10;Outcome: Frames infrastructure transparency as a collaborative civic platform for accountability and local validation." data-technologies="React • TypeScript • Next.js • Mapping APIs • Community Verification"
+              data-description="Purpose: Help citizens inspect flood-control projects through clearer public data and community reporting.&#10;Build: Each project on the map has a discussion thread. Residents can share evidence, report changes, and check status updates against observations from their community.&#10;Outcome: Frames infrastructure transparency as a collaborative civic platform for accountability and local validation." data-technologies="React • TypeScript • Next.js • Mapping APIs • Community Verification"
               data-github="https://github.com/adr1el-m/hack-the-flood">
               <a href="#">
                 <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231a1a1a' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' fill='%23ffdb70' font-family='system-ui' font-size='24' font-weight='600' text-anchor='middle' dy='.3em'%3ESubaybayPH%3C/text%3E%3C/svg%3E"
-                    alt="SubaybayPH - Flood Control Accountability Platform" loading="lazy" width="400" height="300">
+                  <img src="/images/covers/subaybay.webp" alt="" loading="lazy" decoding="async" width="1120" height="630">
                 </figure>
                 <h3 class="project-title">SubaybayPH</h3>
               </a>
@@ -1953,31 +1818,24 @@
 
       <article id="gear" class="gear" data-page="gear">
 
-        <header class="page-hero" data-kicker="05 — How I work">
-          <h2 class="h2 article-title">Gear</h2>
+        <header class="page-hero">
+          <h2 class="h2 article-title" id="gear-title">Gear</h2>
         </header>
 
         <section class="gear-page" aria-labelledby="gear-title">
-          <div class="gear-intro">
-            <p class="gear-kicker" id="gear-title">Developer environment &amp; workflow</p>
-            <p class="gear-lead">
-              The tools, process, and habits behind how I turn an idea into a reliable project.
-            </p>
-          </div>
-
           <section class="workflow-section" aria-labelledby="workflow-title">
-            <div class="workflow-heading"><p class="gear-kicker">How I work</p><h3 id="workflow-title">A practical build loop—from problem framing to proof.</h3></div>
+            <div class="workflow-heading"><h3 id="workflow-title">How I work</h3></div>
             <ol class="workflow-grid">
-              <li><strong>01 · Frame</strong><span>Clarify the user, failure mode, and smallest useful outcome before choosing tools.</span></li>
-              <li><strong>02 · Build</strong><span>Ship focused workflows with typed code, version control, and small testable decisions.</span></li>
-              <li><strong>03 · Verify</strong><span>Use type checks, linting, behavior smoke tests, accessibility checks, and production previews.</span></li>
-              <li><strong>04 · Learn</strong><span>Turn demos, repos, outcomes, and feedback into the next iteration’s evidence.</span></li>
+              <li><strong>Choose a task</strong><span>I start with one thing a person needs to do, like checking the status of a document request.</span></li>
+              <li><strong>Build a first version</strong><span>I get the interface and data working together, keeping each change small enough to review in Git.</span></li>
+              <li><strong>Test it</strong><span>I run type checks and browser tests, then check the preview on smaller screens and with a keyboard.</span></li>
+              <li><strong>Review the demo</strong><span>I use feedback from the demo to decide what to fix or simplify next.</span></li>
             </ol>
           </section>
 
           <section class="workflow-section" aria-labelledby="workflow-stack-title">
-            <div class="workflow-heading"><p class="gear-kicker">Delivery stack</p><h3 id="workflow-stack-title">Tools chosen for fast feedback and dependable handoff.</h3></div>
-            <div class="workflow-pill-grid"><span>TypeScript + Vite</span><span>React / Next.js</span><span>Node + Express</span><span>Firebase + Supabase</span><span>Vercel deployments</span><span>GitHub + CI checks</span><span>Puppeteer behavior tests</span><span>Accessibility + performance audits</span></div>
+            <div class="workflow-heading"><h3 id="workflow-stack-title">Development tools</h3></div>
+            <p>I use TypeScript with Vite or Next.js, React for interfaces, and Node.js with Express for APIs. I’ve used Firebase and Supabase for storage and authentication. GitHub checks, Puppeteer tests and Vercel previews help me review changes before release.</p>
           </section>
 
           <div class="gear-section">
@@ -2096,39 +1954,154 @@
       </article>
 
       <article id="destinations" class="destinations" data-page="destinations">
-        <header class="page-hero" data-kicker="06 — Elsewhere on the web">
-          <h2 class="h2 article-title">More Places to Visit</h2>
-        </header>
-
-        <section class="web-destinations" aria-labelledby="web-destinations-title">
-          <div class="web-destinations-heading">
-            <div>
-              <p class="web-destinations-kicker">Explore my domain</p>
-              <h3 id="web-destinations-title" class="h3 web-destinations-title">Papers &amp; study resources</h3>
-            </div>
-            <p class="web-destinations-intro">Selected sites hosted under adrielmagalona.com.</p>
+        <header class="page-hero sites-heading">
+          <h2 class="h2 article-title" id="sites-title">Live sites</h2>
+          <div class="site-switch" role="tablist" aria-label="Choose a website" hidden>
+            <button type="button" role="tab" id="switch-orbit" aria-controls="show-orbit" data-site="orbit"><img src="/images/sites/orbit.svg" alt="" width="32" height="32">Orbit</button>
+            <button type="button" role="tab" id="switch-guroup" aria-controls="show-guroup" data-site="guroup"><img src="/images/sites/guroup.svg" alt="" width="32" height="32">GuroUP</button>
+            <button type="button" role="tab" id="switch-papers" aria-controls="show-papers" data-site="papers"><img src="/images/sites/papers.svg" alt="" width="32" height="32">Papers</button>
+            <button type="button" role="tab" id="switch-spui" aria-controls="show-spui" data-site="spui"><img src="/images/sites/spui.png" alt="" width="32" height="32">SPUI</button>
           </div>
-
-          <a class="web-destination-card" href="https://papers.adrielmagalona.com/" target="_blank"
-            rel="noopener noreferrer" aria-label="Visit Papers, presentations, and study reviewers (opens in a new tab)">
-            <span class="web-destination-icon" aria-hidden="true"><ion-icon name="document-text-outline"></ion-icon></span>
-            <span class="web-destination-content">
-              <span class="web-destination-title">Papers, presentations &amp; reviewers</span>
-              <span class="web-destination-description">Browse academic papers, project documentation, presentations, and study resources.</span>
-              <span class="web-destination-url">papers.adrielmagalona.com</span>
-            </span>
-            <ion-icon class="web-destination-arrow" name="arrow-up-outline" aria-hidden="true"></ion-icon>
-          </a>
+        </header>
+        <section class="site-show" id="show-orbit" aria-label="Orbit">
+          <div class="site-intro">
+            <p class="site-type">Satellite ground station</p>
+            <h3>Orbit</h3>
+            <p class="site-summary">Weather satellites pass over our rooftop in Metro Manila. Orbit shows what our receiver picked up, from the first signal to the decoded image.</p>
+            <a class="visit-site" href="https://orbit.adrielmagalona.com/#overview" target="_blank" rel="noopener noreferrer">Open Orbit <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+          <figure class="site-tour">
+            <button class="site-screen" type="button" aria-label="Enlarge Orbit preview" aria-haspopup="dialog">
+              <span class="screen-chrome" aria-hidden="true"><i></i>orbit.adrielmagalona.com<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></span>
+              <img src="/images/sites/orbit-0.webp" data-view="Image atlas" width="1360" height="850" alt="A received Meteor M2-4 image of the Philippines with a coastline overlay" loading="lazy">
+              <img hidden src="/images/sites/orbit-1.webp" data-view="Live station" width="1360" height="850" alt="Station monitor with a partially received satellite image" loading="lazy">
+              <img hidden src="/images/sites/orbit-2.webp" data-view="Hardware" width="1360" height="850" alt="The rooftop V-dipole antenna used for reception" loading="lazy">
+            </button>
+            <figcaption aria-label="Orbit screenshots"></figcaption>
+          </figure>
+          <div class="site-notes">
+            <div>
+              <h4>From antenna to archive</h4>
+              <p>A Raspberry Pi records the downlink through a USB radio. SatDump decodes the signal, then a Python build step turns each completed capture into an archive entry. Partial images stay visible so visitors can see where reception dropped out.</p>
+              <a href="https://orbit.adrielmagalona.com/#archive" target="_blank" rel="noopener noreferrer">Explore the archive <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            </div>
+            <div>
+              <h4>Project credits</h4>
+              <p>I led the project with Eliazar N. Inso and Jude Vincent F. Puti at PUP Manila. John Dustin D. Santos advised our team.</p>
+              <p class="site-stack">Raspberry Pi 5 · RTL-SDR · SatDump · Python</p>
+            </div>
+          </div>
         </section>
+        <section class="site-show" id="show-guroup" aria-label="GuroUP">
+          <div class="site-intro">
+            <p class="site-type">Education platform</p>
+            <h3>GuroUP</h3>
+            <p class="site-summary">A shared staffroom for Filipino teachers. Find a lesson that fits your classroom, save it to a collection, or ask the teacher who published it.</p>
+            <a class="visit-site" href="https://guroup.adrielmagalona.com/" target="_blank" rel="noopener noreferrer">Open GuroUP <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+          <figure class="site-tour">
+            <button class="site-screen" type="button" aria-label="Enlarge GuroUP preview" aria-haspopup="dialog">
+              <span class="screen-chrome" aria-hidden="true"><i></i>guroup.adrielmagalona.com<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></span>
+              <img src="/images/sites/guroup-0.webp" data-view="Staffroom" width="1360" height="850" alt="GuroUP homepage with shortcuts to resources and conversations" loading="lazy">
+              <img hidden src="/images/sites/guroup-1.webp" data-view="Regional atlas" width="1360" height="850" alt="Map of the Philippines for exploring educators and resources by region" loading="lazy">
+              <img hidden src="/images/sites/guroup-2.webp" data-view="Library" width="1360" height="850" alt="Resource filters for grade, language, format and classroom requirements" loading="lazy">
+            </button>
+            <figcaption aria-label="GuroUP screenshots"></figcaption>
+          </figure>
+          <div class="site-notes">
+            <div>
+              <h4>Editing a lesson without taking it offline</h4>
+              <p>Teachers can revise a lesson in a private draft while colleagues keep using the published version. When the update goes live, the URL stays the same, so saved collections and classroom discussions still lead to the right resource.</p>
+              <a href="https://guroup.adrielmagalona.com/staffroom#map" target="_blank" rel="noopener noreferrer">Explore the regional atlas <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            </div>
+            <div>
+              <h4>Project credits</h4>
+              <p>Our application development group built GuroUP. I demonstrated the teacher workflow, including how to manage and revise published lessons.</p>
+              <p class="site-stack">ASP.NET Core · Razor Pages · EF Core · SQLite</p>
+            </div>
+          </div>
+        </section>
+        <section class="site-show" id="show-papers" aria-label="Papers">
+          <div class="site-intro">
+            <p class="site-type">Academic library</p>
+            <h3>Papers</h3>
+            <p class="site-summary">My papers, presentations and technical manuals in one searchable library. Follow a project from its first pitch to the final write-up.</p>
+            <a class="visit-site" href="https://papers.adrielmagalona.com/" target="_blank" rel="noopener noreferrer">Browse Papers <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+          <figure class="site-tour">
+            <button class="site-screen" type="button" aria-label="Enlarge Papers preview" aria-haspopup="dialog">
+              <span class="screen-chrome" aria-hidden="true"><i></i>papers.adrielmagalona.com<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></span>
+              <img src="/images/sites/papers-0.webp" data-view="Library" width="1360" height="850" alt="Academic library with a featured presentation and search field" loading="lazy">
+              <img hidden src="/images/sites/papers-1.webp" data-view="Knowledge graph" width="1360" height="850" alt="Interactive graph linking related academic work" loading="lazy">
+              <img hidden src="/images/sites/papers-2.webp" data-view="Reader" width="1360" height="850" alt="The browser reader displaying slides with page navigation and reading preferences" loading="lazy">
+            </button>
+            <figcaption aria-label="Papers screenshots"></figcaption>
+          </figure>
+          <div class="site-notes">
+            <div>
+              <h4>One source for the document and the library</h4>
+              <p>Each project has a build script that publishes its PDF and metadata. The library uses that data to build the search index and group related documents. GeneSync, for example, brings the pitch, paper, manual and final presentation together.</p>
+              <a href="https://papers.adrielmagalona.com/project/genesync" target="_blank" rel="noopener noreferrer">See the GeneSync collection <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            </div>
+            <div>
+              <h4>Project credits</h4>
+              <p>I maintain the publishing workflow and library. Individual papers and decks credit the contributors to each project.</p>
+              <p class="site-stack">LaTeX · JavaScript · PDF · Vercel</p>
+            </div>
+          </div>
+        </section>
+        <section class="site-show" id="show-spui" aria-label="SPUI">
+          <div class="site-intro">
+            <p class="site-type">Independent HCI prototype</p>
+            <h3>SPUI</h3>
+            <p class="site-summary">A redesign of St. Paul University Iloilo’s website. Applicants can compare 18 programs across four education levels and prepare an admissions checklist.</p>
+            <a class="visit-site" href="https://spui.adrielmagalona.com/" target="_blank" rel="noopener noreferrer">Open prototype <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+          <figure class="site-tour">
+            <button class="site-screen" type="button" aria-label="Enlarge SPUI preview" aria-haspopup="dialog">
+              <span class="screen-chrome" aria-hidden="true"><i></i>spui.adrielmagalona.com<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></span>
+              <img src="/images/sites/spui-0.webp" data-view="Homepage" width="1360" height="850" alt="St. Paul University Iloilo campus and applicant shortcuts" loading="lazy">
+              <img hidden src="/images/sites/spui-1.webp" data-view="Catalog" width="1360" height="850" alt="Academic catalog with level and department filters" loading="lazy">
+              <img hidden src="/images/sites/spui-2.webp" data-view="Comparison" width="1360" height="850" alt="Two nursing programs compared side by side" loading="lazy">
+            </button>
+            <figcaption aria-label="SPUI screenshots"></figcaption>
+          </figure>
+          <div class="site-notes">
+            <div>
+              <h4>Keeping your place in the catalog</h4>
+              <p>We replaced a long program list with filters and a two-program comparison. When an applicant opens a degree and goes back, the catalog remembers the search. Checklist progress stays in the browser, and applications go through the university’s official systems.</p>
+              <a href="https://spui.adrielmagalona.com/#programs" target="_blank" rel="noopener noreferrer">Try the program catalog <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            </div>
+            <div>
+              <h4>Project credits</h4>
+              <p>Our HCI group reviewed the original site on desktop and mobile, then tested the redesigned flows. This is an independent student project.</p>
+              <p class="site-stack">HTML · CSS · JavaScript · Usability testing</p>
+            </div>
+          </div>
+        </section>
+        <dialog class="site-viewer" aria-label="Enlarged site preview">
+          <div class="viewer-bar">
+            <span aria-live="polite"></span>
+            <button type="button" data-device aria-label="Show phone view">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <g class="phone-icon"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></g>
+                <g class="desktop-icon"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M12 17.5v3M7 21h10"/></g>
+              </svg>
+            </button>
+            <button type="button" data-step="-1" aria-label="Previous screenshot">←</button>
+            <button type="button" data-step="1" aria-label="Next screenshot">→</button>
+            <button type="button" data-close aria-label="Close preview" autofocus>×</button>
+          </div>
+          <div class="viewer-scroll"></div>
+        </dialog>
       </article>
 
     </div>
 
-    <footer class="sidebar-rail site-footer">
+    <footer class="sidebar-rail site-footer" id="contact">
       <div class="footer-cta">
-        <p class="footer-kicker"><span class="stage-pulse" aria-hidden="true"></span>Next step</p>
-        <p class="footer-title" aria-hidden="true"><span>Let&rsquo;s build</span><span>something great.</span></p>
-        <a class="footer-mail" href="mailto:dagsmagalona@gmail.com" data-magnetic>
+        <h2 class="footer-title">Get in touch</h2>
+        <a class="footer-mail contact-link" href="mailto:dagsmagalona@gmail.com">
           <span>dagsmagalona@gmail.com</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -2152,7 +2125,7 @@
         <div class="info-content">
           <h2 class="name" title="Adriel Magalona">Adriel Magalona</h2>
 
-          <p class="title">Full-stack Developer & AI/ML</p>
+          <p class="title">Full-stack developer</p>
           <p class="sidebar-status"><span class="stage-pulse" aria-hidden="true"></span>Open to internships</p>
         </div>
 
@@ -2164,27 +2137,13 @@
 
         <div class="separator"></div>
 
-        <ul class="contacts-list" id="contact">
+        <ul class="contacts-list">
           <li class="contact-item">
             <div class="contact-info">
               <a class="contact-link resume" href="/resume" target="_blank" rel="noopener noreferrer"
-                data-resume-preview aria-label="Preview my resume (PDF)">RESUME</a>
+                data-resume-preview aria-label="Preview my resume (PDF)">Résumé</a>
             </div>
           </li>
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:dagsmagalona@gmail.com" class="contact-link">dagsmagalona@gmail.com</a>
-            </div>
-
-          </li>
-
           <li class="contact-item">
 
             <div class="icon-box">
@@ -2330,8 +2289,7 @@
         <span aria-hidden="true">&times;</span>
       </button>
 
-      <!-- Image Gallery Section (Top) -->
-      <div>
+      <div class="project-media">
         <div class="project-gallery-slider">
           <button class="project-gallery-prev" aria-label="Previous project image" type="button">
             <span aria-hidden="true">‹</span>
@@ -2352,42 +2310,20 @@
         </div>
       </div>
 
-      <!-- Project Info Section (Bottom) -->
+
       <div class="project-modal-info">
-        <h2 id="project-modal-title" class="project-info-title"></h2>
-        <p class="project-info-description"></p>
-        <section class="project-proof" aria-label="Project proof" hidden></section>
-        <div class="project-info-tech">
-          <span class="tech-label">Technologies:</span>
-          <span class="tech-stack"></span>
-        </div>
-        <div class="project-info-links">
-          <a href="#" class="project-link project-github" target="_blank" rel="noopener noreferrer"
-            aria-label="View project on GitHub (opens in new tab)" style="display: none;">
-            <svg class="link-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> GitHub
-          </a>
-          <a href="#" class="project-link project-live" target="_blank" rel="noopener noreferrer"
-            aria-label="View live demo (opens in new tab)" style="display: none;">
-            <svg class="link-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M15 3h6v6"></path>
-              <path d="M10 14 21 3"></path>
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            </svg> Live Demo
-          </a>
-          <a href="#" class="project-link project-docs" target="_blank" rel="noopener noreferrer"
-            aria-label="View documentation (opens in new tab)" style="display: none;">
-            <svg class="link-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-              <path d="M8 13h8"></path>
-              <path d="M8 17h5"></path>
-            </svg> Documentation
-          </a>
-        </div>
+        <header class="project-intro">
+          <h2 id="project-modal-title" class="project-info-title"></h2>
+          <p class="project-info-description"></p>
+          <div class="project-actions"></div>
+        </header>
+        <div class="project-result"></div>
+        <section class="project-proof" aria-label="Project overview" hidden></section>
+        <details class="project-build">
+          <summary>Technical details</summary>
+          <div class="project-build-body"></div>
+        </details>
+        <div class="project-resources"></div>
       </div>
     </div>
   </div>

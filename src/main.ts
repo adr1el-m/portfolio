@@ -48,9 +48,7 @@ import { ScrollProgress } from './modules/scroll-progress';
 import { logger } from './config';
 import type { Portfolio } from './types';
 import { TextPlaceholders } from './modules/text-placeholders';
-import { CustomCursor } from './modules/custom-cursor';
 import { Stage } from './modules/stage';
-import { MotionFx } from './modules/motion-fx';
 
 // Vercel Analytics & Speed Insights are loaded conditionally in production (see top of file);
 
@@ -430,7 +428,6 @@ class PortfolioApp {
       logger.log('♿ Accessibility enhancements active');
 
       // Initialize all modules
-      new CustomCursor();
       const securityManager = new SecurityManager();
       // Harden external links (adds rel noopener/noreferrer and disables javascript: URLs)
       securityManager.ensureSafeExternalLinks();
@@ -441,10 +438,9 @@ class PortfolioApp {
       const navigationManager = new NavigationManager();
       // Initialize scroll progress bar
       new ScrollProgress();
-      // Animate the orbit homepage; audit runs retain its static layout.
+      // The shared navigation also handles deep links and the home scene.
       const stageRoot = document.querySelector<HTMLElement>('[data-stage]');
-      if (stageRoot) new Stage(stageRoot, { calm: auditMode }).init();
-      if (!auditMode) new MotionFx().init();
+      if (stageRoot) new Stage(stageRoot).init();
       window.Portfolio = {
         core: {
           version: '2.0.0',
@@ -489,19 +485,18 @@ class PortfolioApp {
         if (page === 'about') {
           defer(() => {
             import('./modules/scroll-animations').then(({ ScrollAnimations }) => new ScrollAnimations());
-            import('./modules/about-enhancements').then(({ AboutEnhancements }) => new AboutEnhancements());
           });
 
           runWhenNear('[data-github-heatmap]', () => {
             import('./modules/github-heatmap').then(({ GitHubHeatmap }) => new GitHubHeatmap().init());
-          }, '0px');
+          }, '1400px 0px');
 
           runWhenNear('section.achievements', () => {
             import('./modules/awards-accordion').then(({ AwardsAccordion }) => new AwardsAccordion());
             import('./modules/honors-gallery').then(({ HonorsGallery }) => new HonorsGallery());
             import('./modules/honor-routes').then(({ HonorRoutes }) => new HonorRoutes());
             import('./modules/honor-project-links').then(({ HonorProjectLinks }) => new HonorProjectLinks());
-          });
+          }, '1200px 0px');
 
           const sidebar = document.querySelector<HTMLElement>('[data-sidebar]');
           const loadTooltips = () => {
@@ -516,7 +511,6 @@ class PortfolioApp {
             defer(() => import('./modules/public-analytics').then(({ PublicAnalytics }) => new PublicAnalytics()), 150);
           }
 
-          // Achievement cards tilt via the shared motion layer (motion-fx).
         }
 
         if (page === 'stack') {
@@ -532,16 +526,7 @@ class PortfolioApp {
         if (page === 'projects') {
           defer(() => {
             import('./modules/role-paths').then(({ RolePaths }) => new RolePaths());
-            import('./modules/project-previews').then(({ ProjectPreviews }) => new ProjectPreviews());
-            import('./modules/ai-summaries').then(({ AISummaries }) => new AISummaries());
-            import('./modules/video-thumbnails').then(({ VideoThumbnails }) => {
-              const videoThumbnails = new VideoThumbnails();
-              if (window.Portfolio?.lazy) window.Portfolio.lazy.VideoThumbnails = videoThumbnails;
-            });
-            import('./modules/projects-sort').then(({ ProjectsSorter }) => {
-              new ProjectsSorter().sort();
-              return import('./modules/project-explorer');
-            }).then(({ ProjectExplorer }) => new ProjectExplorer());
+            import('./modules/project-explorer').then(({ ProjectExplorer }) => new ProjectExplorer());
           });
         }
       };
@@ -633,26 +618,6 @@ class PortfolioApp {
           });
         }
       }, 650);
-
-      runWhenIdle(() => {
-        const canvas = document.getElementById('particle-background') as HTMLCanvasElement | null;
-        const canRunParticles = !auditMode &&
-          !prefersReducedMotion &&
-          window.innerWidth >= 900 &&
-          !window.matchMedia('(pointer: coarse)').matches;
-        if (!canRunParticles) {
-          if (canvas) {
-            canvas.style.display = 'none';
-            canvas.setAttribute('aria-hidden', 'true');
-          }
-          return;
-        }
-        if (canvas) {
-          import('./modules/particle-background').then(({ ParticleBackground }) => {
-            new ParticleBackground('particle-background');
-          });
-        }
-      }, 3500);
 
       // The dashboard is an explicit admin tool; do not ship its code to normal visitors.
       if (enabledFlag(qs.get('admin'))) {

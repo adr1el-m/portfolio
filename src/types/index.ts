@@ -39,6 +39,7 @@ export interface AchievementData {
 }
 
 export interface ProjectData {
+  summary?: string;
   title: string;
   category: string;
   images: string[];
@@ -54,6 +55,13 @@ export interface ProjectData {
 }
 
 export interface ProjectProof {
+  award?: { title: string; event: string };
+  contribution?: string;
+  members?: Teammate[];
+  teamSlide?: { src: string; centers: number[]; width: number; diameter: number };
+  teamLabel?: string;
+  timeframeLabel?: string;
+  implementation?: string;
   role: string;
   team: string;
   timeframe: string;

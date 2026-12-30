@@ -178,7 +178,6 @@ html.stage-off .stage { display:none }
 .more-links summary { gap:5px; list-style:none }
 .more-links summary::-webkit-details-marker { display:none }
 .more-links[open] summary svg { transform:rotate(180deg) }
-.more-links:not([open]) div { display:none }
 .more-links div {
   position:absolute; top:100%; right:-16px; width:178px;
   background:#10151d; border:1px solid var(--border-strong); border-radius:14px; padding:7px;

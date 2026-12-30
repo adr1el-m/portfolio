@@ -178,6 +178,7 @@ html.stage-off .stage { display:none }
 .more-links summary { gap:5px; list-style:none }
 .more-links summary::-webkit-details-marker { display:none }
 .more-links[open] summary svg { transform:rotate(180deg) }
+.more-links:not([open]) div { display:none }
 .more-links div {
   position:absolute; top:100%; right:-16px; width:178px;
   background:#10151d; border:1px solid var(--border-strong); border-radius:14px; padding:7px;
@@ -1402,7 +1403,6 @@ html.contact-view .site-footer {
    Gear & Destinations (/gear, /destinations)
    ========================================================================= */
 
-.gear-card,
 .web-destination-card,
 .workflow-grid > li {
   border: 1px solid var(--border);
@@ -1412,7 +1412,6 @@ html.contact-view .site-footer {
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.gear-card:hover,
 .web-destination-card:hover,
 .workflow-grid > li:hover {
   border-color: var(--border-strong);
@@ -1713,6 +1712,151 @@ body .chatbot-btn svg { width: 22px; height: 22px; }
 .command-palette-trigger:hover {
   border-color: var(--accent-border) !important;
   color: var(--accent) !important;
+}
+
+/* Product photography on Gear */
+.gear-page .gear-section-title {
+  color: var(--ink);
+  margin: 0 0 20px;
+  font: 500 clamp(21px, 2vw, 26px)/1.25 var(--font-sans);
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(26px, 3.5vw, 50px) clamp(18px, 2vw, 30px);
+}
+.gear-carry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gear-section + .gear-section, .gear-viewer + .workflow-section {
+  margin-top: clamp(42px, 6vw, 86px);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(26px, 3.5vw, 46px);
+}
+.gear-card {
+  --light: 167 191 220;
+  --size: 76%;
+  min-width: 0;
+}
+.gear-page .gear-card, .gear-page .gear-card:hover {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.gear-card[data-device-name="mac-mini"] { --size: 62%; }
+.gear-card[data-device-name="g27qi"] { --light: 129 153 228; --size: 81%; }
+.gear-card[data-device-name="hp-14s"] { --light: 135 182 231; }
+.gear-card[data-device-name="light-bar"] { --light: 248 208 157; --size: 70%; }
+.gear-card[data-device-name="ipad-a16"] { --light: 240 180 147; }
+.gear-card[data-device-name="iphone-15"] { --light: 167 204 203; }
+.gear-photo, .gear-viewer-inner {
+  isolation: isolate;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 43%, rgb(var(--light) / .21), transparent 71%),
+    linear-gradient(165deg,#1c2027,#101217 80%);
+}
+.gear-photo {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1.58;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px #ffffff0d;
+  cursor: zoom-in;
+}
+.gear-carry .gear-photo { aspect-ratio: 1.03; }
+.gear-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx,50%) var(--my,45%),rgb(var(--light) / .19),transparent);
+  opacity: 0;
+  transition: opacity .36s;
+}
+.gear-photo img, .gear-frame img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--size);
+  height: var(--size);
+  object-fit: contain;
+  filter: drop-shadow(0 20px 14px #0006);
+  transition: transform .5s cubic-bezier(.2,.7,.25,1);
+}
+.gear-photo svg {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  color: #d5d9df;
+  opacity: .6;
+}
+.gear-photo:is(:hover,:focus-visible)::before,
+.gear-photo:is(:hover,:focus-visible) svg { opacity: 1; }
+.gear-photo:is(:hover,:focus-visible) img { transform: translateY(-2%) scale(1.06); }
+.gear-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 17px 2px 2px;
+  color: var(--ink);
+}
+.gear-info .gear-card-title { font: 540 clamp(17px,1.6vw,21px)/1.3 var(--font-sans); letter-spacing: -.025em; }
+.gear-info .gear-card-spec { grid-column: 1/-1; font: 400 14px/1.55 var(--font-sans); color: var(--ink-secondary); }
+.gear-info svg { grid-area: 1/2; color: var(--ink-secondary); transition: transform .25s; }
+.gear-info:hover svg { transform: translate(2px,-2px); color: var(--ink); }
+.gear-viewer {
+  width: min(94vw, 970px);
+  max-width: none;
+  max-height: 94dvh;
+  background: #101217;
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+}
+.gear-viewer::backdrop { background: #040509df; backdrop-filter: blur(14px); }
+.gear-viewer-inner { --light: 182 199 225; --size: 81%; }
+.gear-frame { position: relative; height: min(64dvh, 78vw, 700px); touch-action: pan-y pinch-zoom; }
+.gear-frame img { pointer-events: none; }
+.gear-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  font: 400 23px/1 var(--font-sans);
+  border-radius: 50%;
+  background: #10121780;
+  border: 1px solid var(--border-strong);
+}
+.gear-viewer button:hover { background: #ffffff1c; }
+.gear-close { position: absolute; right: 14px; top: 14px; z-index: 1; }
+.gear-caption {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: clamp(16px, 3vw, 32px);
+  border-top: 1px solid var(--border);
+}
+.gear-caption div { flex: 1; }
+.gear-caption strong { font: 540 clamp(17px, 2vw, 24px)/1.3 var(--font-sans); letter-spacing: -.025em; }
+.gear-caption span { display: block; color: var(--ink-secondary); font: 400 13px/1.5 var(--font-sans); margin-top: 4px; }
+@media (max-width: 760px) {
+  .gear-grid { gap: 26px 16px; }
+  .gear-carry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gear-info { padding-top: 12px; }
+  .gear-info .gear-card-spec { font-size: 13px; }
+  .gear-photo svg { top: 12px; right: 12px; width: 16px; }
+  .gear-viewer-inner { padding-top: 36px; }
+}
+@media (max-width: 580px) {
+  .gear-grid { grid-template-columns: minmax(0,1fr); }
+  .gear-photo, .gear-carry .gear-photo { aspect-ratio: 1.42; }
+  .gear-page .workflow-grid { grid-template-columns: 1fr; gap: 18px; }
+  .gear-page .workflow-grid li { min-height: 0; }
 }
 
 .gear-page .workflow-section, .destinations .web-destinations {

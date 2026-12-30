@@ -97,7 +97,7 @@ export function renderProjectPanel(panel: HTMLElement, data: ProjectData, icons:
 
   const demo = /youtu\.be|youtube\.com/.test(liveUrl || '') ? 'Watch demo'
     : liveUrl?.includes('velxio.dev') ? 'Try simulation' : 'Live demo';
-  addLink(actions, liveUrl, demo, 'project-live');
+  addLink(actions, liveUrl, proof?.liveLabel || demo, 'project-live');
   addLink(actions, githubUrl, 'GitHub', 'project-github');
   if (!liveUrl) addLink(actions, proof?.caseStudyUrl, 'Read case study', 'project-study');
 

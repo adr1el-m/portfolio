@@ -38,6 +38,7 @@ export class ModalManager {
   private achievementWebpImages: string[] = [];
   private achievementJpegImages: string[] = [];
   private projectWebpImages: string[] = [];
+  private projectImageAlts: string[] = [];
   private projectJpegImages: string[] = [];
   private previousFocus: HTMLElement | null = null;
   private releaseScroll: (() => void) | null = null;
@@ -731,6 +732,7 @@ export class ModalManager {
     const supportsAvif = typeof document !== 'undefined' && document.documentElement.classList.contains('avif');
     const supportsWebp = typeof document !== 'undefined' && document.documentElement.classList.contains('webp');
     this.projectWebpImages = (data.webpImages || []);
+    this.projectImageAlts = data.proof?.imageAlts || [];
     this.projectJpegImages = (data.images || []);
     if (supportsAvif && this.projectJpegImages.length > 0) {
       this.images = this.projectJpegImages;
@@ -815,7 +817,7 @@ export class ModalManager {
       projectImage.src = firstSrc;
       projectImage.srcset = firstJpeg;
       projectImage.sizes = '(max-width: 768px) 95vw, 70vw';
-      projectImage.alt = `${data.title} - Screenshot 1`;
+      projectImage.alt = this.projectImageAlts[0] || `${data.title} - Screenshot 1`;
     }
 
     // Show modal
@@ -919,7 +921,7 @@ export class ModalManager {
         }
       }
 
-      projectImage.alt = `${document.getElementById('project-modal-title')?.textContent}, image ${this.currentIndex + 1}`;
+      projectImage.alt = this.projectImageAlts[this.currentIndex] || `${document.getElementById('project-modal-title')?.textContent}, image ${this.currentIndex + 1}`;
       projectImage.src = src;
       projectImage.srcset = jpegSrc;
       projectImage.sizes = '(max-width: 768px) 95vw, 70vw';

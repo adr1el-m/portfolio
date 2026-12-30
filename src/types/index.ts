@@ -55,6 +55,8 @@ export interface ProjectData {
 }
 
 export interface ProjectProof {
+  liveLabel?: string;
+  imageAlts?: string[];
   award?: { title: string; event: string };
   contribution?: string;
   members?: Teammate[];

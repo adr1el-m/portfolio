@@ -276,35 +276,11 @@
     article.active {
       display: block;
     }
-
-    @font-face {
-      font-family: 'Instrument Serif';
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-      src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
-    }
-
-    @font-face {
-      font-family: 'Inter';
-      font-style: normal;
-      font-weight: 100 900;
-      font-display: swap;
-      src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
-    }
-
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 100 800;
-      font-display: swap;
-      src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
-    }
   </style>
 
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/images/horizon.webp" as="image">
+  <link rel="stylesheet" href="/styles/fonts.css">
 
   <!-- Preload and load main stylesheet -->
   <link rel="preload" href="/style.css" as="style">
@@ -483,7 +459,7 @@
           </div>
         </div>
         <div class="portrait-scene">
-          <img class="hero-photo" src="/images/portrait/adriel-800.webp" srcset="/images/portrait/adriel-480.webp 480w, /images/portrait/adriel-800.webp 800w" sizes="(max-width: 680px) 360px, 460px" alt="Adriel Magalona" width="800" height="1000" loading="eager" decoding="async" fetchpriority="high">
+          <img class="hero-photo" src="/images/portrait/adriel-800.webp" alt="Adriel Magalona" width="800" height="1000" fetchpriority="high">
           <a class="orbiter" href="https://orbit.adrielmagalona.com/#overview" aria-label="Explore our satellite images on Orbit" target="_blank" rel="noopener">
             <svg viewBox="-22 -22 44 44" width="39" height="39" aria-hidden="true" fill="currentColor"><g transform="rotate(32)"><path d="M-19-5h12V5h-12zM7-5h12V5H7zM-4-6h8V6h-8zM-6 8q6 10 12 0z"/><path d="M-7 0H7M0 10v4" stroke="currentColor" stroke-width="2"/><path d="M-15-5V5m4-10V5M11-5V5m4-10V5M-19 0h12M7 0h12" stroke="#13273e" stroke-width=".8"/></g></svg>
             <span>Explore Orbit ↗</span>
@@ -498,19 +474,19 @@
       </div>
       <div class="selected-work-grid">
         <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="Paperazzi">
-          <span class="cover"><img src="/images/covers/paperazzi.webp" alt="" width="1120" height="630" loading="eager" decoding="async"></span>
+          <span class="cover"><img src="/images/covers/paperazzi.webp" alt="" width="1120" height="630"></span>
           <strong>Paperazzi</strong>
           <small>I built the Flutter scanner, integrated Apple Vision, and turned blueprint scans into editable vectors.</small>
           <b>Best in Pitching, AppCon 2026</b>
         </button>
         <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="SagapSat Pass Console">
-          <span class="cover"><img src="/images/covers/sagapsat.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></span>
+          <span class="cover"><img src="/images/covers/sagapsat.webp" alt="" width="1120" height="630"></span>
           <strong>SagapSat Pass Console</strong>
           <small>I wrote ESP32 firmware and a Python bridge to show when a weather satellite receiver gains or loses frame lock.</small>
           <b>1 of 3 winners, Velxio × DFRobot 2026</b>
         </button>
         <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="LingapLink">
-          <span class="cover"><img src="/images/covers/lingaplink.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></span>
+          <span class="cover"><img src="/images/covers/lingaplink.webp" alt="" width="1120" height="630"></span>
           <strong>LingapLink</strong>
           <small>I connected AI-assisted triage to our appointment system and led the live demo.</small>
           <b>National champion, Technovation 2025</b>
@@ -523,10 +499,10 @@
         <a href="/destinations" data-open-sites>Explore sites <span aria-hidden="true">→</span></a>
       </div>
       <div class="teaser-list">
-        <a href="/destinations#orbit" data-open-sites="orbit"><img src="/images/sites/orbit.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>Orbit<small>orbit.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
-        <a href="/destinations#guroup" data-open-sites="guroup"><img src="/images/sites/guroup.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>GuroUP<small>guroup.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
-        <a href="/destinations#papers" data-open-sites="papers"><img src="/images/sites/papers.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>Papers<small>papers.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
-        <a href="/destinations#spui" data-open-sites="spui"><img src="/images/sites/spui.png" alt="" width="32" height="32" loading="lazy" decoding="async"><span>SPUI<small>spui.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#orbit" data-open-sites="orbit"><img src="/images/sites/orbit.svg" alt="" width="32" height="32"><span>Orbit<small>orbit.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#guroup" data-open-sites="guroup"><img src="/images/sites/guroup.svg" alt="" width="32" height="32"><span>GuroUP<small>guroup.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#papers" data-open-sites="papers"><img src="/images/sites/papers.svg" alt="" width="32" height="32"><span>Papers<small>papers.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#spui" data-open-sites="spui"><img src="/images/sites/spui.png" alt="" width="32" height="32"><span>SPUI<small>spui.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
       </div>
     </section>
   </header>
@@ -1225,7 +1201,7 @@
 
                   <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
                     data-images='["/images/honors/2024/gawad-pagkilala/1.avif"]' data-webp-images='[]'
-                    data-organization-logos='[{"src":"/images/logos/pup.webp","alt":"Polytechnic University of the Philippines logo"}]'
+                    data-organization-logos='[{"src":"/images/logos/PUPLogo.png","alt":"Polytechnic University of the Philippines logo"}]'
                     data-organizer="I am deeply honored to have been recognized at the Gawad Pagkilala Taong 2024 last November 21, 2024, held at Polytechnic University of the Philippines' Bulwagang Balagtas NALLRC. Receiving the Gawad Pagkilala certificate for securing 3rd place in the Entrepreneurship Educators' Association National Competition is a moment I will truly cherish. Achieving this as a first-year student makes it even more meaningful and motivates me to keep pushing forward. Thank you to my mentors, peers, and everyone who supported me throughout this journey. Here’s to more milestones ahead!"
                     data-date="November 21, 2024"
                     data-location="Bulwagang Balagtas NALLRC, Polytechnic University of the Philippines - Manila"
@@ -1234,7 +1210,7 @@
                     <div class="award-ribbon">Awardee</div>
                     <div class="card-content">
                       <div class="organization-logos" aria-label="Related organizations">
-                        <img src="/images/logos/pup.webp" alt="Polytechnic University of the Philippines logo" loading="lazy">
+                        <img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" loading="lazy">
                       </div>
                       <h4 class="h4 card-title">Gawad Pagkilala 2024</h4>
                       <p class="card-subtitle">Recognition Award</p>
@@ -1271,7 +1247,7 @@
 
                   <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
                     data-images='["/images/honors/2024/excalicode/1.avif", "/images/honors/2024/excalicode/2.avif", "/images/honors/2024/excalicode/3.avif"]'
-                    data-organization-logos='[{"src":"/images/logos/pup.webp","alt":"Polytechnic University of the Philippines logo"},{"src":"/images/logos/TPG.jpg","alt":"The Programmers Guild logo"}]'
+                    data-organization-logos='[{"src":"/images/logos/PUPLogo.png","alt":"Polytechnic University of the Philippines logo"},{"src":"/images/logos/TPG.jpg","alt":"The Programmers Guild logo"}]'
                     data-webp-images='[]'
                     data-organizer="Organized by The Programmers' Guild at Polytechnic University of the Philippines, where I won the Knight Category in a Data Structures & Algorithms competition."
                     data-date="September 9, 2024" data-location="Polytechnic University of the Philippines - Manila"
@@ -1279,7 +1255,7 @@
                     <div class="award-ribbon">1st Place</div>
                     <div class="card-content">
                       <div class="organization-logos" aria-label="Related organizations">
-                        <img src="/images/logos/pup.webp" alt="Polytechnic University of the Philippines logo" loading="lazy">
+                        <img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" loading="lazy">
                         <img src="/images/logos/TPG.jpg" alt="The Programmers' Guild logo" loading="lazy">
                       </div>
                       <h4 class="h4 card-title">Excalicode - Data Structures & Algorithms Competition</h4>
@@ -1403,7 +1379,7 @@
             <div class="timeline-item" data-timeline-item>
               <div class="timeline-content">
                 <div class="timeline-badge current">Current</div>
-                <div class="school-provider"><div class="school-logo"><img src="/images/logos/pup.webp" alt="Polytechnic University of the Philippines logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Polytechnic University of the Philippines</h4></div>
+                <div class="school-provider"><div class="school-logo"><img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Polytechnic University of the Philippines</h4></div>
                 <span class="timeline-period">2024 — 2028</span>
                 <div class="timeline-tags">
                   <span class="tag">Computer Science</span>

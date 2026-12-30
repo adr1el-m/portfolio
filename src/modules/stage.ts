@@ -1,3 +1,4 @@
+import { initGear } from './gear';
 import { initLiveSites } from './live-sites';
 import { navigateToPage } from './portfolio-actions';
 
@@ -10,6 +11,7 @@ export class Stage {
 
     this.bindAlbum();
     initLiveSites();
+    initGear();
     const nav = document.querySelector<HTMLElement>('.site-nav')!;
     const toggle = nav.querySelector<HTMLButtonElement>('.menu-toggle')!;
     const more = nav.querySelector<HTMLDetailsElement>('details')!;

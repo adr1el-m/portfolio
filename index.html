@@ -276,11 +276,35 @@
     article.active {
       display: block;
     }
+
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 100 800;
+      font-display: swap;
+      src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+    }
   </style>
 
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/fonts.css">
+  <link rel="preload" href="/images/horizon.webp" as="image">
 
   <!-- Preload and load main stylesheet -->
   <link rel="preload" href="/style.css" as="style">
@@ -459,7 +483,7 @@
           </div>
         </div>
         <div class="portrait-scene">
-          <img class="hero-photo" src="/images/portrait/adriel-800.webp" alt="Adriel Magalona" width="800" height="1000" fetchpriority="high">
+          <img class="hero-photo" src="/images/portrait/adriel-800.webp" srcset="/images/portrait/adriel-480.webp 480w, /images/portrait/adriel-800.webp 800w" sizes="(max-width: 680px) 360px, 460px" alt="Adriel Magalona" width="800" height="1000" loading="eager" decoding="async" fetchpriority="high">
           <a class="orbiter" href="https://orbit.adrielmagalona.com/#overview" aria-label="Explore our satellite images on Orbit" target="_blank" rel="noopener">
             <svg viewBox="-22 -22 44 44" width="39" height="39" aria-hidden="true" fill="currentColor"><g transform="rotate(32)"><path d="M-19-5h12V5h-12zM7-5h12V5H7zM-4-6h8V6h-8zM-6 8q6 10 12 0z"/><path d="M-7 0H7M0 10v4" stroke="currentColor" stroke-width="2"/><path d="M-15-5V5m4-10V5M11-5V5m4-10V5M-19 0h12M7 0h12" stroke="#13273e" stroke-width=".8"/></g></svg>
             <span>Explore Orbit ↗</span>
@@ -474,19 +498,19 @@
       </div>
       <div class="selected-work-grid">
         <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="Paperazzi">
-          <span class="cover"><img src="/images/covers/paperazzi.webp" alt="" width="1120" height="630"></span>
+          <span class="cover"><img src="/images/covers/paperazzi.webp" alt="" width="1120" height="630" loading="eager" decoding="async"></span>
           <strong>Paperazzi</strong>
           <small>I built the Flutter scanner, integrated Apple Vision, and turned blueprint scans into editable vectors.</small>
           <b>Best in Pitching, AppCon 2026</b>
         </button>
         <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="SagapSat Pass Console">
-          <span class="cover"><img src="/images/covers/sagapsat.webp" alt="" width="1120" height="630"></span>
+          <span class="cover"><img src="/images/covers/sagapsat.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></span>
           <strong>SagapSat Pass Console</strong>
           <small>I wrote ESP32 firmware and a Python bridge to show when a weather satellite receiver gains or loses frame lock.</small>
           <b>1 of 3 winners, Velxio × DFRobot 2026</b>
         </button>
         <button class="selected-work-card" type="button" aria-haspopup="dialog" data-open-project="LingapLink">
-          <span class="cover"><img src="/images/covers/lingaplink.webp" alt="" width="1120" height="630"></span>
+          <span class="cover"><img src="/images/covers/lingaplink.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></span>
           <strong>LingapLink</strong>
           <small>I connected AI-assisted triage to our appointment system and led the live demo.</small>
           <b>National champion, Technovation 2025</b>
@@ -499,10 +523,10 @@
         <a href="/destinations" data-open-sites>Explore sites <span aria-hidden="true">→</span></a>
       </div>
       <div class="teaser-list">
-        <a href="/destinations#orbit" data-open-sites="orbit"><img src="/images/sites/orbit.svg" alt="" width="32" height="32"><span>Orbit<small>orbit.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
-        <a href="/destinations#guroup" data-open-sites="guroup"><img src="/images/sites/guroup.svg" alt="" width="32" height="32"><span>GuroUP<small>guroup.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
-        <a href="/destinations#papers" data-open-sites="papers"><img src="/images/sites/papers.svg" alt="" width="32" height="32"><span>Papers<small>papers.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
-        <a href="/destinations#spui" data-open-sites="spui"><img src="/images/sites/spui.png" alt="" width="32" height="32"><span>SPUI<small>spui.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#orbit" data-open-sites="orbit"><img src="/images/sites/orbit.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>Orbit<small>orbit.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#guroup" data-open-sites="guroup"><img src="/images/sites/guroup.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>GuroUP<small>guroup.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#papers" data-open-sites="papers"><img src="/images/sites/papers.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>Papers<small>papers.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
+        <a href="/destinations#spui" data-open-sites="spui"><img src="/images/sites/spui.png" alt="" width="32" height="32" loading="lazy" decoding="async"><span>SPUI<small>spui.adrielmagalona.com</small></span><span aria-hidden="true">→</span></a>
       </div>
     </section>
   </header>
@@ -1201,7 +1225,7 @@
 
                   <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
                     data-images='["/images/honors/2024/gawad-pagkilala/1.avif"]' data-webp-images='[]'
-                    data-organization-logos='[{"src":"/images/logos/PUPLogo.png","alt":"Polytechnic University of the Philippines logo"}]'
+                    data-organization-logos='[{"src":"/images/logos/pup.webp","alt":"Polytechnic University of the Philippines logo"}]'
                     data-organizer="I am deeply honored to have been recognized at the Gawad Pagkilala Taong 2024 last November 21, 2024, held at Polytechnic University of the Philippines' Bulwagang Balagtas NALLRC. Receiving the Gawad Pagkilala certificate for securing 3rd place in the Entrepreneurship Educators' Association National Competition is a moment I will truly cherish. Achieving this as a first-year student makes it even more meaningful and motivates me to keep pushing forward. Thank you to my mentors, peers, and everyone who supported me throughout this journey. Here’s to more milestones ahead!"
                     data-date="November 21, 2024"
                     data-location="Bulwagang Balagtas NALLRC, Polytechnic University of the Philippines - Manila"
@@ -1210,7 +1234,7 @@
                     <div class="award-ribbon">Awardee</div>
                     <div class="card-content">
                       <div class="organization-logos" aria-label="Related organizations">
-                        <img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" loading="lazy">
+                        <img src="/images/logos/pup.webp" alt="Polytechnic University of the Philippines logo" loading="lazy">
                       </div>
                       <h4 class="h4 card-title">Gawad Pagkilala 2024</h4>
                       <p class="card-subtitle">Recognition Award</p>
@@ -1247,7 +1271,7 @@
 
                   <li class="achievement-card" data-tilt data-tilt-glare data-tilt-max-glare="0.15"
                     data-images='["/images/honors/2024/excalicode/1.avif", "/images/honors/2024/excalicode/2.avif", "/images/honors/2024/excalicode/3.avif"]'
-                    data-organization-logos='[{"src":"/images/logos/PUPLogo.png","alt":"Polytechnic University of the Philippines logo"},{"src":"/images/logos/TPG.jpg","alt":"The Programmers Guild logo"}]'
+                    data-organization-logos='[{"src":"/images/logos/pup.webp","alt":"Polytechnic University of the Philippines logo"},{"src":"/images/logos/TPG.jpg","alt":"The Programmers Guild logo"}]'
                     data-webp-images='[]'
                     data-organizer="Organized by The Programmers' Guild at Polytechnic University of the Philippines, where I won the Knight Category in a Data Structures & Algorithms competition."
                     data-date="September 9, 2024" data-location="Polytechnic University of the Philippines - Manila"
@@ -1255,7 +1279,7 @@
                     <div class="award-ribbon">1st Place</div>
                     <div class="card-content">
                       <div class="organization-logos" aria-label="Related organizations">
-                        <img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" loading="lazy">
+                        <img src="/images/logos/pup.webp" alt="Polytechnic University of the Philippines logo" loading="lazy">
                         <img src="/images/logos/TPG.jpg" alt="The Programmers' Guild logo" loading="lazy">
                       </div>
                       <h4 class="h4 card-title">Excalicode - Data Structures & Algorithms Competition</h4>
@@ -1379,7 +1403,7 @@
             <div class="timeline-item" data-timeline-item>
               <div class="timeline-content">
                 <div class="timeline-badge current">Current</div>
-                <div class="school-provider"><div class="school-logo"><img src="/images/logos/PUPLogo.png" alt="Polytechnic University of the Philippines logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Polytechnic University of the Philippines</h4></div>
+                <div class="school-provider"><div class="school-logo"><img src="/images/logos/pup.webp" alt="Polytechnic University of the Philippines logo" width="42" height="42" decoding="async" loading="lazy"></div><h4 class="h4 timeline-title">Polytechnic University of the Philippines</h4></div>
                 <span class="timeline-period">2024 — 2028</span>
                 <div class="timeline-tags">
                   <span class="tag">Computer Science</span>
@@ -1823,6 +1847,107 @@
         </header>
 
         <section class="gear-page" aria-labelledby="gear-title">
+          <div class="gear-section" id="desk-setup">
+            <h3 class="gear-section-title">Desk setup</h3>
+            <ul class="gear-grid">
+              <li class="gear-card" data-device-name="mac-mini">
+                <button type="button" class="gear-photo" aria-label="Enlarge Mac mini M4" aria-haspopup="dialog">
+                  <img src="/images/gear/mac-mini.webp" width="767" height="305" loading="lazy" decoding="async" alt="Silver Mac mini with two front USB-C ports and a headphone jack">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <a class="gear-info" href="https://support.apple.com/en-ph/121555" target="_blank" rel="noopener noreferrer">
+                  <span class="gear-card-title">Mac mini M4</span>
+                  <span class="gear-card-spec">16 GB unified memory · 512 GB SSD</span>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                </a>
+              </li>
+              <li class="gear-card" data-device-name="g27qi">
+                <button type="button" class="gear-photo" aria-label="Enlarge Xiaomi G27Qi" aria-haspopup="dialog" data-angles="front rear">
+                  <img src="/images/gear/g27qi.webp" width="1121" height="1014" loading="lazy" decoding="async" alt="Angled view of the Xiaomi G27Qi on its stand">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <a class="gear-info" href="https://www.mi.com/global/product/xiaomi-2k-gaming-monitor-g27qi/" target="_blank" rel="noopener noreferrer">
+                  <span class="gear-card-title">Xiaomi G27Qi</span>
+                  <span class="gear-card-spec">27-inch 2K gaming monitor · 2026</span>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                </a>
+              </li>
+              <li class="gear-card" data-device-name="hp-14s">
+                <button type="button" class="gear-photo" aria-label="Enlarge HP 14s" aria-haspopup="dialog" data-angles="front">
+                  <img src="/images/gear/hp-14s.webp" width="1263" height="1052" loading="lazy" decoding="async" alt="Open silver HP 14s laptop viewed from the side">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <a class="gear-info" href="https://www.hp.com/ph-en/shop/laptops-tablets.html" target="_blank" rel="noopener noreferrer">
+                  <span class="gear-card-title">HP 14s</span>
+                  <span class="gear-card-spec">My laptop for school and travel</span>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                </a>
+              </li>
+              <li class="gear-card" data-device-name="light-bar">
+                <button type="button" class="gear-photo" aria-label="Enlarge Xiaomi Monitor Light Bar" aria-haspopup="dialog">
+                  <img src="/images/gear/light-bar.webp" width="1294" height="794" loading="lazy" decoding="async" alt="Black Mi Computer Monitor Light Bar with its mounting clip">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <a class="gear-info" href="https://www.mi.com/global/product/mi-computer-monitor-light-bar/" target="_blank" rel="noopener noreferrer">
+                  <span class="gear-card-title">Xiaomi Monitor Light Bar</span>
+                  <span class="gear-card-spec">Glare-free lighting for my desk</span>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="gear-section" id="everyday-carry">
+            <h3 class="gear-section-title">Everyday carry</h3>
+            <ul class="gear-grid gear-carry">
+              <li class="gear-card" data-device-name="iphone-15">
+                <button type="button" class="gear-photo" aria-label="Enlarge iPhone 15" aria-haspopup="dialog">
+                  <img src="/images/gear/iphone-15.webp" width="927" height="1216" loading="lazy" decoding="async" alt="Black iPhone 15, front and back">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <a class="gear-info" href="https://support.apple.com/en-ph/111831" target="_blank" rel="noopener noreferrer">
+                  <span class="gear-card-title">iPhone 15</span>
+                  <span class="gear-card-spec">256 GB · Daily phone and camera</span>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                </a>
+              </li>
+              <li class="gear-card" data-device-name="ipad-a16">
+                <button type="button" class="gear-photo" aria-label="Enlarge iPad A16" aria-haspopup="dialog">
+                  <img src="/images/gear/ipad-a16.webp" width="1288" height="1340" loading="lazy" decoding="async" alt="Blue iPad showing handwritten notes">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <a class="gear-info" href="https://www.apple.com/ph/ipad-11/" target="_blank" rel="noopener noreferrer">
+                  <span class="gear-card-title">iPad A16</span>
+                  <span class="gear-card-spec">128 GB · Notes and a second screen</span>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                </a>
+              </li>
+              <li class="gear-card" data-device-name="watch-11">
+                <button type="button" class="gear-photo" aria-label="Enlarge Apple Watch Series 11" aria-haspopup="dialog">
+                  <img src="/images/gear/watch-11.webp" width="1279" height="1517" loading="lazy" decoding="async" alt="Jet Black Apple Watch Series 11 with a black Sport Band">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                </button>
+                <a class="gear-info" href="https://support.apple.com/en-ph/125093" target="_blank" rel="noopener noreferrer">
+                  <span class="gear-card-title">Apple Watch Series 11</span>
+                  <span class="gear-card-spec">46 mm · Jet Black aluminum · GPS</span>
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <dialog class="gear-viewer" aria-label="Device photos">
+            <div class="gear-viewer-inner">
+              <button type="button" class="gear-close" aria-label="Close device photos" autofocus>×</button>
+              <div class="gear-frame"></div>
+              <div class="gear-caption">
+                <div aria-live="polite"><strong></strong><span></span></div>
+                <button type="button" data-move="-1" aria-label="Previous device photo">←</button>
+                <button type="button" data-move="1" aria-label="Next device photo">→</button>
+              </div>
+            </div>
+          </dialog>
+
           <section class="workflow-section" aria-labelledby="workflow-title">
             <div class="workflow-heading"><h3 id="workflow-title">How I work</h3></div>
             <ol class="workflow-grid">
@@ -1837,118 +1962,6 @@
             <div class="workflow-heading"><h3 id="workflow-stack-title">Development tools</h3></div>
             <p>I use TypeScript with Vite or Next.js, React for interfaces, and Node.js with Express for APIs. I’ve used Firebase and Supabase for storage and authentication. GitHub checks, Puppeteer tests and Vercel previews help me review changes before release.</p>
           </section>
-
-          <div class="gear-section">
-            <h3 class="gear-section-title">Desk Setup</h3>
-
-            <ul class="gear-grid">
-              <li>
-                <a class="gear-card" href="https://www.apple.com/ph/shop/buy-mac/mac-mini" target="_blank"
-                  rel="noopener noreferrer" aria-label="View Mac Mini M4 16GB 512GB product page">
-                  <span class="gear-card-media" aria-hidden="true">
-                    <span class="gear-visual gear-visual-mac-mini"></span>
-                  </span>
-                  <span class="gear-card-body">
-                    <span class="gear-card-title">Mac Mini M4</span>
-                    <span class="gear-card-spec">16GB unified memory - 512GB SSD.</span>
-                    <span class="gear-card-arrow"><ion-icon name="arrow-up-outline"></ion-icon></span>
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a class="gear-card" href="https://www.mi.com/global/product/xiaomi-2k-gaming-monitor-g27qi/"
-                  target="_blank" rel="noopener noreferrer"
-                  aria-label="View Xiaomi 2K Gaming Monitor G27Qi 2026 27 inch product page">
-                  <span class="gear-card-media" aria-hidden="true">
-                    <span class="gear-visual gear-visual-monitor"></span>
-                  </span>
-                  <span class="gear-card-body">
-                    <span class="gear-card-title">Xiaomi 2K Gaming Monitor G27Qi</span>
-                    <span class="gear-card-spec">2026 model - 27-inch 2K gaming display.</span>
-                    <span class="gear-card-arrow"><ion-icon name="arrow-up-outline"></ion-icon></span>
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a class="gear-card" href="https://www.hp.com/ph-en/shop/laptops-tablets.html" target="_blank"
-                  rel="noopener noreferrer" aria-label="View HP 14s laptop product page">
-                  <span class="gear-card-media" aria-hidden="true">
-                    <span class="gear-visual gear-visual-laptop"></span>
-                  </span>
-                  <span class="gear-card-body">
-                    <span class="gear-card-title">HP 14s Laptop</span>
-                    <span class="gear-card-spec">Portable daily laptop for school and backup work.</span>
-                    <span class="gear-card-arrow"><ion-icon name="arrow-up-outline"></ion-icon></span>
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a class="gear-card" href="https://www.mi.com/global/product/mi-computer-monitor-light-bar/"
-                  target="_blank" rel="noopener noreferrer" aria-label="View Xiaomi Monitor Light Bar product page">
-                  <span class="gear-card-media" aria-hidden="true">
-                    <span class="gear-visual gear-visual-lightbar"></span>
-                  </span>
-                  <span class="gear-card-body">
-                    <span class="gear-card-title">Xiaomi Monitor Light Bar</span>
-                    <span class="gear-card-spec">Desk lighting without screen glare.</span>
-                    <span class="gear-card-arrow"><ion-icon name="arrow-up-outline"></ion-icon></span>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="gear-section">
-            <h3 class="gear-section-title">Everyday Carry</h3>
-
-            <ul class="gear-grid">
-              <li>
-                <a class="gear-card" href="https://www.apple.com/ph/shop/buy-iphone/iphone-15" target="_blank"
-                  rel="noopener noreferrer" aria-label="View iPhone 15 256GB product page">
-                  <span class="gear-card-media" aria-hidden="true">
-                    <span class="gear-visual gear-visual-phone"></span>
-                  </span>
-                  <span class="gear-card-body">
-                    <span class="gear-card-title">iPhone 15</span>
-                    <span class="gear-card-spec">256GB storage - daily phone and camera.</span>
-                    <span class="gear-card-arrow"><ion-icon name="arrow-up-outline"></ion-icon></span>
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a class="gear-card" href="https://www.apple.com/ph/shop/buy-ipad/ipad" target="_blank"
-                  rel="noopener noreferrer" aria-label="View iPad A16 128GB product page">
-                  <span class="gear-card-media" aria-hidden="true">
-                    <span class="gear-visual gear-visual-ipad"></span>
-                  </span>
-                  <span class="gear-card-body">
-                    <span class="gear-card-title">iPad A16</span>
-                    <span class="gear-card-spec">128GB storage - notes, reading, and second-screen work.</span>
-                    <span class="gear-card-arrow"><ion-icon name="arrow-up-outline"></ion-icon></span>
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a class="gear-card" href="https://www.apple.com/ph/shop/buy-watch/apple-watch" target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Apple Watch Series 11 46mm Jet Black GPS product page">
-                  <span class="gear-card-media" aria-hidden="true">
-                    <span class="gear-visual gear-visual-watch"></span>
-                  </span>
-                  <span class="gear-card-body">
-                    <span class="gear-card-title">Apple Watch Series 11</span>
-                    <span class="gear-card-spec">46mm Jet Black aluminum - GPS.</span>
-                    <span class="gear-card-arrow"><ion-icon name="arrow-up-outline"></ion-icon></span>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
         </section>
 
       </article>

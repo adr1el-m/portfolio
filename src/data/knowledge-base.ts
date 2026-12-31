@@ -180,6 +180,32 @@ export const KB: KnowledgeBase = {
       docsUrl: 'https://velxio.dev/hackathon/2026-11',
     },
     {
+      title: 'Dead Channel',
+      category: 'Hardware',
+      images: [
+        '/images/projects/dead-channel/console.avif',
+        '/images/projects/dead-channel/please-hold.avif',
+        '/images/projects/dead-channel/keypad.avif',
+        '/images/projects/dead-channel/gravekeeper.avif',
+        '/images/projects/dead-channel/controls.avif',
+        '/images/projects/dead-channel/architecture.avif',
+      ],
+      webpImages: [
+        '/images/projects/dead-channel/console.webp',
+        '/images/projects/dead-channel/please-hold.webp',
+        '/images/projects/dead-channel/keypad.webp',
+        '/images/projects/dead-channel/gravekeeper.webp',
+        '/images/projects/dead-channel/controls.webp',
+        '/images/projects/dead-channel/architecture.webp',
+      ],
+      description:
+        'Purpose: Play seven Halloween arcade games on a hand-wired console or in a browser. In Please Hold, tune in six callers, dial their extensions and use their clues to route each call before the operator wakes.\nDeveloper: Adriel Magalona built Dead Channel for the element14 Halloween Hackathon 2026.\nBuild: A Raspberry Pi 5 serves the games and connects three boards over USB. The ESP32 handles the joystick, tuning knob, connect button, LEDs and buzzer. An Arduino Nano reads the keypad and hang-up button. An Arduino Uno drives the LCD and caller counter.\nOutcome: The public version supports keyboard and touch controls. All 30 automated tests passed, including a simulated six-call shift.',
+      technologies: 'Raspberry Pi 5 • ESP32 • Arduino • C++ • Python • JavaScript • Canvas • I2C • USB serial',
+      githubUrl: 'https://github.com/adr1el-m/dead-channel',
+      liveUrl: 'https://adr1el-m.github.io/dead-channel/',
+      docsUrl: 'https://github.com/adr1el-m/dead-channel/blob/main/documentation/BUILD-GUIDE.md',
+    },
+    {
       title: 'Paperazzi',
       category: 'Mobile App',
       images: [

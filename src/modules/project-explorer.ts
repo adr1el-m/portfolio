@@ -201,16 +201,17 @@ export class ProjectExplorer {
     return `<label><span>${label}</span><select data-project-filter="${key}"><option value="all">All ${plural}</option>${options.map((option) => `<option value="${escapeHtml(option)}"${this.filters[key] === option ? ' selected' : ''}>${escapeHtml(option)}</option>`).join('')}</select></label>`;
   }
 
-  private renderCard(project: ExplorerProject): string {
+  private renderCard(project: ExplorerProject, index: number): string {
     const title = escapeHtml(project.title);
     const cover = project.element?.querySelector<HTMLImageElement>('.project-img img')?.getAttribute('src');
     const selected = this.selected.has(normalizeKey(project.title));
     const summary = project.element?.dataset.summary || project.category;
     const tags = [project.year === 'Archive' ? '' : project.year, ...project.stack.slice(0, 3)]
       .filter(Boolean).join(' · ') || project.category;
+    const imgLoading = index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
     return `<li>
       <button class="gallery-open" type="button" data-open-project="${title}" aria-haspopup="dialog">
-        ${cover ? `<span class="cover"><img src="${escapeHtml(cover)}" alt="" width="1120" height="630" loading="lazy" decoding="async"></span>` : ''}
+        ${cover ? `<span class="cover"><img src="${escapeHtml(cover)}" alt="" width="1120" height="630" ${imgLoading} decoding="async"></span>` : ''}
         <strong>${title}</strong>
         <small>${escapeHtml(summary)}</small>
       </button>
@@ -243,7 +244,7 @@ export class ProjectExplorer {
       </div>
       <div class="project-explorer-status" tabindex="-1" aria-live="polite"><strong>${filtered.length}</strong> of ${this.projects.length} projects shown ${filtered.length < this.projects.length ? '<button type="button" data-project-reset>Reset filters</button>' : ''} ${compared.length ? `<button type="button" data-show-comparison>View comparison (${compared.length}/3)</button>` : ''}<button type="button" data-compare-featured>Compare featured projects</button></div>
       <ol class="project-explorer-timeline" aria-label="Filtered projects">
-        ${filtered.slice(start, end).map(project => this.renderCard(project)).join('') || '<li class="project-explorer-empty">No projects match those filters.</li>'}
+        ${filtered.slice(start, end).map((project, index) => this.renderCard(project, index)).join('') || '<li class="project-explorer-empty">No projects match those filters.</li>'}
       </ol>
       ${filtered.length > this.pageSize ? `<nav class="project-pages" aria-label="Project gallery pages">
         <button type="button" data-project-page="${this.page - 1}" ${start === 0 ? 'disabled' : ''}>Previous</button>

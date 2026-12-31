@@ -524,10 +524,12 @@ class PortfolioApp {
         }
 
         if (page === 'projects') {
-          defer(() => {
+          const mountProjects = () => {
             import('./modules/role-paths').then(({ RolePaths }) => new RolePaths());
             import('./modules/project-explorer').then(({ ProjectExplorer }) => new ProjectExplorer());
-          });
+          };
+          if (document.documentElement.getAttribute('data-route') === 'projects') mountProjects();
+          else defer(mountProjects);
         }
       };
 

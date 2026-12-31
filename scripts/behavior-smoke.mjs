@@ -42,6 +42,14 @@ try {
     nodes: document.querySelectorAll('.custom-cursor, .custom-cursor-dot').length,
   }));
   if (cursor.native === 'none' || cursor.active || cursor.nodes) throw new Error('The academic layout should retain the native cursor');
+  await cursorPage.setViewport({ width: 1024, height: 635 });
+  const resumeLink = '.more-links [data-resume-preview]';
+  if (await cursorPage.$eval(resumeLink, el => el.getClientRects().length)) {
+    throw new Error('Closed More menu should not expose a Résumé hit area');
+  }
+  await cursorPage.click('.more-links summary');
+  await cursorPage.click(resumeLink);
+  await cursorPage.waitForSelector('.resume-preview-modal.active', { visible: true });
   await cursorPage.close();
 
   const page = await browser.newPage();
